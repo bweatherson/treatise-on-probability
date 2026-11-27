@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Chapter XXXI: The Inversion of Bernoulli’s Theorem – A Treatise on Probability</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch32.html" rel="next">
+<link href="./ch30.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script>
+  // Let \text{...} inside equations understand text-mode macros (~, \textit, etc.)
+  window.MathJax = {
+    loader: { load: ['[tex]/textmacros'] },
+    tex: { packages: { '[+]': ['textmacros'] } }
+  };
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch27.html">Part V: The Foundations of Statistical Inference</a></li><li class="breadcrumb-item"><a href="./ch31.html">Chapter XXXI: The Inversion of Bernoulli’s Theorem</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">A Treatise on Probability</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About this edition</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I: Fundamental Ideas</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter I: The Meaning of Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter II: Probability in Relation to the Theory of Knowledge</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter III: The Measurement of Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter IV: The Principle of Indifference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter V: Other Methods of Determining Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VI: The Weight of Arguments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VII: Historical Retrospect</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VIII: The Frequency Theory of Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter IX: The Constructive Theory of Part I. Summarized</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II: Fundamental Theorems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter X: Introductory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XI: The Theory of Groups, with special reference to Logical Consistence, Inference, and Logical Priority</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XII: The Definitions and Axioms of Inference and Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIII: The Fundamental Theorems of Necessary Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIV: The Fundamental Theorems of Probable Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XV: Numerical Measurement and Approximation of Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVI: Observations on the Theorems of Chapter XIV. and their Developments, including Testimony</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVII: Some Problems in Inverse Probability, including Averages</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III: Induction and Analogy</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVIII: Introduction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIX: The Nature of Argument by Analogy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XX: The Value of Multiplication of Instances, or Pure Induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch21.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXI: The Nature of Inductive Argument Continued</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch22.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXII: The Justification of these Methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch23.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIII: Some Historical Notes on Induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notes-part3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes on Part III</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV: Some Philosophical Applications of Probability</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch24.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIV: The Meanings of Objective Chance, and of Randomness</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch25.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXV: Some Problems arising out of the Discussion of Chance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch26.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVI: The Application of Probability to Conduct</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V: The Foundations of Statistical Inference</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch27.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVII: The Nature of Statistical Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch28.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVIII: The Law of Great Numbers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch29.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIX: The Use of <em>à priori</em> Probabilities for the Prediction of Statistical Frequency—the Theorems of Bernoulli, Poisson, and Tchebycheff</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch30.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXX: The Mathematical use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Laplace</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch31.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Chapter XXXI: The Inversion of Bernoulli’s Theorem</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch32.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXII: The Inductive use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Lexis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch33.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXIII: Outline of a Constructive Theory</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bibliography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bibliography</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./subject-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Index</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch27.html">Part V: The Foundations of Statistical Inference</a></li><li class="breadcrumb-item"><a href="./ch31.html">Chapter XXXI: The Inversion of Bernoulli’s Theorem</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Chapter XXXI: The Inversion of Bernoulli’s Theorem</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><span id="pg384" class="pagenum">384</span> <span id="s1" class="paranum"><strong>1.</strong></span> <span class="smallcaps">I conclude</span>, then, that the application of the mathematical methods, discussed in the preceding chapter, to the general problem of statistical inference is invalid. Our state of knowledge about our material must be positive, not negative, before we can proceed to such definite conclusions as they purport to justify. To apply these methods to material, unanalysed in respect of the circumstances of its origin, and without reference to our general body of knowledge, merely on the basis of arithmetic and of those of the characteristics of our material with which the methods of descriptive statistics are competent to deal, can only lead to error and to delusion.</p>
+<p>But I go further than this in my opposition to them. Not only are they the children of loose thinking, and the parents of charlatanry. Even when they are employed by wise and competent hands, I doubt whether they represent the most fruitful form in which to apply technical and mathematical methods to statistical problems, except in a limited class of special cases. The methods associated with the names of Lexis, Von Bortkiewicz, and Tschuprow (of whom the last named forms a link, to some extent, between the two schools), which will be briefly described in the next chapter, seem to me to be much more clearly consonant with the principles of sound induction.</p>
+<p><span id="s2" class="paranum"><strong>2.</strong></span> Nevertheless it is natural to suppose that the fundamental ideas, from which these methods have sprung, are not wholly <em>égarés</em>. It is reasonable to presume that, subject to suitable conditions and qualifications, an inversion of Bernoulli’s Theorem must have validity. If we <em>knew</em> that our material could be likened to a game of chance, we might expect to infer chances from frequencies, with the same sort of confidence as that with <span id="pg385" class="pagenum">385</span> which we infer frequencies from chances. This part of our inquiry will not be complete, therefore, until we have endeavoured to elucidate the conditions for the validity of an Inversion of Bernoulli’s Theorem.</p>
+<p><span id="s3" class="paranum"><strong>3.</strong></span> The problem is usually discussed in terms of the happening of an event under certain conditions, that is to say, of the coexistence of the conditions, as affecting a particular event, with that event. The same problem can be dealt with more generally and more conveniently as an investigation of the correlation between two characters <span class="math inline">\(A(x)\)</span>&nbsp;and&nbsp;<span class="math inline">\(B(x)\)</span>, which, as in Part&nbsp;III., are propositional functions which may be said to concur or coexist when they are both true of the same argument&nbsp;<span class="math inline">\(x\)</span>. Given that, within the field of our knowledge, <span class="math inline">\(B(x)\)</span>&nbsp;is true for a certain proportion of the values of&nbsp;<span class="math inline">\(x\)</span> for which <span class="math inline">\(A(x)\)</span>&nbsp;is true, what is the probability for a further value&nbsp;<span class="math inline">\(a\)</span> of&nbsp;<span class="math inline">\(x\)</span> that, if <span class="math inline">\(A(a)\)</span>&nbsp;holds, <span class="math inline">\(B(a)\)</span>&nbsp;will hold also?</p>
+<p>Let us suppose that the occurrence of an instance of&nbsp;<span class="math inline">\(A(x)\)</span> is a sign of one of the events <span class="math inline">\(e_{1}(x), e_{2}(x)\ldots\)</span> or <span class="math inline">\(e_{m}(x)\)</span>, and that these are exhaustive, exclusive, and ultimate alternatives. By <em>exhaustive</em> it is meant that, whenever there is an instance of&nbsp;<span class="math inline">\(A(x)\)</span>, one of the&nbsp;<span class="math inline">\(e\)</span>’s is present; by <em>exclusive</em>, that the presence of one of the&nbsp;<span class="math inline">\(e\)</span>’s is not a sign of the presence of any other, but not that the concurrence of two or more of the&nbsp;<span class="math inline">\(e\)</span>’s is in fact impossible; by <em>ultimate</em>, that no one of the&nbsp;<span class="math inline">\(e\)</span>’s is a disjunction of two or more alternatives which might themselves be members of the&nbsp;<span class="math inline">\(e\)</span>’s. Let us assume that these alternatives are initially and <em>throughout the argument</em> equally probable, which, subject to the above conditions, is justified by the Principle of Indifference. We have no reason, that is to say, and no part of our evidence ever gives us one, for thinking that <span class="math inline">\(A(a)\)</span>&nbsp;is more likely to be a sign of one of the&nbsp;<span class="math inline">\(e\)</span>’s than of any other, or even for thinking that some&nbsp;<span class="math inline">\(e\)</span>’s, although we do not know which, are more likely to occur than others. Let us also assume that, out of <span class="math inline">\(e_{1}(x), e_{2}(x) \ldots e_{m}(x)\)</span>, the set <span class="math inline">\(e_{1}(x), e_{2}(x) \ldots e_{l}(x)\)</span>, and these only, are signs or occasions of&nbsp;<span class="math inline">\(B(x)\)</span>; and further that we have no evidence bearing on the actual magnitude of the integers <span class="math inline">\(l\)</span>&nbsp;and&nbsp;<span class="math inline">\(m\)</span>, so that the <em>ratio</em>&nbsp;<span class="math inline">\(l/m\)</span> is the only factor of which the probability varies as the evidence accumulates. Let us assume, lastly, that our knowledge of the several instances of&nbsp;<span class="math inline">\(B(x)\)</span> is adequate to establish a perfect analogy between them; the instances&nbsp;<span class="math inline">\(a\)</span>, etc., of&nbsp;<span class="math inline">\(B(x)\)</span>, that is to say, must <span id="pg386" class="pagenum">386</span> not have anything in common except&nbsp;<span class="math inline">\(B\)</span>, unless we have reason to know that the additional resemblances are immaterial. Even by these considerable simplifications not every difficulty has been avoided. But a development along the usual lines with the assistance of Bernoulli’s Theorem is now possible.</p>
+<p>Let <span class="math inline">\(l/m = q\)</span>. If the value of&nbsp;<span class="math inline">\(q\)</span> were known, the problem would be solved. For this numerical ratio would represent the probability that <span class="math inline">\(A\)</span>&nbsp;is, in any random instance, a sign of&nbsp;<span class="math inline">\(B\)</span>; and no further evidence, which satisfies the conditions of the preceding hypothesis, can possibly modify it. But in the inverse problem <span class="math inline">\(q\)</span>&nbsp;is not known; and our problem is to determine whether evidence can be forthcoming of such a kind, that, as this evidence is increased in quantity, the probability that <span class="math inline">\(A\)</span>&nbsp;will be in any instance a sign of&nbsp;<span class="math inline">\(B\)</span>, tends to a limit which lies between two determinate ratios, just as the probability of an inductive generalisation may tend towards certainty, when the evidence is increased in a manner satisfying given conditions.</p>
+<p>Let <span class="math inline">\(f(q)\)</span> represent the proposition that <span class="math inline">\(q\)</span>&nbsp;is the true value of&nbsp;<span class="math inline">\(l/m\)</span>. Let <span class="math inline">\(q'\)</span>&nbsp;represent the ratio of the number of instances actually before us in which <span class="math inline">\(A\)</span>&nbsp;has been accompanied by&nbsp;<span class="math inline">\(B\)</span> to that of the instances in which <span class="math inline">\(A\)</span>&nbsp;has not been accompanied by&nbsp;<span class="math inline">\(B\)</span>; and let <span class="math inline">\(f'(q')\)</span> be the proposition which asserts this. Now if the ratio&nbsp;<span class="math inline">\(q\)</span> is known, then, subject to the assumptions already stated, the number&nbsp;<span class="math inline">\(q\)</span> must also represent the <em>à&nbsp;priori</em> probability in any instance, both before and after the results of other instances are known, that&nbsp;<span class="math inline">\(A\)</span>, if it occurs, will be accompanied by&nbsp;<span class="math inline">\(B\)</span>. We have, in fact, the conditions as set forth in <a href="./ch29.html">Chapter&nbsp;XXIX</a>., in which Bernoulli’s Theorem can be validly applied, so that this theorem enables us to give a numerical value, for all numerical values of <span class="math inline">\(q\)</span>&nbsp;and&nbsp;<span class="math inline">\(q'\)</span>, to the probability <span class="math inline">\(f'(q')/h\cdot  f(q)\)</span>,—which expression represents the likelihood <em>à&nbsp;priori</em> of the frequency&nbsp;<span class="math inline">\(q'\)</span>, given&nbsp;<span class="math inline">\(q\)</span>.</p>
+<p>An application of the inverse formula allows us to infer from the above the <em>à posteriori</em> probability of&nbsp;<span class="math inline">\(q\)</span>, given&nbsp;<span class="math inline">\(q'\)</span>, namely: <span class="math display">\[\frac{f(q)/h \cdot  f(q')/h \cdot  f(q)}
+{\sum f(q)/h \cdot  f(q')/h \cdot  f(q)}\]</span> where the summation in the denominator covers all possible values of&nbsp;<span class="math inline">\(q\)</span>. In rough applications of this inverse of Bernoulli’s Theorem it has been usual to suppose that <span class="math inline">\(f(q)/h\)</span>&nbsp;is constant for all values of&nbsp;<span class="math inline">\(q\)</span>,—that, in other words, all possible values of the <span id="pg387" class="pagenum">387</span> ratio&nbsp;<span class="math inline">\(q\)</span> are <em>à&nbsp;priori</em> equally likely. If this supposition were legitimate, the formula could be reduced to the algebraical expression <span class="math display">\[\frac{f(q')/h\cdot  f(q)}{\sum f(q')/h\cdot  f(q)},\]</span> all the terms of which can be determined numerically by Bernoulli’s Theorem. It is easy to show that it is a maximum when <span class="math inline">\(q=q'\)</span>, <em>i.e.</em>&nbsp;that <span class="math inline">\(q'\)</span>&nbsp;is the most probable value of&nbsp;<span class="math inline">\(l/m\)</span>, and that, when the instances are very numerous, it is very improbable that <span class="math inline">\(l/m\)</span>&nbsp;differs from <span class="math inline">\(q'\)</span> widely. If, therefore, the number of instances is increased in such a manner that the ratio continues in the neighbourhood of&nbsp;<span class="math inline">\(q'\)</span>, the probability that the true value of&nbsp;<span class="math inline">\(l/m\)</span> is nearly&nbsp;<span class="math inline">\(q'\)</span> tends to certainty; and, consequently, the probability, that <span class="math inline">\(A\)</span>&nbsp;is in any instance a sign of&nbsp;<span class="math inline">\(B\)</span>, also tends to a magnitude which is measured by&nbsp;<span class="math inline">\(q'\)</span>.</p>
+<p>I see, however, no justification for the assumption that all possible values of the ratio&nbsp;<span class="math inline">\(q\)</span> are <em>à&nbsp;priori</em> equally likely. It is not even equivalent to the assumptions that all integral values of <span class="math inline">\(l\)</span>&nbsp;and&nbsp;<span class="math inline">\(m\)</span> respectively are equally probable. I am not satisfied <em>either</em> that different values of&nbsp;<span class="math inline">\(q\)</span>, or that different values of&nbsp;<span class="math inline">\(m\)</span>, satisfy the conditions which have been laid down in Part&nbsp;I. for alternatives which are equal before the Principle of Indifference. There seem, for instance, to be relevant differences between the statement that <span class="math inline">\(A\)</span>&nbsp;can arise in exactly two ways and the statement that it can arise in exactly a thousand ways. We must, therefore, be content with some lesser assumption and with a less precise form for our final conclusion.</p>
+<p><span id="s4" class="paranum"><strong>4.</strong></span> Since, in accordance with our hypothesis, <span class="math inline">\(m\)</span>&nbsp;cannot exceed some finite number, and since <span class="math inline">\(l\)</span>&nbsp;must necessarily be less than&nbsp;<span class="math inline">\(m\)</span>, the possible values of&nbsp;<span class="math inline">\(m\)</span>, and therefore of&nbsp;<span class="math inline">\(q\)</span>, are finite in number. Perhaps we can assume, therefore, as one of our fundamental assumptions, that there is <em>à&nbsp;priori</em> a finite probability in favour of each of these possible values. Let <span class="math inline">\(\mu\)</span>&nbsp;be the finite number which <span class="math inline">\(m\)</span>&nbsp;cannot exceed. Then there is a <em>finite</em> probability for each of the intervals<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> <span class="math display">\[\frac{1}{\mu} \text{ to } \frac{2}{\mu}, \quad
+\frac{2}{\mu} \text{ to } \frac{3}{\mu}, \ \ldots \
+\frac{\mu - 1}{\mu} \text{ to } 1\]</span> <span id="pg388" class="pagenum">388</span> that <span class="math inline">\(q\)</span>&nbsp;lies in this interval; but we cannot assume that there is an <em>equal</em> probability for each interval.</p>
+<p>We must now return to the formula <span class="math display">\[\frac{f{q}/h \cdot  f(q')/hf(q)}{\sum f(q)/h \cdot  f(q')/hf(q)},\]</span> which represents the <em>à posteriori</em> probability of&nbsp;<span class="math inline">\(q\)</span>, given&nbsp;<span class="math inline">\(q'\)</span>. Since by sufficiently increasing the number of instances, the sum of terms <span class="math inline">\(f(q')/hf(q)\)</span> for possible values of&nbsp;<span class="math inline">\(q\)</span> within a certain finite interval in the neighbourhood of&nbsp;<span class="math inline">\(q'\)</span> can be made to exceed the other terms by any required amount, and since the sum of the values of <span class="math inline">\(f(q)/h\)</span> for possible values of&nbsp;<span class="math inline">\(q\)</span> within this interval is finite, it clearly follows that a finite number of instances can make the probability, that <span class="math inline">\(q\)</span>&nbsp;lies in an interval of magnitude <span class="math inline">\(1/\mu\)</span> in the neighbourhood of&nbsp;<span class="math inline">\(q'\)</span>, to differ from certainty by less than any finite amount however small.</p>
+<p><span id="s5" class="paranum"><strong>5.</strong></span> We have, therefore, reached the main part of the conclusion after which we set out—namely, that as the number of instances is increased the probability, that <span class="math inline">\(q\)</span>&nbsp;is in the neighbourhood of&nbsp;<span class="math inline">\(q'\)</span>, tends towards certainty; and hence that, subject to certain specified conditions, if the frequency with which <span class="math inline">\(B\)</span>&nbsp;accompanies&nbsp;<span class="math inline">\(A\)</span> is found to be&nbsp;<span class="math inline">\(q'\)</span> in a great number of instances, then the probability that <span class="math inline">\(A\)</span>&nbsp;will be accompanied by&nbsp;<span class="math inline">\(B\)</span> in any further instance is also approximately&nbsp;<span class="math inline">\(q'\)</span>. But we are left with the same vagueness, as in the case of generalisation, respecting the value of&nbsp;<span class="math inline">\(\mu\)</span> and the number of instances that we require. We know that we can get as near certainty as we choose by a finite number of instances, but what this number is we do not know. This is not very satisfactory, but it accords very well, I think, with what common sense tells us. It would be very surprising, in fact, if logic could tell us exactly how many instances we want, to yield us a given degree of certainty in empirical arguments.</p>
+<p>Nobody supposes that we can measure exactly the probability of an induction. Yet many persons seem to believe that in the weaker and much more difficult type of argument, where the association under examination has been in our experience, not invariable, but merely in a certain proportion, we can attribute a definite measure to our future expectations and can claim practical certainty for the results of predictions which lie within relatively narrow limits. Coolly considered, this is a preposterous <span id="pg389" class="pagenum">389</span> claim, which would have been universally rejected long ago, if those who made it had not so successfully concealed themselves from the eyes of common sense in a maze of mathematics.</p>
+<p><span id="s6" class="paranum"><strong>6.</strong></span> Meantime we are in danger of forgetting that, in order to reach even our modified conclusion, material assumptions have been introduced. In the first place, we are faced with exactly the same difficulties as in the case of universal induction dealt with in Part&nbsp;III., and our original starting-point must be the same. We have the same difficulty as to how our <em>initial</em> probability is to be obtained; and I have no better suggestion to offer in this than in the former case—namely, the supposed principle of a limitation of independent variety in experience. We have to suppose that if <span class="math inline">\(A\)</span>&nbsp;and&nbsp;<span class="math inline">\(B\)</span> occur together (<em>i.e.</em>&nbsp;are true of the same object), this is some just appreciable reason for supposing that in <em>this</em> instance they have a common cause; and that, if <span class="math inline">\(A\)</span>&nbsp;occurs again, this is a just appreciable reason for supposing that it is due to the <em>same</em> cause as on the former occasion. But in addition to the usual inductive hypothesis, the argument has rested on two particularly important assumptions, first, that we have no reason for supposing that some of the events of which <span class="math inline">\(A\)</span>&nbsp;may be a sign are more likely to be exemplified in some of the particular instances than in others, and secondly, that the analogy amongst the examined&nbsp;<span class="math inline">\(B\)</span>’s is perfect. The first assumption amounts, in the language of statisticians, to an assumption of <em>random sampling</em> from amongst the&nbsp;<span class="math inline">\(A\)</span>’s. The second assumption corresponds precisely to the similar condition which we discussed fully in connection with inductive generalisation. The instances of <span class="math inline">\(A(x)\)</span> may be the result of <em>random sampling</em>, and yet it may still be the case that there are material circumstances, common to all the examined instances of&nbsp;<span class="math inline">\(B(x)\)</span>, yet not covered by the statement <span class="math inline">\(A(x)B(x)\)</span>. In so far as these two assumptions are not justified, an element of doubt and vagueness, which is not easily measured, assails the argument. It is an element of doubt precisely similar to that which exists in the case of generalisation. But we are more likely to forget it. For having overcome the difficulties peculiar to correlation,<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> it is, possibly, not unnatural <span id="pg390" class="pagenum">390</span> for a statistician to feel as if he had overcome <em>all</em> the difficulties.</p>
+<p>In practice, however, our knowledge, in cases of correlation just as in cases of generalisation, will seldom justify the assumption of perfect analogy between the&nbsp;<span class="math inline">\(B\)</span>’s; and we shall be faced by precisely the same problems of analysing and improving our knowledge of the instances, as in the general case of induction already examined. If <span class="math inline">\(B\)</span>&nbsp;has invariably accompanied&nbsp;<span class="math inline">\(A\)</span> in <span class="math inline">\(100\)</span>&nbsp;cases, we have all kinds of difficulties about the exact character of our evidence before we can found on this experience a valid generalisation. If <span class="math inline">\(B\)</span>&nbsp;has accompanied&nbsp;<span class="math inline">\(A\)</span>, not invariably, but only <span class="math inline">\(50\)</span>&nbsp;times in the <span class="math inline">\(100\)</span>&nbsp;cases, clearly we have just the same kind of difficulties to face, and more too, before we can announce a valid correlation. Out of the mere unanalysed statement that <span class="math inline">\(B\)</span>&nbsp;has accompanied&nbsp;<span class="math inline">\(A\)</span> as often as not in <span class="math inline">\(100\)</span>&nbsp;cases, without precise particulars of the cases, or even if there were <span class="math inline">\(1,000,000\)</span> cases instead of&nbsp;<span class="math inline">\(100\)</span>, we can conclude very little indeed.</p>
+
+
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>The intervals are supposed to include their lower but not their upper limit.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>I am here using this term in distinction to <em>generalisation</em>; that is to say, I call the statement that <span class="math inline">\(A(x)\)</span>&nbsp;is always accompanied by&nbsp;<span class="math inline">\(B(x)\)</span> a <em>generalisation</em>, and the statement that <span class="math inline">\(A(x)\)</span>&nbsp;is accompanied by&nbsp;<span class="math inline">\(B(x)\)</span> in a certain proportion of cases a <em>correlation</em>. This is not quite identical with its use by modern statisticians.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch30.html" class="pagination-link" aria-label="Chapter XXX: The Mathematical use of Statistical Frequencies for the Determination of Probability *à posteriori*—the Methods of Laplace">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Chapter XXX: The Mathematical use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Laplace</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch32.html" class="pagination-link" aria-label="Chapter XXXII: The Inductive use of Statistical Frequencies for the Determination of Probability *à posteriori*—the Methods of Lexis">
+        <span class="nav-page-text">Chapter XXXII: The Inductive use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Lexis</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

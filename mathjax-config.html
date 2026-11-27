@@ -1,0 +1,7 @@
+<script>
+  // Let \text{...} inside equations understand text-mode macros (~, \textit, etc.)
+  window.MathJax = {
+    loader: { load: ['[tex]/textmacros'] },
+    tex: { packages: { '[+]': ['textmacros'] } }
+  };
+</script>

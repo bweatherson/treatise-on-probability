@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Chapter XIX: The Nature of Argument by Analogy – A Treatise on Probability</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch20.html" rel="next">
+<link href="./ch18.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script>
+  // Let \text{...} inside equations understand text-mode macros (~, \textit, etc.)
+  window.MathJax = {
+    loader: { load: ['[tex]/textmacros'] },
+    tex: { packages: { '[+]': ['textmacros'] } }
+  };
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch18.html">Part III: Induction and Analogy</a></li><li class="breadcrumb-item"><a href="./ch19.html">Chapter XIX: The Nature of Argument by Analogy</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">A Treatise on Probability</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About this edition</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I: Fundamental Ideas</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter I: The Meaning of Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter II: Probability in Relation to the Theory of Knowledge</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter III: The Measurement of Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter IV: The Principle of Indifference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter V: Other Methods of Determining Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VI: The Weight of Arguments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VII: Historical Retrospect</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VIII: The Frequency Theory of Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter IX: The Constructive Theory of Part I. Summarized</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II: Fundamental Theorems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter X: Introductory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XI: The Theory of Groups, with special reference to Logical Consistence, Inference, and Logical Priority</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XII: The Definitions and Axioms of Inference and Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIII: The Fundamental Theorems of Necessary Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIV: The Fundamental Theorems of Probable Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XV: Numerical Measurement and Approximation of Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVI: Observations on the Theorems of Chapter XIV. and their Developments, including Testimony</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVII: Some Problems in Inverse Probability, including Averages</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III: Induction and Analogy</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVIII: Introduction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch19.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Chapter XIX: The Nature of Argument by Analogy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XX: The Value of Multiplication of Instances, or Pure Induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch21.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXI: The Nature of Inductive Argument Continued</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch22.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXII: The Justification of these Methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch23.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIII: Some Historical Notes on Induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notes-part3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes on Part III</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV: Some Philosophical Applications of Probability</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch24.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIV: The Meanings of Objective Chance, and of Randomness</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch25.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXV: Some Problems arising out of the Discussion of Chance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch26.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVI: The Application of Probability to Conduct</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V: The Foundations of Statistical Inference</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch27.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVII: The Nature of Statistical Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch28.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVIII: The Law of Great Numbers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch29.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIX: The Use of <em>à priori</em> Probabilities for the Prediction of Statistical Frequency—the Theorems of Bernoulli, Poisson, and Tchebycheff</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch30.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXX: The Mathematical use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Laplace</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch31.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXI: The Inversion of Bernoulli’s Theorem</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch32.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXII: The Inductive use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Lexis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch33.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXIII: Outline of a Constructive Theory</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bibliography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bibliography</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./subject-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Index</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch18.html">Part III: Induction and Analogy</a></li><li class="breadcrumb-item"><a href="./ch19.html">Chapter XIX: The Nature of Argument by Analogy</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Chapter XIX: The Nature of Argument by Analogy</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="epigraph">
+<p><span id="pg222" class="pagenum">222</span> All kinds of reasoning from causes or effects are founded on two particulars, viz.&nbsp;the constant conjunction of any two objects in all past experience, and the resemblance of a present object to any of them. Without some degree of resemblance, as well as union, ’tis impossible there can be any reasoning.—<span class="smallcaps">Hume</span>.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+</div>
+<p><span id="s1" class="paranum"><strong>1.</strong></span> <span class="smallcaps">Hume</span> rightly maintains that some degree of resemblance must always exist between the various instances upon which a generalisation is based. For they must have this, at least, in common, that they are instances of the proposition which generalises them. Some element of analogy must, therefore, lie at the base of every inductive argument. In this chapter I shall try to explain with precision the meaning of Analogy, and to analyse the reasons, for which, rightly or wrongly, we usually regard analogies as strong or weak, without considering at present whether it is possible to find a <em>good</em> reason for our instinctive principle that likeness breeds the expectation of likeness.</p>
+<p><span id="s2" class="paranum"><strong>2.</strong></span> There are a few technical terms to be defined. We mean by a <em>generalisation</em> a statement that all of a certain definable class of propositions are true. It is convenient to specify this class in the following way. If <span class="math inline">\(f(x)\)</span>&nbsp;is true for all those values of&nbsp;<span class="math inline">\(x\)</span> for which <span class="math inline">\(\phi(x)\)</span>&nbsp;is true, then we have a generalisation about <span class="math inline">\(\phi\)</span>&nbsp;and&nbsp;<span class="math inline">\(f\)</span> which we may write <span class="math inline">\(g(\phi, f)\)</span>. If, for example, we are dealing with the generalisation, “all swans are white,” this is equivalent to the statement “ ‘<span class="math inline">\(x\)</span>&nbsp;is white’ is true for all those values of&nbsp;<span class="math inline">\(x\)</span> for which ‘<span class="math inline">\(x\)</span>&nbsp;is a swan’ is true.” The proposition <span class="math inline">\(\phi(a) \cdot  f(a)\)</span> is an <em>instance</em> of the generalisation&nbsp;<span class="math inline">\(g(\phi, f)\)</span>.</p>
+<p>By thus defining a generalisation in terms of propositional functions, it becomes possible to deal with all kinds of generalisations <span id="pg223" class="pagenum">223</span> in a uniform way; and also to bring generalisation into convenient connection with our definition of Analogy.</p>
+<p>If some one thing is true about both of two objects, if, that is to say, they both satisfy the same propositional function, then to this extent there is an <em>analogy</em> between them. Every generalisation <span class="math inline">\(g(\phi, f)\)</span>, therefore, asserts that one analogy is always accompanied by another, namely, that between all objects having the analogy&nbsp;<span class="math inline">\(\phi\)</span> there is also the analogy&nbsp;<span class="math inline">\(f\)</span>. The set of propositional functions, which are satisfied by both of the two objects, constitute the <em>positive analogy</em>. The analogies, which would be disclosed by complete knowledge, may be termed the <em>total positive analogy</em>; those which are relative to partial knowledge, the <em>known positive analogy</em>.</p>
+<p>As the positive analogy measures the resemblances, so the negative analogy measures the differences between the two objects. The set of functions, such that each is satisfied by one and not by the other of the objects, constitutes the <em>negative analogy</em>. We have, as before, the distinction between the <em>total negative analogy</em> and the <em>known negative analogy</em>.</p>
+<p>This set of definitions is soon extended to the cases in which the number of instances exceeds two. The functions which are true of <em>all</em> of the instances constitute the positive analogy of the set of instances, and those which are true of <em>some only</em>, and are false of others, constitute the negative analogy. It is clear that a function, which represents positive analogy for a group of instances taken out of the set, may be a negative analogy for the set as a whole. Analogies of this kind, which are positive for a sub-class of the instances, but negative for the whole class, we may term <em>sub-analogies</em>. By this it is meant that there are resemblances which are common to some of the instances, but not to all.</p>
+<p>A simple notation, in accordance with these definitions, will be useful. If there is a positive analogy&nbsp;<span class="math inline">\(\phi\)</span> between a set of instances <span class="math inline">\(a_1\)</span>,&nbsp;<span class="math inline">\(\ldots\)</span>&nbsp;<span class="math inline">\(a_n\)</span>, whether or not this is the total analogy between them, let us write this— <span class="math display">\[\underset{a_1 \ldots a_n}{A}(\phi).\]</span><a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p><span id="pg224" class="pagenum">224</span> And if there is a negative analogy&nbsp;<span class="math inline">\(\phi'\)</span>, let us write this— <span class="math display">\[\underset{a_1 \ldots a_n}{\bar{A}}(\phi').\]</span><a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<p>Thus <span class="math inline">\(\underset{a_1 \ldots a_n}{A}(\phi)\)</span> expresses the fact that there is a set of characteristics&nbsp;<span class="math inline">\(\phi\)</span> which are common to all the instances, and <span class="math inline">\(\underset{a_1 \ldots a_n}{\bar{A}}(\phi')\)</span> that there is a set of characteristics <span class="math inline">\(\phi'\)</span> which is true of at least one of the instances and false of at least one.</p>
+<p><span id="s3" class="paranum"><strong>3.</strong></span> In the typical argument from analogy we wish to generalise from one part to another of the total analogy which experience has shown to exist between certain selected instances. In all the cases where one characteristic&nbsp;<span class="math inline">\(\phi\)</span> has been found to exist, another characteristic&nbsp;<span class="math inline">\(f\)</span> has been found to be associated with it. We argue from this that any instance, which is known to share the first analogy&nbsp;<span class="math inline">\(\phi\)</span>, is likely to share also the second analogy&nbsp;<span class="math inline">\(f\)</span>. We have found in certain cases, that is to say, that both <span class="math inline">\(\phi\)</span>&nbsp;and&nbsp;<span class="math inline">\(f\)</span> are true of them; and we wish to assert&nbsp;<span class="math inline">\(f\)</span> as true of other cases in which we have only observed&nbsp;<span class="math inline">\(\phi\)</span>. We seek to establish the generalisation <span class="math inline">\(g(\phi, f)\)</span>, on the ground that <span class="math inline">\(\phi\)</span>&nbsp;and&nbsp;<span class="math inline">\(f\)</span> constitute between them an observed positive analogy in a given set of experiences.</p>
+<p>But while the argument is of this character, the grounds, upon which we attribute more or less weight to it, are often rather complex; and we must discuss them, therefore, in a systematic manner.</p>
+<p><span id="s4" class="paranum"><strong>4.</strong></span> According to the view suggested in the last chapter, the value of such an argument depends partly upon the nature of the conclusion which we seek to draw, partly upon the evidence which supports it. If Hume had expected the same degree of nourishment as well as the same taste and relish from all of the eggs, he would have drawn a conclusion of weaker probability. Let us consider, then, this dependence of the probability upon the <em>scope</em> of the generalisation <span class="math inline">\(g(\phi,f)\)</span>,—upon the comprehensiveness, that is to say, of the condition&nbsp;<span class="math inline">\(\phi\)</span> and the conclusion&nbsp;<span class="math inline">\(f\)</span> respectively.</p>
+<p>The more comprehensive the condition&nbsp;<span class="math inline">\(\phi\)</span> and the less comprehensive the conclusion&nbsp;<span class="math inline">\(f\)</span>, the greater <em>à&nbsp;priori</em> probability do we attribute to the generalisation&nbsp;<span class="math inline">\(g\)</span>. With every increase in&nbsp;<span class="math inline">\(\phi\)</span> this probability increases, and with every increase in&nbsp;<span class="math inline">\(f\)</span> it will diminish.</p>
+<p><span id="pg225" class="pagenum">225</span> The condition <span class="math inline">\(\phi (\equiv \phi_1\phi_2)\)</span> is more comprehensive than the condition&nbsp;<span class="math inline">\(\phi_1\)</span>, relative to the general evidence&nbsp;<span class="math inline">\(h\)</span>, if <span class="math inline">\(\phi_2\)</span> is a condition independent of&nbsp;<span class="math inline">\(\phi_1\)</span> relative to&nbsp;<span class="math inline">\(h\)</span>, <span class="math inline">\(\phi_2\)</span>&nbsp;being independent of&nbsp;<span class="math inline">\(\phi_1\)</span>, if <span class="math inline">\(g(\phi_1, \phi_2)/h\neq  1\)</span>, <em>i.e.</em>&nbsp;if, relative to&nbsp;<span class="math inline">\(h\)</span>, the satisfaction of&nbsp;<span class="math inline">\(\phi_2\)</span> is not inferrible from that of&nbsp;<span class="math inline">\(\phi_1\)</span>.</p>
+<p>Similarly the conclusion <span class="math inline">\(f(\equiv f_1 f_2)\)</span> is more comprehensive than the conclusion&nbsp;<span class="math inline">\(f_1\)</span>, relative to the general evidence&nbsp;<span class="math inline">\(h\)</span>, if <span class="math inline">\(f_2\)</span>&nbsp;is a conclusion independent of&nbsp;<span class="math inline">\(f_1\)</span>, relative to&nbsp;<span class="math inline">\(h\)</span>, <em>i.e.</em>&nbsp;if <span class="math inline">\(g(f_1, f_2)/h \neq 1\)</span>.</p>
+<p>If <span class="math inline">\(\phi \equiv \phi_1\phi_2\)</span> and <span class="math inline">\(f \equiv f_1 f_2\)</span>, where <span class="math inline">\(\phi_1\)</span>&nbsp;and&nbsp;<span class="math inline">\(\phi_2\)</span> are independent and <span class="math inline">\(f_1\)</span>&nbsp;and&nbsp;<span class="math inline">\(f_2\)</span> are independent relative to&nbsp;<span class="math inline">\(h\)</span>, we have—</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}r@{}l}
+&amp; \displaystyle g(\phi_1, f)/h &amp; \displaystyle{}= g(\phi_1\phi_2, f) \cdot  g(\phi_1\bar{\phi}_2, f)/h \\
+&amp;  &amp; \displaystyle{}\eqslantless g(\phi, f)/h, \\
+\text{and} &amp; \displaystyle g(\phi, f)/h &amp; \displaystyle{}= g(\phi, f_1f_2)/h \\
+&amp;  &amp; \displaystyle{}= g(\phi f_1, f_2)/h \cdot  g(\phi, f_1)/h \\
+&amp;  &amp; \displaystyle{}\leq g(\phi, f_1)/h, \\
+\text{so that} &amp; \displaystyle g(\phi, f_1)/h &amp; \displaystyle{}\geq g(\phi, f)/h \geq g(\phi_1, f)/h.
+\end{array}\]</span></p>
+<p>This proves the statement made above. It will be noticed that we cannot necessarily compare the <em>à&nbsp;priori</em> probabilities of two generalisations in respect of more and less, unless the condition of the first is included in the condition of the second, and the conclusion of the second is included in that of the first.</p>
+<p>We see, therefore, that some generalisations stand <em>initially</em> in a stronger position than others. In order to attain a given degree of probability, generalisations require, according to their scope, different amounts of favourable evidence to support them.</p>
+<p><span id="s5" class="paranum"><strong>5.</strong></span> Let us now pass from the character of the generalisation <em>à&nbsp;priori</em> to the evidence by which we support it. Since, whenever the conclusion&nbsp;<span class="math inline">\(f\)</span> is complex, <em>i.e.</em>&nbsp;resolvable into the form <span class="math inline">\(f_1f_2\)</span> where <span class="math inline">\(g(f_1, f_2)/h \neq 1\)</span>, we can express the probability of the generalisation <span class="math inline">\(g(\phi, f)\)</span> as the product of the probabilities of the two generalisations <span class="math inline">\(g(\phi f_1, f_2)\)</span> and&nbsp;<span class="math inline">\(g(\phi, f)\)</span>, we may assume in what follows, that the conclusion&nbsp;<span class="math inline">\(f\)</span> is simple and not capable of further analysis, without diminishing the generality of our argument.</p>
+<p>We will begin with the simplest case, namely, that which arises in the following conditions. First, let us assume that our knowledge of the examined instances is complete, so that we know of every statement, which is about the examined instances, whether it is true or false of each.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> Second, let us assume that <span id="pg226" class="pagenum">226</span> all the instances which are known to satisfy the condition&nbsp;<span class="math inline">\(\phi\)</span>, are also known to satisfy the conclusion&nbsp;<span class="math inline">\(f\)</span> of the generalisation. And third let us assume that there is nothing which is true of <em>all</em> the examined instances and yet not included either in&nbsp;<span class="math inline">\(\phi\)</span> or in&nbsp;<span class="math inline">\(f\)</span>, <em>i.e.</em>&nbsp;that the positive analogy between the instances is exactly coextensive with the analogy&nbsp;<span class="math inline">\(\phi f\)</span> which is covered by the generalisation.</p>
+<p>Such evidence as this constitutes what we may term a perfect analogy. The argument in favour of the generalisation cannot be further improved by a knowledge of additional instances. Since the positive analogy between the instances is exactly coextensive with the analogy covered by the generalisation, and since our knowledge of the examined instances is complete, there is no need to take account of the negative analogy.</p>
+<p>An analogy of this kind, however, is not likely to have much practical utility; for if the analogy covered by the generalisation, covers the <em>whole</em> of the positive analogy between the instances it is difficult to see to what <em>other</em> instances the generalisation can be applicable. Any instance, about which everything is true which is true of all of a set of instances, must be identical with one of them. Indeed, an argument from perfect analogy can only have practical utility, if, as will be argued later on, there are some distinctions between instances which are <em>irrelevant</em> for the purposes of analogy, and if, in a perfect analogy, the positive analogy, of which we must take account, need cover only those distinctions which are relevant. In this case a generalisation based on perfect analogy might cover instances numerically distinct from those of the original set.</p>
+<p>The law of the Uniformity of Nature appears to me to amount to an assertion that an analogy which is perfect, except that mere differences of position in time and space are treated as irrelevant, is a valid basis for a generalisation, two total causes being regarded as the <em>same</em> if they only differ in their positions in time or space. This, I think, is the whole of the importance which this law has for the theory of inductive argument. It involves the assertion of a generalised judgment of irrelevance, namely, of the irrelevance of mere position in time and space to generalisations which have no reference to particular positions in time and space. It is in respect of such position in time or space that ‘nature’ is supposed ‘uniform.’ The significance of the law <span id="pg227" class="pagenum">227</span> and the nature of its justification, if any, are further discussed in <a href="./ch22.html">Chapter&nbsp;XXII</a>.</p>
+<p><span id="s6" class="paranum"><strong>6.</strong></span> Let us now pass to the type which is next in order of simplicity. We will relax the first condition and no longer assume that the <em>whole</em> of the positive analogy between the instances is covered by the generalisation, though retaining the assumption that our knowledge of the examined instances is complete. We know, that is to say, that there are some respects in which the examined instances are all alike, and yet which are not covered by the generalisation. If <span class="math inline">\(\phi_1\)</span>&nbsp;is the part of the positive analogy between the instances which is <em>not</em> covered by the generalisation, then the probability of this type of argument from analogy can be written— <span class="math display">\[g(\phi, f) \Big/ \underset{a_1 \ldots a_n}{A}(\phi \phi_1 f).\]</span></p>
+<p>The value of this probability turns on the comprehensiveness of&nbsp;<span class="math inline">\(\phi_1\)</span>. There are some characteristics&nbsp;<span class="math inline">\(\phi_1\)</span> common to all the instances, which the generalisation treats as unessential, but the less comprehensive these are the better. <span class="math inline">\(\phi_1\)</span>&nbsp;stands for the characteristics in which all the instances resemble one another outside those covered by the generalisation. To reduce these resemblances between the instances is the same thing as to increase the differences between them. And hence any increase in the Negative Analogy involves a reduction in the comprehensiveness of&nbsp;<span class="math inline">\(\phi_1\)</span>. When, however, our knowledge of the instances is complete, it is not necessary to make separate mention of the negative analogy <span class="math inline">\(\underset{a_1 \ldots a_n}{\bar{A}}(\phi')\)</span> in the above formula. For <span class="math inline">\(\phi'\)</span>&nbsp;simply includes all those functions about the instances, which are not included in&nbsp;<span class="math inline">\(\phi \phi_1 f\)</span>, and of which the contradictories are not included in them; so that in stating <span class="math inline">\(\underset{a_1 \ldots a_n}{A}(\phi\phi_1f)\)</span>, we state by implication <span class="math inline">\(\underset{a_1 \ldots a_n}{\bar{A}}(\phi')\)</span> also.</p>
+<p>The whole process of strengthening the argument in favour of the generalisation <span class="math inline">\(g(\phi, f)\)</span> by the accumulation of further experience appears to me to consist in making the argument approximate as nearly as possible to the conditions of a perfect analogy, by steadily reducing the comprehensiveness of those resemblances&nbsp;<span class="math inline">\(\phi_1\)</span> between the instances which our generalisation disregards. Thus the advantage of additional instances, derived <span id="pg228" class="pagenum">228</span> from experience, arises not out of their number as such, but out of their tendency to limit and reduce the comprehensiveness of&nbsp;<span class="math inline">\(\phi_1\)</span>, or, in other words, out of their tendency to increase the negative analogy&nbsp;<span class="math inline">\(\phi'\)</span>, since <span class="math inline">\(\phi_1 \phi'\)</span>&nbsp;comprise between them whatever is not covered by&nbsp;<span class="math inline">\(\phi f\)</span>. The more numerous the instances, the less comprehensive are their superfluous resemblances likely to be. But a single additional instance which greatly reduced&nbsp;<span class="math inline">\(\phi_1\)</span> would increase the probability of the argument more than a large number of instances which affected&nbsp;<span class="math inline">\(\phi_1\)</span> less.</p>
+<p><span id="s7" class="paranum"><strong>7.</strong></span> The nature of the argument examined so far is, then, that the instances all have some characteristics in common which we have ignored in framing our generalisation; but it is still assumed that our knowledge about the examined instances is complete. We will next dispense with this latter assumption, and deal with the case in which our knowledge of the characteristics of the examined instances themselves is or may be incomplete.</p>
+<p>It is now necessary to take explicit account of the known negative analogy. For when the known positive analogy falls short of the total positive analogy, it is not possible to infer the negative analogy from it. Differences may be known between the instances which cannot be inferred from the known positive analogy. The probability of the argument must, therefore, be written— <span class="math display">\[g(\phi, f)\Big/\underset{a_1 \ldots a_n}{A}(\phi \phi_1 f)
+               \underset{a_1 \ldots a_n}{\bar{A}}(\phi'),\]</span> where <span class="math inline">\(\phi \phi_1 f\)</span>&nbsp;stands for the characteristics in which all <span class="math inline">\(n\)</span>&nbsp;instances <span class="math inline">\(a_1 \ldots a_n\)</span> are <em>known</em> to be alike, and <span class="math inline">\(\phi'\)</span>&nbsp;stands for the characteristics in which they are <em>known</em> to differ.</p>
+<p>This argument is strengthened by any additional instance or by any additional knowledge about the former instances which diminishes the known superfluous resemblances&nbsp;<span class="math inline">\(\phi_1\)</span> or increases the negative analogy&nbsp;<span class="math inline">\(\phi'\)</span>. The object of the accumulation of further experience is still the same as before, namely, to make the form of the argument approximate more and more closely to that of perfect analogy. Now, however, that our knowledge of the instances is no longer assumed to be complete, we must take account of the mere <em>number</em>&nbsp;<span class="math inline">\(n\)</span> of the instances, as well as of our specific knowledge in regard to them; for the more numerous the instances are, the greater the opportunity for the <em>total</em> negative analogy to exceed the <em>known</em> negative analogy. But <span id="pg229" class="pagenum">229</span> the more complete our knowledge of the instances, the less attention need we pay to their mere number, and the more imperfect our knowledge the greater the stress which must be laid upon the argument from number. This part of the argument will be discussed in detail in the following chapter on Pure Induction.</p>
+<p><span id="s8" class="paranum"><strong>8.</strong></span> When our knowledge of the instances is incomplete, there may exist analogies which are known to be true of some of the instances and are not known to be false of any. These sub-analogies (see <a href="#s2">§&nbsp;2</a>) are not so dangerous as the positive analogies&nbsp;<span class="math inline">\(\phi_1\)</span>, which are known to be true of <em>all</em> the instances, but their existence is, evidently, an element of weakness, which we must endeavour to eliminate by the growth of knowledge and the multiplication of instances. A sub-analogy of this kind between the instances <span class="math inline">\(a_r \ldots a_s\)</span> may be written <span class="math inline">\(\underset{a_r \ldots a_s}{A}(\psi_k)\)</span>; and the formula, if it is to take account of all the relevant information, ought, therefore, to be written— <span class="math display">\[g(\phi,f)\Big/\underset{a_1 \ldots a_n}{A}(\phi\phi_1f)
+              \underset{a_1 \ldots a_n}{\bar{A}}(\phi')
+  \prod\left\{\underset{a_r \ldots a_s}{A}(\psi_k)\right\},\]</span> where the terms of <span class="math inline">\(\prod\left\{\underset{a_r \ldots a_s}{A}(\psi_k)\right\}\)</span> stand for the various sub-analogies between sub-classes of the instances, which are not included in&nbsp;<span class="math inline">\(\phi \phi_1 f\)</span> or in&nbsp;<span class="math inline">\(\phi'\)</span>.</p>
+<p><span id="s9" class="paranum"><strong>9.</strong></span> There is now another complexity to be introduced. We must dispense with the assumption that the whole of the analogy covered by the generalisation is known to exist in all the instances. For there may be some instances within our experience, about which our knowledge is incomplete, but which show <em>part</em> of the analogy required by the generalisation and nothing which contradicts it; and such instances afford some support to the generalisation. Suppose that <span class="math inline">\({}_b\phi\)</span>&nbsp;and&nbsp;<span class="math inline">\({}_bf\)</span> are <em>part</em> of <span class="math inline">\(\phi\)</span>&nbsp;and&nbsp;<span class="math inline">\(f\)</span> respectively, then we may have a set of instances <span class="math inline">\(b_1 \ldots b_m\)</span> which show the following analogies: <span class="math display">\[\underset{b_1 \ldots b_m}{A}({}_b\phi\, {}_b\phi_{1} \,{}_bf)
+\underset{b_1 \ldots b_m}{\bar{A}}({}_b\phi')
+\prod\left\{\underset{b_r \ldots b_s}{A}({}_b\psi_k)\right\},\]</span> where <span class="math inline">\({}_b\phi_1\)</span>&nbsp;is the analogy not covered by the generalisation, and so on, as before.</p>
+<p><span id="pg230" class="pagenum">230</span> The formula, therefore, is now as follows: <span class="math display">\[g(\phi,f)\Big/
+\prod_{a,b\ldots}\left\{
+  \underset{a_1 \ldots a_n}{A}({}_a\phi\, {}_a\phi_{1}\, {}_af)
+  \underset{a_1 \ldots a_n}{\bar{A}}({}_a\phi')\right\}
+  \prod\left\{\underset{a_r\, b_s\ldots}{A}(\psi_k)\right\}.\]</span> In this expression <span class="math inline">\({}_a\phi\)</span>,&nbsp;<span class="math inline">\({}_a f\)</span> are the whole <em>or</em> part of <span class="math inline">\(\phi\)</span>,&nbsp;<span class="math inline">\(f\)</span>; the product <span class="math inline">\(\prod\limits_{a,b\ldots}\)</span> is composed of the positive and negative analogies for each of the sets of instances <span class="math inline">\(a_1 \ldots a_n\)</span>, <span class="math inline">\(b_1 \ldots b_m\)</span>,&nbsp;etc.; and the product&nbsp;<span class="math inline">\(\prod\)</span> contains the various sub-analogies of different sub-classes of all the instances <span class="math inline">\(a_1 \ldots a_n\)</span>, <span class="math inline">\(b_1 \ldots b_m\)</span>,&nbsp;etc., regarded as <em>one</em> set.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
+<p><span id="s10" class="paranum"><strong>10.</strong></span> This completes our classification of the <em>positive</em> evidence which supports a generalisation; but the probability may also be affected by a consideration of the negative evidence. We have taken account so far of that part of the evidence only which shows the whole or part of the analogy we require, and we have neglected those instances of which&nbsp;<span class="math inline">\(\phi\)</span>, the condition of the generalisation, or&nbsp;<span class="math inline">\(f\)</span>, its conclusion, or part of&nbsp;<span class="math inline">\(\phi\)</span> or of&nbsp;<span class="math inline">\(f\)</span> is <em>known to be false</em>. Suppose that there are instances of which <span class="math inline">\(\phi\)</span>&nbsp;is true and <span class="math inline">\(f\)</span>&nbsp;false, it is clear that the generalisation is ruined. But cases in which we know <em>part</em> of&nbsp;<span class="math inline">\(\phi\)</span> to be true and <span class="math inline">\(f\)</span>&nbsp;to be false, and are ignorant as to the truth or falsity of the rest of&nbsp;<span class="math inline">\(\phi\)</span>, weaken it to some extent. We must take account, therefore, of analogies <span class="math display">\[\underset{a_1' \ldots a_n''}{A}({}_{a'}\phi\, {}_{a'}\bar f),\]</span> where&nbsp;<span class="math inline">\({}_{a'}\phi\)</span>, part of&nbsp;<span class="math inline">\(\phi\)</span>, is true of all the set, and&nbsp;<span class="math inline">\({}_{a'}f\)</span>, part of&nbsp;<span class="math inline">\(f\)</span>, is false of all the set, while the truth or falsity of some part of <span class="math inline">\(\phi\)</span>&nbsp;and&nbsp;<span class="math inline">\(f\)</span> is unknown. The negative evidence, however, can strengthen as well as weaken the evidence. We deem instances favourably relevant in which <span class="math inline">\(\phi\)</span>&nbsp;and&nbsp;<span class="math inline">\(f\)</span> are both false together.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
+<p>Our final formula, therefore, must include terms, similar to those in the formula which concludes <a href="#s9">§&nbsp;9</a>, not only for sets of instances which show analogies&nbsp;<span class="math inline">\({}_a\phi\, {}_a f\)</span> where <span class="math inline">\({}_a\phi\)</span>&nbsp;and&nbsp;<span class="math inline">\({}_a f\)</span> are parts of <span class="math inline">\(\phi\)</span>&nbsp;and&nbsp;<span class="math inline">\(f\)</span>, but also for sets which show analogies <span class="math inline">\({}_a\bar\phi\, {}_a f\)</span>, <span id="pg231" class="pagenum">231</span> or analogies&nbsp;<span class="math inline">\({}_a\bar{\phi}\, {}_a\bar{f}\)</span>, where <span class="math inline">\({}_a\phi\)</span>&nbsp;and&nbsp;<span class="math inline">\({}_af\)</span> are the whole or part of <span class="math inline">\(\phi\)</span>&nbsp;and&nbsp;<span class="math inline">\(f\)</span>, and <span class="math inline">\(\bar{\phi}\)</span>, <span class="math inline">\(\bar{f}\)</span> are the contradictories of <span class="math inline">\(\phi\)</span>&nbsp;and&nbsp;<span class="math inline">\(f\)</span>.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
+<p>It should be added, perhaps, that the theoretical classification of most empirical arguments in daily use is complicated by the account which we reasonably take of generalisations previously established. We often take account indirectly, therefore, of evidence which supports in some degree other generalisations than that which we are concerned to establish or refute at the moment, but the probability of which is relevant to the problem under investigation.</p>
+<p><span id="s11" class="paranum"><strong>11.</strong></span> The argument will be rendered unnecessarily complex, without much benefit to its theoretical interest, if we deal with the most general case of all. What follows, therefore, will deal with the formula of the third degree of generality, namely— <span class="math display">\[g(\phi,f)\Big/\underset{a_1 \ldots a_n}{A}(\phi\phi_1f)
+              \underset{a_1 \ldots a_n}{\bar{A}}(\phi')
+  \prod\left\{\underset{a_r \ldots a_s}{A}(\psi_k)\right\},\]</span> in which no <em>partial</em> instances occur, <em>i.e.</em>&nbsp;no instances in which part only of the analogy, required by the generalisation, is known to exist. In this third degree of generality, it will be remembered, our knowledge of the characteristics of the instances is incomplete, there is more analogy between the instances than is covered by the generalisation, and there are some sub-analogies to be reckoned with. In the above formula the incompleteness of our knowledge is implicitly recognised in that <span class="math inline">\(\phi \phi_1 f \phi'\)</span> are not between them entirely comprehensive. It is also supposed that all the evidence we have is positive, no knowledge is assumed, that is to say, of instances characterised by the conjunctions <span class="math inline">\({}_a\bar{\phi}\, {}_af\)</span>,&nbsp;<span class="math inline">\({}_a\phi\ {}_a\bar f\)</span>, or&nbsp;<span class="math inline">\({}_a\bar{\phi}\, {}_a\bar f\)</span>, where <span class="math inline">\({}_a\phi\)</span>&nbsp;and&nbsp;<span class="math inline">\({}_a f\)</span> are part of <span class="math inline">\(\phi\)</span>&nbsp;and&nbsp;<span class="math inline">\(f\)</span>.</p>
+<p>An argument, therefore, from experience, in which, on the basis of examined instances, we establish a generalisation applicable beyond these instances, can be strengthened, if we restrict our attention to the simpler type of case, by the following means:</p>
+<p>(1) By reducing the resemblances&nbsp;<span class="math inline">\(\phi_1\)</span> known to be common to all the instances, but ignored as unessential by the generalisation.</p>
+<p>(2) By increasing the differences&nbsp;<span class="math inline">\(\phi'\)</span> known to exist between the instances.</p>
+<p><span id="pg232" class="pagenum">232</span> (3) By diminishing the sub-analogies or unessential resemblances&nbsp;<span class="math inline">\(\psi_k\)</span> known to be common to some of the instances and not known to be false of any.</p>
+<p>These results can generally be obtained in two ways, either by increasing the number of our instances or by increasing our knowledge of those we have.</p>
+<p>The reasons why these methods seem to common sense to strengthen the argument are fairly obvious. The object of&nbsp;(1) is to avoid the possibility that <span class="math inline">\(\phi_1\)</span>&nbsp;as well as&nbsp;<span class="math inline">\(\phi\)</span> is a necessary condition of&nbsp;<span class="math inline">\(f\)</span>. The object of&nbsp;(2) is to avoid the possibility that there may be some resemblances additional to&nbsp;<span class="math inline">\(\phi\)</span>, common to all the instances, which have escaped our notice. The object of&nbsp;(3) is to get rid of indications that the total value of&nbsp;<span class="math inline">\(\phi_1\)</span> may be greater than the known value. When <span class="math inline">\(\phi\phi_1 f\)</span> is the <em>total</em> positive analogy between the instances, so that the known value of&nbsp;<span class="math inline">\(\phi_1\)</span> is its total value, it is&nbsp;(1) which is fundamental; and we need take account of (2)&nbsp;and&nbsp;(3) only when our knowledge of the instances is incomplete. But when our knowledge of the instances is incomplete, so that <span class="math inline">\(\phi_1\)</span>&nbsp;falls short of its total value and we cannot infer&nbsp;<span class="math inline">\(\phi'\)</span> from it, it is better to regard&nbsp;(2) as fundamental; in any case every reduction of&nbsp;<span class="math inline">\(\phi_1\)</span> must increase&nbsp;<span class="math inline">\(\phi'\)</span>.</p>
+<p><span id="s12" class="paranum"><strong>12.</strong></span> I have now attempted to analyse the various ways in which common practice seems to assume that considerations of Analogy can yield us presumptive evidence in favour of a generalisation.</p>
+<p>It has been my object, in making a classification of empirical arguments, not so much to put my results in forms closely similar to those in which problems of generalisation commonly present themselves to scientific investigators, as to inquire whether ultimate uniformities of method can be found beneath the innumerable modes, superficially differing from another, in which we do in fact argue.</p>
+<p>I have not yet attempted to justify this way of arguing. After turning aside to discuss in more detail the method of Pure Induction, I shall make this attempt; or rather I shall try to see <em>what sort</em> of assumptions are capable of justifying empirical reasoning of this kind.</p>
+
+
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p><em>A Treatise of Human Nature.</em><a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Hence <span class="math inline">\(\underset{a_1 \ldots a_n}{A}(\phi) \equiv \phi(a_1) \cdot  \phi(a_2) \ldots \phi(a_n) \equiv \prod \limits^{x=a_n}_{x=a_1} \phi(x)\)</span>.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Hence <span class="math inline">\(\underset{a_1 \ldots a_n}{\bar{A}}(\phi') \equiv \sum^{x=a_s}_{x=a_r}\phi'(x) \cdot  \sum^{x=a_s'}_{x=a_r'} \overline{\phi'(x)}\)</span>.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>If <span class="math inline">\(\psi(a)\)</span> is a proposition and <span class="math inline">\(\psi(a)=h \cdot  \theta(a)\)</span>, where <span class="math inline">\(h\)</span>&nbsp;is a proposition not involving&nbsp;<span class="math inline">\(a\)</span>, then we must regard&nbsp;<span class="math inline">\(\theta(a)\)</span>, not&nbsp;<span class="math inline">\(\psi(a)\)</span>, as the statement <em>about</em>&nbsp;<span class="math inline">\(a\)</span>.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>Even if we want to distinguish between the sub-analogies of the <span class="math inline">\(a\)</span>&nbsp;set and the sub-analogies of the <span class="math inline">\(b\)</span>&nbsp;set, this information can be gathered from the product&nbsp;<span class="math inline">\(\prod\)</span>.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>I am disposed to think that we need not pay attention to instances for which part of&nbsp;<span class="math inline">\(\phi\)</span> is known to be false, and part of&nbsp;<span class="math inline">\(f\)</span> to be true. But the question is a little perplexing.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>Where the conclusion&nbsp;<span class="math inline">\(f\)</span> is simple and not complex (see <a href="#s5">§&nbsp;5</a>), some of these complications cannot, of course, arise.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch18.html" class="pagination-link" aria-label="Chapter XVIII: Introduction">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Chapter XVIII: Introduction</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch20.html" class="pagination-link" aria-label="Chapter XX: The Value of Multiplication of Instances, or Pure Induction">
+        <span class="nav-page-text">Chapter XX: The Value of Multiplication of Instances, or Pure Induction</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

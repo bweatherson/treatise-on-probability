@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Chapter XI: The Theory of Groups, with special reference to Logical Consistence, Inference, and Logical Priority – A Treatise on Probability</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch12.html" rel="next">
+<link href="./ch10.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script>
+  // Let \text{...} inside equations understand text-mode macros (~, \textit, etc.)
+  window.MathJax = {
+    loader: { load: ['[tex]/textmacros'] },
+    tex: { packages: { '[+]': ['textmacros'] } }
+  };
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch10.html">Part II: Fundamental Theorems</a></li><li class="breadcrumb-item"><a href="./ch11.html">Chapter XI: The Theory of Groups, with special reference to Logical Consistence, Inference, and Logical Priority</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">A Treatise on Probability</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About this edition</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I: Fundamental Ideas</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter I: The Meaning of Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter II: Probability in Relation to the Theory of Knowledge</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter III: The Measurement of Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter IV: The Principle of Indifference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter V: Other Methods of Determining Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VI: The Weight of Arguments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VII: Historical Retrospect</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VIII: The Frequency Theory of Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter IX: The Constructive Theory of Part I. Summarized</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II: Fundamental Theorems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter X: Introductory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Chapter XI: The Theory of Groups, with special reference to Logical Consistence, Inference, and Logical Priority</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XII: The Definitions and Axioms of Inference and Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIII: The Fundamental Theorems of Necessary Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIV: The Fundamental Theorems of Probable Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XV: Numerical Measurement and Approximation of Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVI: Observations on the Theorems of Chapter XIV. and their Developments, including Testimony</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVII: Some Problems in Inverse Probability, including Averages</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III: Induction and Analogy</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVIII: Introduction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIX: The Nature of Argument by Analogy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XX: The Value of Multiplication of Instances, or Pure Induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch21.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXI: The Nature of Inductive Argument Continued</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch22.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXII: The Justification of these Methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch23.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIII: Some Historical Notes on Induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notes-part3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes on Part III</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV: Some Philosophical Applications of Probability</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch24.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIV: The Meanings of Objective Chance, and of Randomness</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch25.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXV: Some Problems arising out of the Discussion of Chance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch26.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVI: The Application of Probability to Conduct</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V: The Foundations of Statistical Inference</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch27.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVII: The Nature of Statistical Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch28.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVIII: The Law of Great Numbers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch29.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIX: The Use of <em>à priori</em> Probabilities for the Prediction of Statistical Frequency—the Theorems of Bernoulli, Poisson, and Tchebycheff</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch30.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXX: The Mathematical use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Laplace</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch31.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXI: The Inversion of Bernoulli’s Theorem</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch32.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXII: The Inductive use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Lexis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch33.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXIII: Outline of a Constructive Theory</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bibliography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bibliography</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./subject-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Index</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch10.html">Part II: Fundamental Theorems</a></li><li class="breadcrumb-item"><a href="./ch11.html">Chapter XI: The Theory of Groups, with special reference to Logical Consistence, Inference, and Logical Priority</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Chapter XI: The Theory of Groups, with special reference to Logical Consistence, Inference, and Logical Priority</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><span id="pg123" class="pagenum">123</span> <span id="s1" class="paranum"><strong>1.</strong></span> The Theory of Probability deals with the relation between two sets of propositions, such that, if the first set is known to be true, the second can be known with the appropriate degree of probability by argument from the first.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> The relation, however, also exists when the first set is not known to be true and is hypothetical.</p>
+<p>In a symbolical treatment of the subject it is important that we should be free to consider <em>hypothetical</em> premisses, and to take account of relations of probability as existing between <em>any</em> pair of sets of propositions, whether or not the premiss is actually part of knowledge. But in acting thus we must be careful to avoid two possible sources of error.</p>
+<p><span id="s2" class="paranum"><strong>2.</strong></span> The first is that which is liable to arise wherever <em>variables</em> are concerned. This was mentioned in passing in <a href="./ch04.html#s18">§&nbsp;18</a>&nbsp;of <a href="./ch04.html">Chapter&nbsp;IV</a>. We must remember that whenever we substitute for a variable some particular value of it, this may so affect the relevant evidence as to modify the probability. This danger is always present except where, as in the first half of <a href="./ch13.html">Chapter&nbsp;XIII</a>., the conclusions respecting the variable are <em>certain</em>.</p>
+<p><span id="s3" class="paranum"><strong>3.</strong></span> The second difficulty is of a different character. Our premisses may be hypothetical and not actually the subject of knowledge. But must they not be <em>possible</em> subjects of knowledge? How are we to deal with hypothetical premisses which are self-contradictory or formally inconsistent with themselves, and which cannot be the subject of rational belief of any degree?</p>
+<p><span id="pg124" class="pagenum">124</span> Whether or not a relation of probability can be held to exist between a conclusion and a self-inconsistent premiss, it will be convenient to exclude such relations from our scheme, so as to avoid having to provide for anomalies which can have no interest in an account of the actual processes of valid reasoning. Where a premiss is inconsistent with itself it cannot be required.</p>
+<p><span id="s4" class="paranum"><strong>4.</strong></span> Let us term the collection of propositions, which are logically involved in the premisses in the sense that they follow from them, or, in other words, stand to them in the relation of certainty,<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> the <em>group</em> specified by the premisses. That is to say, we define a group as <em>containing</em> all the propositions logically involved in any of the premisses or in any conjunction of them; and as <em>excluding</em> all the propositions the contradictories of which are logically involved in any of the premisses or in any conjunction of them.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> To say, therefore, that a proposition follows from a premiss, is the same thing as to say that it belongs to the group which the premiss specifies.</p>
+<p>The idea of a ‘group’ will then enable us to define ‘logical consistency.’ If any part of the premisses specifies a group containing a proposition, the contradictory of which is contained in a group specified by some other part, the premisses are <em>logically inconsistent</em>; otherwise they are logically consistent. In short, premisses are inconsistent if a proposition ‘follows from’ one part of them, and its contradictory from another part.</p>
+<p><span id="s5" class="paranum"><strong>5.</strong></span> We have still, however, to make precise what we mean in this definition by one proposition <em>following from</em> or being <em>logically involved in</em> the truth of another. We seem to intend by these expressions some kind of transition by means of a <em>logical principle.</em> A logical principle cannot be better defined, I think, than in terms of what in Mr.&nbsp;Russell’s <em>Logic of Implication</em> is termed a formal implication. ‘<span class="math inline">\(p\)</span>&nbsp;implies&nbsp;<span class="math inline">\(q\)</span>’ is a <em>formal implication</em> if ‘not-<span class="math inline">\(p\)</span>&nbsp;or&nbsp;<span class="math inline">\(q\)</span>’ is formally true; and a proposition is formally true, if it is a value of a propositional function, in which all the constituents other <span id="pg125" class="pagenum">125</span> than the arguments are logical constants, and of which all the values are true.</p>
+<p>We might define a <em>group</em> in such a way that all logical principles belonged to every group. In this case <em>all</em> formally true propositions would belong to every group. This definition is logically precise and would lead to a coherent theory. But it possesses the defect of not closely corresponding to the methods of reasoning we actually employ, because all logical principles are not in fact known to us. And even in the case of those which we do know, there seems to be a logical order (to which on the above definition we cannot give a sense) amongst propositions, which are about logical constants and are formally true, just as there is amongst propositions which are not formally true. Thus, if we were to assume the premisses in every argument to include all formally true propositions, the sphere of probable argument would be limited to what (in contradistinction to formally true propositions) we may term empirical propositions.</p>
+<p><span id="s6" class="paranum"><strong>6.</strong></span> For this reason, therefore, I prefer a narrower definition—which shall correspond more exactly to what we seem to mean when we say that one proposition follows from another. Let us define a <em>group</em> of propositions as a set of propositions such that:</p>
+<p>(i.)&nbsp;if the proposition ‘<span class="math inline">\(p\)</span>&nbsp;is formally true’ belongs to the group, all propositions which are instances of the same formal propositional function also belong to it;</p>
+<p>(ii.)&nbsp;if the proposition&nbsp;<span class="math inline">\(p\)</span> and the proposition ‘<span class="math inline">\(p\)</span>&nbsp;implies&nbsp;<span class="math inline">\(q\)</span>’ both belong to it, then the proposition&nbsp;<span class="math inline">\(q\)</span> also belongs to it;</p>
+<p>(iii.)&nbsp;if any proposition&nbsp;<span class="math inline">\(p\)</span> belongs to it, then the contradictory of&nbsp;<span class="math inline">\(p\)</span> is excluded from it.</p>
+<p>According to this definition all processes of certain inference are wholly composed of steps each of which is of one of two simple types (and if we like we might perhaps regard the first as comprehending the other). I do not feel certain that these conditions may not be narrower than what we mean when we say that one proposition follows from another. But it is not necessary for the purpose of defining a group, to dogmatise as to whether any other additional methods of inference are, or are not, open to us. If we define a group as the propositions logically involved in the premisses in the above sense, and prescribe that the premisses of an argument in probability must specify a group not <em>less</em> extensive than this, we are placing the <em>minimum</em> amount of restriction upon <span id="pg126" class="pagenum">126</span> the form of our premisses. If, sometimes or as a rule, our premisses in fact include some more powerful principle of argument, so much the better.</p>
+<p>In the formal rules of probability which follow, it will be postulated that the set of propositions, which form the premiss of any argument, must not be inconsistent. The premiss must, that is to say, specify a ‘group’ in the sense that no part of the premiss must exclude a proposition which follows from another part. But for this purpose we do not need to dogmatise as to what the <em>criterion</em> is of inference or certainty.</p>
+<p><span id="s7" class="paranum"><strong>7.</strong></span> It will be convenient at this point to define a term which expresses the relation converse to that which exists between a set of propositions and the group which they specify. The propositions <span class="math inline">\(p_1, p_2 \ldots p_n\)</span> are said to be <em>fundamental</em> to the group&nbsp;<span class="math inline">\(h\)</span> if (i.)&nbsp;they themselves belong to the group (which involves their being consistent with one another); (ii.)&nbsp;if between them they completely specify the group; and (iii.)&nbsp;if none of them belong to the group specified by the rest (for if <span class="math inline">\(p_r\)</span>&nbsp;belongs to the group specified by the rest, this term is redundant).</p>
+<p>When the fundamental set is <em>uniquely</em> determined, a group&nbsp;<span class="math inline">\(h'\)</span> is a subgroup to the group&nbsp;<span class="math inline">\(h\)</span>, if the set fundamental to&nbsp;<span class="math inline">\(h'\)</span> is included in the set fundamental to&nbsp;<span class="math inline">\(h\)</span>.</p>
+<p>Logically there can be more than one distinct set of propositions fundamental to a given group; and some extra-logical test must be applied before the fundamental set is determined uniquely. On the other hand, a group is completely determined when the constituent propositions of the fundamental set are given. Further, any consistent set of propositions evidently specifies some group, although such a set may contain propositions <em>additional</em> to those which are fundamental to the group it specifies. It is clear also that only one group can be specified by a given set of consistent propositions. The members of a group are, we may say, <em>rationally bound up</em> with the set of propositions fundamental to it.</p>
+<p><span id="s8" class="paranum"><strong>8.</strong></span> If Mr.&nbsp;Bertrand Russell is right, the whole of pure mathematics and of formal logic follows, in the sense defined above, from a small number of primitive propositions. The group, therefore, which is specified by these primitive propositions, includes the most remote deductions not only amongst those known to mathematicians, but amongst those which time <span id="pg127" class="pagenum">127</span> and skill have not yet served to solve. If we define certainty in a logical and not a psychological sense, it seems necessary, if our premisses include the essential axioms, to regard as certain all propositions which follow from these, whether or not they are known to us. Yet it seems as if there must be some logical sense in which unproved mathematical theorems—some of those, for instance, which deal with the theory of numbers—can be likely or unlikely, and in which a proposition of this kind, which has been suggested to us by analogy or supported by induction, can possess an intermediate degree of probability.</p>
+<p>There can be no doubt, I think, that the logical relation of certainty does exist in these cases in which lack of skill or insight prevents our apprehending it, in spite of the fact that sufficient premisses, including sufficient logical principles, are known to us. In these cases we must say, what we are not permitted to say when the indeterminacy arises from lack of premisses, that the probability is <em>unknown</em>. There is still a sense, however, in which in such a case the knowledge we actually possess can be, in a logical sense, only probable. While the relation of certainty exists between the fundamental axioms and every mathematical hypothesis (or its contradictory), there are other data in relation to which these hypotheses possess intermediate degrees of probability. If we are unable through lack of skill to discover the relation of probability which an hypothesis does in fact bear towards one set of data, this set is practically useless, and we must fix our attention on some other set in relation to which the probability is not unknown. When Newton held that the binomial theorem possessed for empirical reasons sufficient probability to warrant a further investigation of it, it was not in relation to the axioms of mathematics, whether he knew them or not, that the probability existed, but in relation to his empirical evidence combined, perhaps, with <em>some</em> of the axioms. There is, in short, an exception to the rule that we must always consider the probability of any conclusion in relation to the whole of the data in our possession. When the relation of the conclusion to the whole of our evidence cannot be known, then we must be guided by its relation to some part of the evidence. When, therefore, in later chapters I speak of a formal proposition as possessing an intermediate degree of probability, this will always be in relation <span id="pg128" class="pagenum">128</span> to evidence from which the proposition does not logically follow in the sense defined in&nbsp;<a href="#s6">§&nbsp;6</a>.</p>
+<p><span id="s9" class="paranum"><strong>9.</strong></span> It follows from the preceding definitions that a proposition is <em>certain</em> in relation to a given premiss, or, in other words, <em>follows from</em> this premiss if it is included in the group which that premiss specifies. It is <em>impossible</em> if it is excluded from the group—if, that is to say, its contradictory follows from the premiss. We often say, somewhat loosely, that two propositions are contradictory to one another, when they are inconsistent in the sense that, relative to our evidence, they cannot belong to the same group. On the other hand, a proposition, which is not itself included in the group specified by the premiss and whose contradictory is not included either, has in relation to the premiss an intermediate degree of probability.</p>
+<p>If <span class="math inline">\(a\)</span>&nbsp;follows from&nbsp;<span class="math inline">\(h\)</span> and is, therefore, included in the group specified by&nbsp;<span class="math inline">\(h\)</span>, this is denoted by <span class="math inline">\(a/h = 1\)</span>. The relation of certainty, that is to say, is denoted by the symbol of unity. The reason why this notation is useful and has been adopted by common consent will appear when the meaning of the <em>product</em> of a pair of relations of probability has been explained. If we represent the relation of certainty by&nbsp;<span class="math inline">\(\gamma\)</span> and any other probability by&nbsp;<span class="math inline">\(\alpha\)</span>, the product <span class="math inline">\(\alpha\cdot \gamma = \alpha\)</span>. Similarly, if <span class="math inline">\(a\)</span>&nbsp;is excluded from the group specified by&nbsp;<span class="math inline">\(h\)</span> and is impossible in relation to it, this is denoted by <span class="math inline">\(a/h = 0\)</span>. The use of the symbol zero to denote impossibility arises out of the fact that, if <span class="math inline">\(\omega\)</span>&nbsp;denotes impossibility and <span class="math inline">\(\alpha\)</span>&nbsp;any other relation of probability, then, in the senses of multiplication and addition to be defined later, the product <span class="math inline">\(\alpha\cdot \omega = \omega\)</span>, and the sum <span class="math inline">\(\alpha + \omega = \alpha\)</span>. Lastly, if <span class="math inline">\(a\)</span>&nbsp;is not included in the group specified by&nbsp;<span class="math inline">\(h\)</span>, this is written <span class="math inline">\(a/h\neq 1\)</span> or <span class="math inline">\(a/h &lt; 1\)</span>; and if it is not excluded, this is written <span class="math inline">\(a/h\neq 0\)</span> or <span class="math inline">\(a/h &gt; 0\)</span>.</p>
+<p><span id="s10" class="paranum"><strong>10.</strong></span> The theory of groups now enables us to give an account, with the aid of some further conceptions, of logical priority and of the true nature of inference. The groups, to which we refer the arguments by which we actually reason, are not arbitrarily chosen. They are determined by those propositions of which we have direct knowledge. Our group of reference is specified by those direct judgments in which we personally <em>rationally certify</em> the truth of some propositions and the falsity of others. So long as it is undetermined, or not determined uniquely, which propositions are fundamental, it is not possible to discover <span id="pg129" class="pagenum">129</span> a necessary order amongst propositions or to show in what way a true proposition ‘follows from’ one true premiss rather than another. But when we have determined what propositions are fundamental, by selecting those which we know directly to be true, or in some other way, then a meaning can be attached to priority and to the distinction between inference and implication. When the propositions which we know directly are given, there is a logical order amongst those other propositions which we know indirectly and by argument.</p>
+<p><span id="s11" class="paranum"><strong>11.</strong></span> It will be useful to distinguish between those groups which are hypothetical and those of which the fundamental set is known to be true. We will term the former <em>hypothetical groups</em> and the latter <em>real groups</em>. To the real group, which contains all the propositions which are known to be true, we may assign the old logical term <em>Universe of Reference</em>. While knowledge is here taken as the criterion of a real group, what follows will be equally valid whatever criterion is taken, so long as the fundamental set is in some manner or other determined uniquely.</p>
+<p>If it is impossible for us to know a proposition&nbsp;<span class="math inline">\(p\)</span> except by inference from a knowledge of&nbsp;<span class="math inline">\(q\)</span>, so that we cannot know <span class="math inline">\(p\)</span>&nbsp;to be true unless we already know&nbsp;<span class="math inline">\(q\)</span>, this may be expressed by saying that ‘<span class="math inline">\(p\)</span>&nbsp;requires&nbsp;<span class="math inline">\(q\)</span>’. More precisely <em>requirement</em> is defined as follows:</p>
+<p><em><span class="math inline">\(p\)</span>&nbsp;does not require&nbsp;<span class="math inline">\(q\)</span></em> if there is some real group to which <span class="math inline">\(p\)</span>&nbsp;belongs and <span class="math inline">\(q\)</span>&nbsp;does not belong, <em>i.e.</em>&nbsp;if there is a real group&nbsp;<span class="math inline">\(h\)</span> such that <span class="math inline">\(p/h = 1\)</span>, <span class="math inline">\(q/h \neq 1\)</span>; hence</p>
+<p><em><span class="math inline">\(p\)</span>&nbsp;requires&nbsp;<span class="math inline">\(q\)</span></em> if there is <em>no</em> real group to which <span class="math inline">\(p\)</span>&nbsp;belongs and <span class="math inline">\(q\)</span>&nbsp;does not belong.</p>
+<p><em><span class="math inline">\(p\)</span>&nbsp;does not require&nbsp;<span class="math inline">\(q\)</span> within the group&nbsp;<span class="math inline">\(h\)</span></em>, if the group&nbsp;<span class="math inline">\(h\)</span>, to which <span class="math inline">\(p\)</span>&nbsp;belongs, contains a subgroup<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a>&nbsp;<span class="math inline">\(h'\)</span> to which <span class="math inline">\(p\)</span>&nbsp;belongs and <span class="math inline">\(q\)</span>&nbsp;does not belong; <em>i.e.</em>&nbsp;if there is a group&nbsp;<span class="math inline">\(h'\)</span> such that <span class="math inline">\(h'/h = 1\)</span>, <span class="math inline">\(p/h' = 1\)</span>, <span class="math inline">\(q/h' \neq 1\)</span>. This reduces to the proposition next but one above if <span class="math inline">\(h\)</span>&nbsp;is the Universe of Reference. In <a href="#s13">§&nbsp;13</a> these definitions will be generalised to cover intermediate degrees of probability.</p>
+<p><span id="s12" class="paranum"><strong>12.</strong></span> Inference and logical priority can be defined in terms of requirement and real groups. It is convenient to distinguish two types of inference corresponding to hypothetical and real <span id="pg130" class="pagenum">130</span> groups—<em>i.e.</em>&nbsp;to cases where the argument is only hypothetical, and cases where the conclusion can be asserted:</p>
+<p><em>Hypothetical Inference.</em>—‘If <span class="math inline">\(p\)</span>,&nbsp;<span class="math inline">\(q\)</span>,’ which may also be read ‘<span class="math inline">\(q\)</span>&nbsp;is hypothetically inferrible from&nbsp;<span class="math inline">\(p\)</span>,’ means that there is a real group&nbsp;<span class="math inline">\(h\)</span> such that <span class="math inline">\(q/ph = 1\)</span>, and <span class="math inline">\(q/h \neq 1\)</span>. In order that this may be the case, <span class="math inline">\(ph\)</span>&nbsp;must specify a group; <em>i.e.</em>&nbsp;<span class="math inline">\(p/h \neq 0\)</span>, or in other words <span class="math inline">\(p\)</span>&nbsp;must not be excluded from&nbsp;<span class="math inline">\(h\)</span>. Hypothetical inference is also equivalent to: ‘<span class="math inline">\(p\)</span>&nbsp;implies&nbsp;<span class="math inline">\(q\)</span>’ and ‘<span class="math inline">\(p\)</span>&nbsp;implies&nbsp;<span class="math inline">\(q\)</span>’ does not require&nbsp;‘<span class="math inline">\(q\)</span>’. In other words, <span class="math inline">\(q\)</span>&nbsp;is hypothetically inferrible from&nbsp;<span class="math inline">\(p\)</span>, if we know that <span class="math inline">\(q\)</span>&nbsp;is true or <span class="math inline">\(p\)</span>&nbsp;is false and if we can know this without first knowing either that <span class="math inline">\(q\)</span>&nbsp;is true or that <span class="math inline">\(p\)</span>&nbsp;is false.</p>
+<p><em>Assertoric Inference.</em>—‘<span class="math inline">\(p \therefore q\)</span>,’ which may be read ‘<span class="math inline">\(p\)</span>&nbsp;therefore&nbsp;<span class="math inline">\(q\)</span>’ or ‘<span class="math inline">\(q\)</span>&nbsp;may be asserted by inference from&nbsp;<span class="math inline">\(p\)</span>,’ means that ‘if&nbsp;<span class="math inline">\(p\)</span>,&nbsp;<span class="math inline">\(q\)</span>’ is true, and in addition ‘<span class="math inline">\(p\)</span>’&nbsp;belongs to a real group; <em>i.e.</em>&nbsp;there are proper groups <span class="math inline">\(h\)</span>&nbsp;and&nbsp;<span class="math inline">\(h'\)</span> such that <span class="math inline">\(p/h = 1\)</span>, <span class="math inline">\(q/ph' = 1\)</span>, <span class="math inline">\(q/h' \neq 1\)</span>, and <span class="math inline">\(p/h' \neq 0\)</span>.</p>
+<p><em><span class="math inline">\(p\)</span>&nbsp;is prior to&nbsp;<span class="math inline">\(q\)</span></em> when <span class="math inline">\(p\)</span>&nbsp;does not require&nbsp;<span class="math inline">\(q\)</span>, and <span class="math inline">\(q\)</span>&nbsp;requires&nbsp;<span class="math inline">\(p\)</span>, when, that is to say, we can know&nbsp;<span class="math inline">\(p\)</span> without knowing&nbsp;<span class="math inline">\(q\)</span>, but not&nbsp;<span class="math inline">\(q\)</span> unless we first know&nbsp;<span class="math inline">\(p\)</span>.</p>
+<p><em><span class="math inline">\(p\)</span>&nbsp;is prior to&nbsp;<span class="math inline">\(q\)</span> within the group&nbsp;<span class="math inline">\(h\)</span></em> when <span class="math inline">\(p\)</span>&nbsp;does not require&nbsp;<span class="math inline">\(q\)</span> within the group, and <span class="math inline">\(q\)</span>&nbsp;does require&nbsp;<span class="math inline">\(p\)</span> within the group.</p>
+<p>It follows from this and from the preceding definitions that, if a proposition is fundamental in the sense that we can only know it directly, there is no proposition prior to it; and, more generally, that, if a proposition is fundamental to a given group, there is no proposition prior to it within the group.</p>
+<p><span id="s13" class="paranum"><strong>13.</strong></span> We can now apply the conception of requirement to intermediate degrees of probability. The notation adopted is, it will be remembered, as follows:</p>
+<p><span class="math inline">\(p/h = \alpha\)</span> means that the proposition&nbsp;<span class="math inline">\(p\)</span> has the probable relation of degree&nbsp;<span class="math inline">\(\alpha\)</span> to the proposition&nbsp;<span class="math inline">\(h\)</span>; while it is postulated that <span class="math inline">\(h\)</span>&nbsp;is self-consistent and therefore specifies a group.</p>
+<p><span class="math inline">\(p/h = 1\)</span> means that <span class="math inline">\(p\)</span>&nbsp;follows from&nbsp;<span class="math inline">\(h\)</span> and is, therefore, included in the group specified by&nbsp;<span class="math inline">\(h\)</span>.</p>
+<p><span class="math inline">\(p/h = 0\)</span> means that <span class="math inline">\(p\)</span>&nbsp;is excluded from the group specified by&nbsp;<span class="math inline">\(h\)</span>.</p>
+<p>If <span class="math inline">\(h\)</span>&nbsp;specifies the Universe of Reference, <em>i.e.</em>&nbsp;if its group comprehends the whole of our knowledge, <span class="math inline">\(p/h\)</span>&nbsp;is called <em>the absolute probability of&nbsp;<span class="math inline">\(p\)</span></em>, or (for short) <em>the probability of&nbsp;<span class="math inline">\(p\)</span></em>; and if <span class="math inline">\(p/h = 1\)</span> and <span class="math inline">\(h\)</span>&nbsp;specifies any real group, <span class="math inline">\(p\)</span>&nbsp;is said to be <em>absolutely certain</em> <span id="pg131" class="pagenum">131</span> or (for short) <em>certain</em>. Thus <span class="math inline">\(p\)</span>&nbsp;is ‘certain’ if it is a member of a real group, and a ‘certain’ proposition is one which we know to be true. Similarly if <span class="math inline">\(p/h = 0\)</span> under the same conditions, <span class="math inline">\(p\)</span>&nbsp;is <em>absolutely impossible</em>, or (for short) <em>impossible</em>. Thus an ‘impossible’ proposition is one which we know to be false.</p>
+<p>The definition of requirement, when it is generalised so as to take account of intermediate degrees of probability, becomes, it will be seen, equivalent to that of relevance:</p>
+<p><em>The probability of&nbsp;<span class="math inline">\(p\)</span> does not require&nbsp;<span class="math inline">\(q\)</span> within the group&nbsp;<span class="math inline">\(h\)</span></em>, if there is a subgroup&nbsp;<span class="math inline">\(h'\)</span> such that, for every subgroup&nbsp;<span class="math inline">\(h''\)</span> which includes&nbsp;<span class="math inline">\(h'\)</span> and is included in&nbsp;<span class="math inline">\(h\)</span> (<em>i.e.</em>&nbsp;<span class="math inline">\(h'/h'' = 1\)</span>, <span class="math inline">\(h''/h = 1\)</span>), <span class="math inline">\(p/h'' = p/h'\)</span>, and <span class="math inline">\(q/h' \neq q/h\)</span>.</p>
+<p>When <span class="math inline">\(p\)</span>&nbsp;is included in the group&nbsp;<span class="math inline">\(h\)</span>, this definition reduces to the definition of requirement given in&nbsp;<a href="#s11">§&nbsp;11</a>.</p>
+<p><span id="s14" class="paranum"><strong>14.</strong></span> The importance of the theory of groups arises as soon as we admit that there are <em>some</em> propositions which we take for granted without argument, and that all arguments, whether demonstrative or probable, consist in the relating of other conclusions to these as premisses.</p>
+<p>The particular propositions, which are in fact fundamental to the Universe of Reference, vary from time to time and from person to person. Our theory must also be applicable to hypothetical Universes. Although a particular Universe of Reference may be defined by considerations which are partly psychological, when once the Universe is given, our theory of the relation in which other propositions stand towards it is entirely logical.</p>
+<p>The formal development of the theory of argument from imposed and limited premisses, which is attempted in the following chapters, resembles in its general method other parts of formal logic. We seek to establish implications between our primitive axioms and the derivative propositions, without specific reference to what particular propositions are fundamental in our actual Universe of Reference.</p>
+<p>It will be seen more clearly in the following chapters that the laws of inference are the laws of probability, and that the former is a particular case of the latter. The relation of a proposition to a group depends upon the relevance to it of the group, and a group is relevant in so far as it contains a necessary or sufficient condition of the proposition, or a necessary or sufficient condition of a necessary or sufficient condition, and so on; a condition <span id="pg132" class="pagenum">132</span> being necessary if every hypothetical group, which includes the proposition together with the Universe of Reference, includes the condition, and sufficient if every hypothetical group, which includes the condition together with the Universe of Reference, includes the proposition.</p>
+
+
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>Or more strictly, “perception of which, together with knowledge of the first set, justifies an appropriate degree of rational belief about the second.”<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>‘<span class="math inline">\(a\)</span>&nbsp;can be inferred from&nbsp;<span class="math inline">\(b\)</span>,’ ‘<span class="math inline">\(a\)</span>&nbsp;follows from&nbsp;<span class="math inline">\(b\)</span>,’ ‘<span class="math inline">\(a\)</span>&nbsp;is certain in relation to&nbsp;<span class="math inline">\(b\)</span>,’ ‘<span class="math inline">\(a\)</span>&nbsp;is logically involved in&nbsp;<span class="math inline">\(b\)</span>,’ I regard as equivalent expressions, the precise meaning of which will be defined in succeeding paragraphs. ‘<span class="math inline">\(a\)</span>&nbsp;is implied by&nbsp;<span class="math inline">\(b\)</span>,’ I use in a different sense, namely, in Mr.&nbsp;Russell’s sense, as the equivalent of ‘<span class="math inline">\(b\)</span>&nbsp;or not-<span class="math inline">\(a\)</span>.’<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>For the conception of a <em>group</em>, and for many other notions and definitions in the course of this chapter—those, for example, of a real group and of logical priority—I am largely indebted to Mr.&nbsp;W.&nbsp;E. Johnson. The origination of the theory of groups is due to him.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Subgroups have only been defined, it must be noticed (see <a href="#s7">§&nbsp;7</a> above) when the fundamental set of the group has been, in some way, uniquely determined.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch10.html" class="pagination-link" aria-label="Chapter X: Introductory">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Chapter X: Introductory</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch12.html" class="pagination-link" aria-label="Chapter XII: The Definitions and Axioms of Inference and Probability">
+        <span class="nav-page-text">Chapter XII: The Definitions and Axioms of Inference and Probability</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

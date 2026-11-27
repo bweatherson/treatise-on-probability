@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Chapter XXIX: The Use of à priori Probabilities for the Prediction of Statistical Frequency—the Theorems of Bernoulli, Poisson, and Tchebycheff – A Treatise on Probability</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch30.html" rel="next">
+<link href="./ch28.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script>
+  // Let \text{...} inside equations understand text-mode macros (~, \textit, etc.)
+  window.MathJax = {
+    loader: { load: ['[tex]/textmacros'] },
+    tex: { packages: { '[+]': ['textmacros'] } }
+  };
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch27.html">Part V: The Foundations of Statistical Inference</a></li><li class="breadcrumb-item"><a href="./ch29.html">Chapter XXIX: The Use of <em>à priori</em> Probabilities for the Prediction of Statistical Frequency—the Theorems of Bernoulli, Poisson, and Tchebycheff</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">A Treatise on Probability</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About this edition</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I: Fundamental Ideas</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter I: The Meaning of Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter II: Probability in Relation to the Theory of Knowledge</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter III: The Measurement of Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter IV: The Principle of Indifference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter V: Other Methods of Determining Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VI: The Weight of Arguments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VII: Historical Retrospect</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VIII: The Frequency Theory of Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter IX: The Constructive Theory of Part I. Summarized</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II: Fundamental Theorems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter X: Introductory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XI: The Theory of Groups, with special reference to Logical Consistence, Inference, and Logical Priority</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XII: The Definitions and Axioms of Inference and Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIII: The Fundamental Theorems of Necessary Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIV: The Fundamental Theorems of Probable Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XV: Numerical Measurement and Approximation of Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVI: Observations on the Theorems of Chapter XIV. and their Developments, including Testimony</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVII: Some Problems in Inverse Probability, including Averages</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III: Induction and Analogy</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVIII: Introduction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIX: The Nature of Argument by Analogy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XX: The Value of Multiplication of Instances, or Pure Induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch21.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXI: The Nature of Inductive Argument Continued</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch22.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXII: The Justification of these Methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch23.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIII: Some Historical Notes on Induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notes-part3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes on Part III</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV: Some Philosophical Applications of Probability</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch24.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIV: The Meanings of Objective Chance, and of Randomness</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch25.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXV: Some Problems arising out of the Discussion of Chance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch26.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVI: The Application of Probability to Conduct</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V: The Foundations of Statistical Inference</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch27.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVII: The Nature of Statistical Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch28.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVIII: The Law of Great Numbers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch29.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Chapter XXIX: The Use of <em>à priori</em> Probabilities for the Prediction of Statistical Frequency—the Theorems of Bernoulli, Poisson, and Tchebycheff</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch30.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXX: The Mathematical use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Laplace</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch31.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXI: The Inversion of Bernoulli’s Theorem</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch32.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXII: The Inductive use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Lexis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch33.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXIII: Outline of a Constructive Theory</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bibliography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bibliography</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./subject-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Index</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch27.html">Part V: The Foundations of Statistical Inference</a></li><li class="breadcrumb-item"><a href="./ch29.html">Chapter XXIX: The Use of <em>à priori</em> Probabilities for the Prediction of Statistical Frequency—the Theorems of Bernoulli, Poisson, and Tchebycheff</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Chapter XXIX: The Use of <em>à priori</em> Probabilities for the Prediction of Statistical Frequency—the Theorems of Bernoulli, Poisson, and Tchebycheff</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="epigraph">
+<p><span id="pg337" class="pagenum">337</span> Hoc igitur est illud Problema, quod evulgandum hoc loco proposui, postquam jam per vicennium pressi, et cujus tum novitas, tum summa utilitas cum pari conjuncta difficultate omnibus reliquis hujus doctrinae capitibus pondus et pretium superaddere potest.—<span class="smallcaps">Bernoulli</span>.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+</div>
+<p><span id="s1" class="paranum"><strong>1.</strong></span> <span class="smallcaps">Bernoulli’s</span> Theorem is generally regarded as the central theorem of statistical probability. It embodies the first attempt to deduce the measures of statistical frequencies from the measures of individual probabilities, and it is a sufficient fruit of the twenty years which Bernoulli alleges that he spent in reaching his result, if out of it the conception first arose of general laws amongst masses of phenomena, in spite of the uncertainty of each particular case. But, as we shall see, the theorem is only valid subject to stricter qualifications, than have always been remembered, and in conditions which are the exception, not the rule.</p>
+<p>The problem, to be discussed in this chapter, is as follows: Given a series of occasions, the probability<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> of the occurrence of a certain event at each of which is known relative to certain initial <em>data</em>&nbsp;<span class="math inline">\(h\)</span>, on what proportion of these occasions may we reasonably anticipate the occurrence of the event? Given, that is to say, the individual probability of each of a series of events <em>à&nbsp;priori</em>, what statistical frequency of occurrence of these events is to be anticipated over the whole series? Beginning with Bernoulli’s Theorem, we will consider the various solutions of this problem which have been propounded, and endeavour to <span id="pg338" class="pagenum">338</span> determine the proper limits within which each method has validity.</p>
+<p><span id="s2" class="paranum"><strong>2.</strong></span> Bernoulli’s Theorem in its simplest form is as follows: If the probability of an event’s occurrence under certain conditions is&nbsp;<span class="math inline">\(p\)</span>, then, if these conditions are present on <span class="math inline">\(m\)</span>&nbsp;occasions, the most probable number of the event’s occurrences is&nbsp;<span class="math inline">\(mp\)</span> (or the nearest integer to this), <em>i.e.</em>&nbsp;the most probable <em>proportion</em> of its occurrences to the total number of occasions is&nbsp;<span class="math inline">\(p\)</span>: further, the probability that the proportion of the event’s occurrences will diverge from the most probable proportion&nbsp;<span class="math inline">\(p\)</span> by less than a given amount&nbsp;<span class="math inline">\(b\)</span>, increases as <span class="math inline">\(m\)</span>&nbsp;increases, the value of this probability being calculable by a process of approximation.</p>
+<p>The probability of the event’s occurring <span class="math inline">\(n\)</span>&nbsp;times and failing <span class="math inline">\(m - n\)</span>&nbsp;times out of the <span class="math inline">\(m\)</span>&nbsp;occasions is (subject to certain conditions to be elucidated later) <span class="math inline">\(p^n q^{m-n}\)</span> multiplied by the coefficient of this expression in the expansion of <span class="math inline">\((p + q)^m\)</span>, where <span class="math inline">\(p + q = 1\)</span>. If we write <span class="math inline">\(n = mp - h\)</span>, this term is <span class="math inline">\(\dfrac{m!}{(mp - h)!(mq + h)!} p^n q^{m-n}\)</span>. It is easily shown that this is a maximum when <span class="math inline">\(h = 0\)</span>, <em>i.e.</em>&nbsp;when <span class="math inline">\(n = mp\)</span> (or the nearest integer to this, where <span class="math inline">\(mp\)</span>&nbsp;is not integral). This result constitutes the first part of Bernoulli’s Theorem.</p>
+<p>For the second part of the theorem some method of approximation is required. Provided that <span class="math inline">\(m\)</span>&nbsp;is large, we can simplify the expression <span class="math inline">\(\dfrac{m!}{(mp - h)!(mq + h)!} p^n q^{m - n}\)</span> by means of Stirling’s Theorem, and obtain as its approximate value <span class="math display">\[\frac{1}{\sqrt{2\pi mpq}}e^{-\frac{h^2}{2mpq}}\]</span> As before, this is a maximum when <span class="math inline">\(h = 0\)</span>, <em>i.e.</em>&nbsp;when <span class="math inline">\(n = mp\)</span>.</p>
+<p>It is possible, of course, by more complicated formulae to obtain closer approximations than this.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> But there is an objection, which can be raised to this approximation, quite distinct from the fact that it does not furnish a result correct to as many places of decimals as it might. This is, that the approximation is independent of the sign of&nbsp;<span class="math inline">\(h\)</span>, whereas the original expression is not thus independent. That is to say, the approximation implies a symmetrical distribution for different values of&nbsp;<span class="math inline">\(h\)</span> about <span id="pg339" class="pagenum">339</span> the value for <span class="math inline">\(h = 0\)</span>; while the expression under approximation is unsymmetrical. It is easily seen that this want of symmetry is appreciable unless <span class="math inline">\(mpq\)</span> is large. We ought, therefore, to have laid it down as a condition of our approximation, not only that <span class="math inline">\(m\)</span>&nbsp;must be large, but also that <span class="math inline">\(mpq\)</span> must be large. Unlike most of my criticisms, this is a mathematical, rather than a logical point. I recur to it in <a href="#s15">§&nbsp;15</a>.</p>
+<p>“Par une fiction qui rendra les calculs plus faciles” (to quote Bertrand), we now replace the integer&nbsp;<span class="math inline">\(h\)</span> by a continuous variable&nbsp;<span class="math inline">\(z\)</span> and argue that the probability that the amount of the divergence from the most probable value&nbsp;<span class="math inline">\(mp\)</span> will lie between <span class="math inline">\(z\)</span>&nbsp;and&nbsp;<span class="math inline">\(z + dz\)</span>, is <span class="math display">\[\frac{1}{\sqrt{2\pi mpq}} e^{-\frac{z^2}{2mpq}} dz .\]</span> This ‘fiction’ will do no harm so long as it is remembered that we are now dealing with a particular kind of approximation. The probability that the divergence&nbsp;<span class="math inline">\(h\)</span> from the most probable value&nbsp;<span class="math inline">\(mp\)</span> will be less than some given quantity&nbsp;<span class="math inline">\(a\)</span> is, therefore, <span class="math display">\[\frac{1}{\sqrt{2\pi mpq}} \int^{+a}_{-a} e^{-\frac{z^2}{2mpq}} dz .\]</span> If we put <span class="math inline">\(\dfrac{z}{\sqrt{2mpq}} = t\)</span>, this is equal to <span class="math display">\[\frac{2}{\sqrt{\pi}} \int^{\frac{a}{\sqrt{2mpq}}}_{0} e^{-t^2} dt .\]</span> Thus, if we write <span class="math inline">\(a = \sqrt{2mpq} \gamma\)</span>, the probability<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> that the number of occurrences will lie between <span class="math display">\[mp + \sqrt{2mpq}\gamma \text{ and }
+mp - \sqrt{2mpq}\gamma\]</span> is measured by<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> <span class="math inline">\(\displaystyle\frac{2}{\sqrt{\pi}} \int^{\gamma}_{0} e^{-t^2} dt\)</span>. This same expression measures <span id="pg340" class="pagenum">340</span> the probability that the <em>proportion</em> of occurrences will lie between <span class="math display">\[p + \sqrt\frac{2pq}{m}\gamma \text{ and }
+p - \sqrt\frac{2pq}{m}\gamma.\]</span> The different values of the integral <span class="math inline">\(\dfrac{2}{\sqrt{\pi}}\displaystyle\int_0^te^{-t^2}dt=\Theta(t)\)</span> are given in tables.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
+<p>The probability that the proportion of occurrences will lie between given limits varies with the magnitude of&nbsp;<span class="math inline">\(\sqrt{\dfrac{2pq}{m}}\)</span>, and this expression is sometimes used, therefore, to measure the ‘precision’ of the series. Given the <em>à&nbsp;priori</em> probabilities, the precision varies inversely with the <em>square root</em> of the number of instances. Thus, while the probability that the <em>absolute</em> divergence will be less than a given amount&nbsp;<span class="math inline">\(a\)</span> decreases, the probability that the corresponding <em>proportionate</em> divergence (<em>i.e.</em>&nbsp;the absolute divergence divided by the number of instances) will be less than a given amount&nbsp;<span class="math inline">\(b\)</span>, increases, as the number of instances increases. This completes the second part of Bernoulli’s Theorem.</p>
+<p><span id="s3" class="paranum"><strong>3.</strong></span> Bernoulli himself was not acquainted with Stirling’s theorem, and his proof differs a good deal from the proof outlined in <a href="#s2">§&nbsp;2</a>. His final enunciation of the theorem is as follows: If in each of a given series of experiments there are <span class="math inline">\(r\)</span>&nbsp;contingencies favourable to a given event out of a total number of contingencies&nbsp;<span class="math inline">\(t\)</span>, so that <span class="math inline">\(\dfrac{r}{t}\)</span> is the probability of the event at each experiment, then, given any degree of probability&nbsp;<span class="math inline">\(c\)</span>, it is possible to make such a number of experiments that the probability, that the proportionate number of the event’s occurrences will lie between <span class="math inline">\(\dfrac{r+1}{t}\)</span> and <span class="math inline">\(\dfrac{r-1}{t}\)</span>, is greater than&nbsp;<span class="math inline">\(c\)</span>.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
+<p><span id="pg341" class="pagenum">341</span> <span id="s4" class="paranum"><strong>4.</strong></span> We seem, therefore, to have proved that, if the <em>à&nbsp;priori</em> probability of an event under certain conditions is&nbsp;<span class="math inline">\(p\)</span>, the proportion of times most probable <em>à&nbsp;priori</em> for the event’s occurrence on a series of occasions where the conditions are satisfied is also&nbsp;<span class="math inline">\(p\)</span>, and that if the series is a long one the proportion is very unlikely to differ widely from&nbsp;<span class="math inline">\(p\)</span>. This amounts to the principle which Ellis<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a> and Venn have employed as the defining axiom of probability, save that if the series is ‘long enough’ the proportion, according to them, will <em>certainly</em> be&nbsp;<span class="math inline">\(p\)</span>. Laplace<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a> believed that the theorem afforded a demonstration of a general law of nature, and in his second edition published in 1814 he replaces<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a> the eloquent dedication, <em>A Napoléon-le-Grand</em>, which prefaces the edition of 1812, by an explanation that Bernoulli’s Theorem must always bring about the eventual downfall of a great power which, drunk with the love of conquest, aspires to a universal domination,—“c’est encore un résultat du calcul des probabilités, confirmé par de nombreuses et funestes expériences.”</p>
+<p><span id="s5" class="paranum"><strong>5.</strong></span> Such is the famous Theorem of Bernoulli which some have believed<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a> to have a universal validity and to be applicable to <em>all</em> ‘properly calculated’ probabilities. Yet the theorem exhibits algebraical rather than logical insight. And, for reasons about to be given, it will have to be conceded that it is only true of a special class of cases and requires conditions, before it can be legitimately applied, of which the fulfilment is rather the exception than the rule. For consider the case of a coin of which it is given that the two faces are either both heads or both tails: at every toss, provided that the results of the other tosses are unknown, the probability of heads is&nbsp;<span class="math inline">\(\frac{1}{2}\)</span> and the probability of tails is&nbsp;<span class="math inline">\(\frac{1}{2}\)</span>; yet the probability of <span class="math inline">\(m\)</span>&nbsp;heads and <span class="math inline">\(m\)</span>&nbsp;tails in <span class="math inline">\(2m\)</span>&nbsp;tosses <span id="pg342" class="pagenum">342</span> is zero, and it is certain <em>à&nbsp;priori</em> that there will be either <span class="math inline">\(2m\)</span>&nbsp;heads or none. Clearly Bernoulli’s Theorem is inapplicable to such a case. And this is but an extreme case of a normal condition.</p>
+<p>For the first stage in the proof of the theorem assumes that, if <span class="math inline">\(p\)</span>&nbsp;is the probability of one occurrence, <span class="math inline">\(p^r\)</span>&nbsp;is the probability of <span class="math inline">\(r\)</span>&nbsp;occurrences running. Our discussion of the theorems of multiplication will have shown how considerable an assumption this involves. It assumes that a <em>knowledge</em> of the fact that the event has occurred on every one of the first <span class="math inline">\(r-1\)</span>&nbsp;occasions does not in any degree affect the probability of its occurrence on the&nbsp;<span class="math inline">\(r\)</span>th. Thus Bernoulli’s Theorem is only valid if our initial <em>data</em> are of such a character that additional knowledge, as to the proportion of failures and successes in one part of a series of cases is altogether irrelevant to our expectation as to the proportion in another part. If, for example, the initial probability of the occurrence of an event under certain circumstances is one in a million, we may only apply Bernoulli’s Theorem to evaluate our expectation over a million trials, if our original <em>data</em> are of such a character that, even after the occurrence of the event in every one of the first million trials, the probability in the light of this additional knowledge that the event will occur on the next occasion is still no more than one in a million.</p>
+<p>Such a condition is very seldom fulfilled. If our initial probability is partly founded upon experience, it is clear that it is liable to modification in the light of further experience. It is, in fact, difficult to give a concrete instance of a case in which the conditions for the application of Bernoulli’s Theorem are completely fulfilled. At the best we are dealing in practice with a good approximation, and can assert that no realised series of moderate length can much affect our initial probability. If we wish to employ the expression <span class="math inline">\(\displaystyle\frac{2}{\sqrt \pi}\int_0^\gamma e^{-t^2}dt\)</span> we are in a worse position. For this is an approximate formula which requires for its validity that the series should be <em>long</em>; whilst it is precisely in this event, as we have seen above, that the use of Bernoulli’s Theorem is more than usually likely to be illegitimate.</p>
+<p><span id="s6" class="paranum"><strong>6.</strong></span> The conditions, which have been described above, can be expressed precisely as follows:</p>
+<p><span id="pg343" class="pagenum">343</span> Let <span class="math inline">\(_mx_n\)</span> represent the statement that the event has occurred on <span class="math inline">\(m\)</span> out of <span class="math inline">\(n\)</span> occasions and has not occurred on the others; and let <span class="math inline">\(_1x_1/h = p\)</span>, where <span class="math inline">\(h\)</span> represents our <em>à&nbsp;priori data</em>, so that <span class="math inline">\(p\)</span> is the <em>à&nbsp;priori</em> probability of the event in question. Bernoulli’s Theorem then requires a series of conditions, of which the following is typical: <span class="math inline">\(_{m+1}x_{n+1}/_mx_n\cdot  h = _1x_1/h\)</span>, <em>i.e.</em>&nbsp;the probability of the event on the <span class="math inline">\(n+1\)</span>th occasion must be unaffected by our knowledge of its proportionate frequency on the first <span class="math inline">\(n\)</span>&nbsp;occasions, and must be exactly equal to its <em>à&nbsp;priori</em> probability before the first occasion.</p>
+<p>Let us select one of these conditions for closer consideration. If <span class="math inline">\(y_r\)</span> represents the statement that the event has occurred on each of <span class="math inline">\(r\)</span> successive occasions, <span class="math inline">\(y_r/h = y_r/y_{r-1}h\cdot  y_{r-1}/h\)</span> and so on, so that <span class="math inline">\(y_r/h = \prod\limits_{s=1}^{s=r}y_s/y_{s-1}h\)</span>. Hence if we are to have <span class="math inline">\(y_r/h=p^r\)</span>, we must have <span class="math inline">\(y_s/y_{s-1}h=p\)</span> for all values of&nbsp;<span class="math inline">\(s\)</span> from <span class="math inline">\(1\)</span> to&nbsp;<span class="math inline">\(r\)</span>. But in many particular examples <span class="math inline">\(y_s/y_{s-1}h\)</span> increases with&nbsp;<span class="math inline">\(s\)</span>, so that <span class="math inline">\(y_r/h&gt;p^r\)</span>. Bernoulli’s Theorem, that is to say, tends, if it is carelessly applied, to exaggerate the rate at which the probability of a given divergence from the most probable decreases as the divergence increases. If we are given a penny of which we have no reason to doubt the regularity, the probability of heads at the first toss is&nbsp;<span class="math inline">\(\frac{1}{2}\)</span>; but if heads fall at every one of the first 999 tosses, it becomes reasonable to estimate the probability of heads at the thousandth toss at much more than&nbsp;<span class="math inline">\(\frac{1}{2}\)</span>. For the <em>à&nbsp;priori</em> probability of its being a conjurer’s penny, or otherwise biassed so as to fall heads almost invariably, is not usually so infinitesimally small as <span class="math inline">\((\frac{1}{2})^{1000}\)</span>. We can only apply Bernoulli’s Theorem with rigour for a prediction as to the penny’s behaviour over a series of a thousand tosses, if we have <em>à&nbsp;priori</em> such exhaustive knowledge of the penny’s constitution and of the other conditions of the problem that <span class="math inline">\(999\)</span>&nbsp;heads running would not cause us to modify in any respect our prediction <em>à&nbsp;priori</em>.</p>
+<p><span id="s7" class="paranum"><strong>7.</strong></span> It seldom happens, therefore, that we can apply Bernoulli’s Theorem with reference to a long series of natural events. For in such cases we seldom possess the exhaustive knowledge which is necessary. Even where the series is short, the perfectly rigorous application of the Theorem is not likely to be legitimate, and some degree of approximation will be involved in utilising its results.</p>
+<p>Not so infrequently, however, artificial series can be devised <span id="pg344" class="pagenum">344</span> in which the assumptions of Bernoulli’s Theorem are relatively legitimate.<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a> Given, that is to say, a proposition&nbsp;<span class="math inline">\(a_1\)</span>, <em>some</em> series <span class="math inline">\(a_1a_2\ldots\)</span> can be found, which satisfies the conditions: <span class="math display">\[\begin{align*}
+\text{(i.) }&amp;a_1/h = a_2/h\ldots = a_r/h.\\
+\text{(ii.) }&amp;a_r/a_s\ldots\bar a_t\ldots h = a_r/h.
+\end{align*}\]</span> Adherents of the Frequency Theory of Probability, who use the principal conclusion of Bernoulli’s Theorem as the defining property of <em>all</em> probabilities, sometimes seem to mean no more than that, relative to given evidence, every proposition belongs to <em>some</em> series, to the members of which Bernoulli’s Theorem is rigorously applicable. But the <em>natural</em> series, the series, for example, in which we are most often interested, where the <span class="math inline">\(a\)</span>’s are <em>alike</em> in being accompanied by certain specified conditions&nbsp;<span class="math inline">\(c\)</span>, is not, as a rule, rigorously subject to the Theorem. Thus ‘the probability of&nbsp;<span class="math inline">\(a\)</span> in certain conditions&nbsp;<span class="math inline">\(c\)</span> is&nbsp;<span class="math inline">\(\frac{1}{2}\)</span>’ is <em>not</em> in general equivalent, as has sometimes been supposed, to ‘It is <span class="math inline">\(500\)</span>&nbsp;to&nbsp;<span class="math inline">\(1\)</span> that in <span class="math inline">\(40,000\)</span>&nbsp;occurrences of&nbsp;<span class="math inline">\(c\)</span>, <span class="math inline">\(a\)</span>&nbsp;will not occur more than <span class="math inline">\(20,200\)</span>&nbsp;times, and <span class="math inline">\(500\)</span>&nbsp;to&nbsp;<span class="math inline">\(1\)</span> that it will not occur less than <span class="math inline">\(19,800\)</span>&nbsp;times.’</p>
+<p><span id="s8" class="paranum"><strong>8.</strong></span> Bernoulli’s Theorem supplies the simplest formula by which we can attempt to pass from the <em>à&nbsp;priori</em> probabilities of each of a series of events to a prediction of the statistical frequency of their occurrence over the whole series. We have seen that Bernoulli’s Theorem involves two assumptions, one (in the form in which it is usually enunciated) tacit and the other explicit. It is assumed, first, that a knowledge of what has occurred at some of the trials would not affect the probability of what may occur at any of the others; and it is assumed, secondly, that these probabilities are all <em>equal</em> <em>à&nbsp;priori</em>. It is assumed, that is to say, that the probability of the event’s occurrence at the <span class="math inline">\(r\)</span>th&nbsp;trial is equal <em>à&nbsp;priori</em> to its probability at the <span class="math inline">\(n\)</span>th&nbsp;trial, and, further, that it is unaffected by a knowledge of what may actually have occurred at the <span class="math inline">\(n\)</span>th&nbsp;trial.</p>
+<p>A formula, which dispenses with the explicit assumption of equal <em>à&nbsp;priori</em> probabilities at every trial, was proposed by Poisson,<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a> and is usually known by his name. It does <em>not</em> dispense, <span id="pg345" class="pagenum">345</span> however, with the other inexplicit assumption. The difference between Poisson’s Theorem and Bernoulli’s is best shown by reference to the ideal case of balls drawn from an urn. The typical example for the valid application of Bernoulli’s Theorem is that of balls drawn from a single urn, containing black and white balls in a known proportion, and replaced after each drawing, or of balls drawn from a series of urns, each containing black and white balls in the <em>same</em> known proportion. The typical example for Poisson’s Theorem is that of balls drawn from a series of urns, each containing black and white balls in <em>different</em> known proportions.</p>
+<p>Poisson’s<span id="ref-345"></span> Theorem may be enunciated as follows:<a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a> Let <span class="math inline">\(s\)</span>&nbsp;trials be made, and at the <span class="math inline">\(\lambda\)</span>th&nbsp;trial (<span class="math inline">\(\lambda=1,2\ldots s\)</span>) let the probabilities for the occurrence and non-occurrence of the event be <span class="math inline">\(p_{\lambda}\)</span>,&nbsp;<span class="math inline">\(q_{\lambda}\)</span> respectively. Then, if <span class="math inline">\(\dfrac{\sum p_{\lambda}}{s}=p\)</span>, the probability that the number of occurrences&nbsp;<span class="math inline">\(m\)</span> of the event in the <span class="math inline">\(s\)</span>&nbsp;trials will lie between the limits&nbsp;<span class="math inline">\(sp \pm  l\)</span> is given by <span class="math display">\[P = \frac{2}{k\sqrt{\pi s}}\int_0^l e^{-\frac{x^2}{k^2s}}\, dx
+  + \frac{e^{-\frac{l^2}{k^2s}}}{k\sqrt{\pi s}}\]</span> where <span class="math inline">\(k = \sqrt{\dfrac{2\sum p_\lambda q_\lambda}{s}}\)</span>.</p>
+<p>By substituting <span class="math inline">\(\dfrac{x}{k\sqrt{s}}=t\)</span> and <span class="math inline">\(\dfrac{l}{k\sqrt{s}}=\gamma\)</span>, this may be written in a form corresponding to that of Bernoulli’s Theorem,<a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a> namely:</p>
+<p>The probability that the number of occurrences of the event will lie between <span class="math inline">\(sp \pm  \gamma k\sqrt{s}\)</span> is given by <span class="math display">\[P = \frac{2}{\sqrt{\pi}} \int_0^\gamma e^{-t^2}\, dt
+  + \frac{e^{-\gamma^2}}{k\sqrt{\pi s}}\]</span></p>
+<p><span id="s9" class="paranum"><strong>9.</strong></span> This is a highly ingenious theorem and extends the application of Bernoulli’s results to some important types of cases. It embraces, for example, the case in which the successive terms of a series are drawn from distinct populations known to be characterised by differing statistical frequencies; no further complication <span id="pg346" class="pagenum">346</span> being necessary beyond the calculation of two simple functions of these frequencies and of the number of terms in the series. But it is important not to exaggerate the degree to which Poisson’s method has extended the application of Bernoulli’s results. Poisson’s Theorem leaves untouched all those cases in which the probabilities of some of the terms in the series of events can be influenced by a knowledge of how some of the other terms in the series have turned out.</p>
+<p>Amongst these cases two types can be distinguished. In the first type such knowledge would lead us to discriminate between the conditions to which the different instances are subject. If, for example, balls are drawn from a bag, containing black and white balls in known proportions, and not replaced, the knowledge whether or not the first ball drawn was black affects the probability of the second ball’s being black because it tells us how the conditions in which the second ball is drawn differ from those in which the first ball was drawn. In the second type such knowledge does not lead us to discriminate between the conditions to which the different instances are subject, but it leads us to modify our opinion as to the nature of the conditions which apply to all the terms alike. If, for instance, balls are drawn from a bag, which is one, but it is not certainly known which, out of a number of bags containing black and white balls in differing proportions, the knowledge of the colour of the first ball drawn affects the probabilities at the second drawing, because it throws some light upon the question as to which bag is being drawn from.</p>
+<p>This last type is that to which most instances conform which are drawn from the real world. A knowledge of the characteristics of some members of a population may give us a clue to the general character of the population in question. Yet it is this type, where there is a change in knowledge but <em>no change in the material conditions</em> from one instance to the next, which is most frequently overlooked.<a href="#fn16" class="footnote-ref" id="fnref16" role="doc-noteref"><sup>16</sup></a> It will be worth while to say something further about each of these two types.<a href="#fn17" class="footnote-ref" id="fnref17" role="doc-noteref"><sup>17</sup></a></p>
+<p><span id="pg347" class="pagenum">347</span> <span id="s10" class="paranum"><strong>10.</strong></span> For problems of the first type, where there is physical or material dependence between the successive trials, it is not possible, I think, to propose any general solution; since the probabilities of the successive trials may be modified in all kinds of different ways. But for particular problems, if the conditions are precise enough, solutions can be devised. The problem, for instance, of an urn, containing black and white balls in known proportions, from which balls are drawn successively and <em>not replaced</em>,<a href="#fn18" class="footnote-ref" id="fnref18" role="doc-noteref"><sup>18</sup></a> is ingeniously solved by Czuber<a href="#fn19" class="footnote-ref" id="fnref19" role="doc-noteref"><sup>19</sup></a> with the aid of Stirling’s Theorem. If <span class="math inline">\(\sigma\)</span>&nbsp;is the number of balls and <span class="math inline">\(s\)</span>&nbsp;the number of drawings, he reaches the interesting conclusion (assuming that <span class="math inline">\(\sigma\)</span>,&nbsp;<span class="math inline">\(s\)</span> and&nbsp;<span class="math inline">\(\sigma-s\)</span> are all large) that the probability of the number of black balls lying within given limits is the same as it would be if the balls were replaced after each drawing and the number of drawings were <span class="math inline">\(\dfrac{\sigma-s}{\sigma}s\)</span> instead of&nbsp;<span class="math inline">\(s\)</span>.</p>
+<p>In addition to the assumptions already stated, Professor Czuber’s solution applies only to those cases where the limits, for which we wish to determine the probability, are narrow compared with the total number of black balls&nbsp;<span class="math inline">\(p\sigma\)</span>. Professor Pearson<a href="#fn20" class="footnote-ref" id="fnref20" role="doc-noteref"><sup>20</sup></a> has worked out the same problem in a much more general manner, so as to deal with the <em>whole</em> range, <em>i.e.</em>&nbsp;the frequency or probability of all possible ratios of black balls, even where <span class="math inline">\(s&gt;p\sigma\)</span>. The various forms of curve, which result, according to the different relations existing between <span class="math inline">\(p\)</span>,&nbsp;<span class="math inline">\(s\)</span>, and&nbsp;<span class="math inline">\(\sigma\)</span>, supply examples of each of the different types of frequency curve which arise out of a <span id="pg348" class="pagenum">348</span> classification according to (i.)&nbsp;skewness or symmetry, (ii.)&nbsp;limitation of range in one, both or neither direction; and he designates, therefore, the curves which are thus obtained as <em>generalised probability curves</em>. His discussion of the properties of these curves is interesting, however, to the student of descriptive statistics rather than to the student of probability. The most generalised and, mathematically, by far the most elegant treatment of this problem, with which I am acquainted, is due to Professor Tschuprow.<a href="#fn21" class="footnote-ref" id="fnref21" role="doc-noteref"><sup>21</sup></a></p>
+<p>Poisson, in attempting a somewhat similar problem,<a href="#fn22" class="footnote-ref" id="fnref22" role="doc-noteref"><sup>22</sup></a> arrives at a result, which seems obviously contrary to good sense, by a curious, but characteristic, misapprehension of the meaning of ‘independence’ in probability. His problem is as follows: If <span class="math inline">\(l\)</span>&nbsp;balls be taken out from an urn, containing <span class="math inline">\(c\)</span>&nbsp;black and white balls in known proportions, and not replaced, and if a further number of balls&nbsp;<span class="math inline">\(\mu\)</span> be then taken out, the probability that a given proportion&nbsp;<span class="math inline">\(\dfrac{m}{m+n}\)</span> of these <span class="math inline">\(\mu\)</span>&nbsp;balls will be black <em>is independent of the number and the colour of the <span class="math inline">\(l\)</span>&nbsp;balls originally drawn out</em>. For, he argues, if <span class="math inline">\(l+\mu\)</span>&nbsp;balls are drawn out, the probability of a combination, which is made up of <span class="math inline">\(l\)</span>&nbsp;black and white balls in given proportions followed by <span class="math inline">\(\mu\)</span>&nbsp;balls, of which <span class="math inline">\(m\)</span>&nbsp;are white and <span class="math inline">\(n\)</span>&nbsp;black, must be the same as that of a similar combination in which the <span class="math inline">\(\mu\)</span>&nbsp;balls precede the <span class="math inline">\(l\)</span>&nbsp;balls. Hence the probability of <span class="math inline">\(m\)</span>&nbsp;white balls in <span class="math inline">\(\mu\)</span>&nbsp;drawings, given that the <span class="math inline">\(l\)</span>&nbsp;balls have already been drawn out, must be equal to the probability of the same result, when no balls have been previously drawn out. The reader will perceive that Poisson, thinking only of physical dependence, has been led to his paradoxical conclusion by a failure to distinguish between the cases where the proportion of black and white balls amongst the <span class="math inline">\(l\)</span>&nbsp;balls originally drawn is <em>known</em> and where it is not. The <em>fact</em> of their having been drawn in certain proportions, provided that only the total number drawn is known and the proportions are <em>unknown</em>, does not influence the probability. Poisson states in his conclusion that the probability is independent of the number and colour of the <span class="math inline">\(l\)</span>&nbsp;balls originally drawn. If he had added—as he ought—‘provided the number of each colour is <span id="pg349" class="pagenum">349</span> <em>unknown</em>,’ the air of paradox disappears. This is an exceedingly good example of the failure to perceive that a probability cannot be influenced by the <em>occurrence</em> of a material event but only by such <em>knowledge</em>, as we may have, respecting the occurrence of the event.<a href="#fn23" class="footnote-ref" id="fnref23" role="doc-noteref"><sup>23</sup></a></p>
+<p><span id="s11" class="paranum"><strong>11.</strong></span> For problems of the second type, where knowledge of the result of one trial is capable of influencing the probability at the next apart from any change in the material conditions, there is, likewise, no general solution. The following artificial example, however, will illustrate the sort of considerations which are involved.</p>
+<p>In the cases where Bernoulli’s Theorem is applied to practical questions, the <em>à&nbsp;priori</em> probability is generally obtained empirically by reference to the statistical frequency of each alternative in past experience under apparently similar conditions. Thus the <em>à&nbsp;priori</em> probability of a male birth is estimated by reference to the recorded proportion of male births in the past.<a href="#fn24" class="footnote-ref" id="fnref24" role="doc-noteref"><sup>24</sup></a> The validity of estimating probabilities in this manner will be discussed later. But for the purposes of this example let us assume that the <em>à&nbsp;priori</em> probability has been calculated on this basis. Thus the <em>à&nbsp;priori</em> probability <span class="math inline">\(p\left(=\dfrac{r}{s}\right)\)</span> of an event is based on the observation of its occurrence <span class="math inline">\(r\)</span>&nbsp;times out of <span class="math inline">\(s\)</span>&nbsp;occasions on which the given conditions were present. Now, according to Bernoulli’s Theorem directly applied, the probability of the event’s occurring <span class="math inline">\(n\)</span>&nbsp;times running is&nbsp;<span class="math inline">\(p^n\)</span> or&nbsp;<span class="math inline">\(\left(\dfrac{r}{s}\right)^n\)</span>. But, if the event occurs at the first trial, the probability at the second <span id="pg350" class="pagenum">350</span> becomes <span class="math inline">\(\dfrac{r+1}{s+1}\)</span>, and so on. Hence the probability&nbsp;<span class="math inline">\(P\)</span>, properly calculated, of <span class="math inline">\(n\)</span>&nbsp;successive occurrences is <span class="math display">\[\frac{r}{s}\cdot \frac{r+1}{s+1}\cdot \frac{r+2}{s+2}\ldots\frac{r+n-1}{s+n-1}.\]</span> Hence</p>
+<p><span class="math display">\[\begin{array}{r@{}l@{\qquad}l}
+\displaystyle P &amp; \displaystyle{}= \frac{(r+n-1)!\, (s-1)!}{(s+n-1)!\, (r-1)!} &amp;  \\
+&amp; \displaystyle{}= \frac{(r+n-1)^{r+n-\frac{1}{2}} e^{-(r+n-1)} s^{s-\frac{1}{2}} e^{-(s-1)}}
+          {(s+n-1)^{s+n-\frac{1}{2}} e^{-(s+n-1)} r^{r-\frac{1}{2}} e^{-(r-1)}} &amp; \text{by Stirling's} \\
+&amp; \displaystyle{} &amp; \text{Theorem, provided that $r$~and~$s$ are large;} \\
+&amp; \displaystyle{}= \left(\frac{r}{s}\right)^n
+     \frac{\left(1 + \dfrac{n-1}{r}\right)^{r+n-\frac{1}{2}}}
+          {\left(1 + \dfrac{n-1}{s}\right)^{s+n-\frac{1}{2}}} &amp;  \\
+&amp; \displaystyle{}= p^{n}Q^{n}, \text{ where }
+     Q = \frac{\left(1 + \dfrac{n-1}{r}\right)^{\frac{r-\frac{1}{2}}{n} + 1.}}
+              {\left(1 + \dfrac{n-1}{s}\right)^{\frac{s-\frac{1}{2}}{n} + 1.}} &amp;
+\end{array}\]</span></p>
+<p>Thus, in this case, the assumption of Bernoulli’s Theorem is approximately correct, only if <span class="math inline">\(Q\)</span>&nbsp;is nearly unity. This condition is not satisfied unless <span class="math inline">\(n\)</span>&nbsp;is small both compared with&nbsp;<span class="math inline">\(r\)</span> and compared with&nbsp;<span class="math inline">\(s\)</span>. It is very important to notice that <em>two</em> conditions are involved. Not only must the experience, upon which the <em>à&nbsp;priori</em> probability is based, be extensive in comparison with the number of instances to which we apply our prediction; but also the number of previous instances multiplied by the probability based upon them, <em>i.e.</em>&nbsp;<span class="math inline">\(sp\, (=r)\)</span>, must be large in comparison with the number of new instances. Thus, even where the prior experience, upon which we found the initial probability&nbsp;<span class="math inline">\(P\)</span>, is very extensive, we must not, if <span class="math inline">\(P\)</span>&nbsp;is very small, say that the probability of <span class="math inline">\(n\)</span>&nbsp;successive occurrences is approximately&nbsp;<span class="math inline">\(p^n\)</span>, unless <span class="math inline">\(n\)</span>&nbsp;is also small. Similarly if we wish to determine, by the methods of Bernoulli, the probability of <span class="math inline">\(n\)</span>&nbsp;occurrences and <span class="math inline">\(m\)</span>&nbsp;failures on <span class="math inline">\(m+n\)</span>&nbsp;occasions, it is necessary that we should have <span class="math inline">\(m\)</span>&nbsp;and&nbsp;<span class="math inline">\(n\)</span> small <span id="pg351" class="pagenum">351</span> compared with&nbsp;<span class="math inline">\(s\)</span>, <span class="math inline">\(n\)</span>&nbsp;small compared with&nbsp;<span class="math inline">\(r\)</span>, and <span class="math inline">\(m\)</span>&nbsp;small compared with&nbsp;<span class="math inline">\(s-r\)</span>.<a href="#fn25" class="footnote-ref" id="fnref25" role="doc-noteref"><sup>25</sup></a></p>
+<p>The case solved above is the simplest possible. The general problem is as follows: If an event has occurred <span class="math inline">\(x\)</span>&nbsp;times in the first <span class="math inline">\(y\)</span>&nbsp;trials, its probability at the&nbsp;<span class="math inline">\(y+1\)</span>th is&nbsp;<span class="math inline">\(\dfrac{r+x}{s+y}\)</span>; determine the <em>à&nbsp;priori</em> probability of the event’s occurring <span class="math inline">\(p\)</span>&nbsp;times in <span class="math inline">\(q\)</span>&nbsp;trials. If the <em>à&nbsp;priori</em> probability in question is represented by&nbsp;<span class="math inline">\(\phi(p,q)\)</span>, we have <span class="math display">\[\phi(p,q)
+  = \frac{r + p - 1}{s + q - 1}\, \phi(p-1, q-1)
+  + \frac{s + q - 1 - r - p}{s + q - 1}\, \phi(p, q-1).\]</span> I know of no solution of this, even approximate. But we may say that the conditions are those of supernormal dispersion as compared with Bernoulli’s conditions. That is to say, the probability of a proportion differing widely from&nbsp;<span class="math inline">\(\dfrac{r}{s}\)</span> is greater than in Bernoullian conditions; for when the proportion begins to diverge it becomes more probable that it will continue to diverge in the same direction. If, on the other hand, the conditions of the problem had been such, that when the proportion begins to diverge it becomes more probable that it will recover itself and tend back towards&nbsp;<span class="math inline">\(\dfrac{r}{s}\)</span> (as when we draw balls without replacing them from a bag of known composition), we should have subnormal dispersion.<a href="#fn26" class="footnote-ref" id="fnref26" role="doc-noteref"><sup>26</sup></a></p>
+<p><span id="s12" class="paranum"><strong>12.</strong></span><span id="ref-351"></span> The condition elucidated in the preceding paragraph is frequently overlooked by statisticians. The following example from Czuber<a href="#fn27" class="footnote-ref" id="fnref27" role="doc-noteref"><sup>27</sup></a> will be sufficient for the purpose of illustration. Czuber’s argument is as follows:</p>
+<p>In the period 1866–1877 there were registered in Austria <span class="math display">\[\begin{array}{@{}r@{ }l}
+m = 4,311,076 &amp; \text{ male births} \\
+         \underline{n = 4,052,193} &amp; \text{ female births} \\
+         s = 8,363,269\rlap{\,;} &amp;
+\end{array}\]</span> <span id="pg352" class="pagenum">352</span> for the succeeding period, 1877–1899, we are given only <span class="math display">\[m' = 6,533,961 \text{ male births};\]</span> what conclusion can we draw as to the number&nbsp;<span class="math inline">\(n'\)</span> of female births? We can conclude, according to Czuber, that the most probable value <span class="math display">\[n_0' = \frac{nm'}{m} = 6,141,587,\]</span> and that there is a probability <span class="math inline">\(P = .9999779\)</span> that <span class="math inline">\(n'\)</span>&nbsp;will lie between the limits <span class="math inline">\(6,118,361\)</span> and&nbsp;<span class="math inline">\(6,164,813\)</span>.</p>
+<p>It seems in plain opposition to good sense that on such evidence we should be able with practical certainty <span class="math inline">\(\left(P=.9999779 = 1-\dfrac{1}{45250}\right)\)</span> to estimate the number of female births within such narrow limits. And we see that the conditions laid down in <a href="#s11">§&nbsp;11</a> have been flagrantly neglected. The number of cases, over which the prediction based on Bernoulli’s Theorem is to extend, actually <em>exceeds</em> the number of cases upon which the <em>à&nbsp;priori</em> probability has been based. It may be added that for the period, 1877–1894, the actual value of&nbsp;<span class="math inline">\(n'\)</span> did lie between the estimated limits, but that for the period, 1895–1905, it lay <em>outside</em> limits to which the same method had attributed practical certainty.</p>
+<p>That Professor Czuber should have thought his own argument plausible, is to be explained, I think, by his tacitly taking account in his own mind of evidence not stated in the problem. He was relying upon the fact that there is a great mass of evidence for believing that the ratio of male to female births is peculiarly stable. But he has not brought this into the argument, and he has not used as his <em>à&nbsp;priori</em> probability and as his coefficient of dispersion the values which the whole mass of this evidence would have led him to adopt. Would not the argument have seemed very preposterous if <span class="math inline">\(m\)</span>&nbsp;had been the number of males called George, and <span class="math inline">\(n\)</span>&nbsp;the number of females called Mary? Would it not have seemed rather preposterous if <span class="math inline">\(m\)</span>&nbsp;had been the number of legitimate births and <span class="math inline">\(n\)</span>&nbsp;the number of illegitimate births? Clearly we must take account of other considerations than the mere numerical values of <span class="math inline">\(m\)</span>&nbsp;and&nbsp;<span class="math inline">\(n\)</span> in estimating our <em>à&nbsp;priori</em> probability. But this question belongs to the subject-matter of later chapters, <span id="pg353" class="pagenum">353</span> and, quite apart from the manner of calculation of the <em>à&nbsp;priori</em> probability, the argument is invalidated by the fact than an <em>à&nbsp;priori</em> probability founded on <span class="math inline">\(8,363,269\)</span> instances, without corroborative evidence of a non-statistical character, cannot be assumed stable through a calculation which extends over <span class="math inline">\(12,700,000\)</span> instances.</p>
+<p><span id="s13" class="paranum"><strong>13.</strong></span> Before we leave the theorems of Bernoulli and Poisson, it is necessary to call attention to a very remarkable theorem by Tchebycheff, from which both of the above theorems can be derived as special cases. This result is reached rigorously and without approximation, by means of simple algebra and without the aid of the differential calculus. Apart from the beauty and simplicity of the proof, the theorem is so valuable and so little known that it will be worth while to quote it in full:<a href="#fn28" class="footnote-ref" id="fnref28" role="doc-noteref"><sup>28</sup></a></p>
+<p>Let <span class="math inline">\(x, y, z\ldots\)</span> represent certain magnitudes, of which <span class="math inline">\(x\)</span>&nbsp;can take the values <span class="math inline">\(x_1x_2\ldots x_k\)</span> with probabilities <span class="math inline">\(p_1p_2\ldots p_k\)</span> respectively, <span class="math inline">\(y\)</span>&nbsp;the values <span class="math inline">\(y_1y_2\ldots y_l\)</span> with probabilities <span class="math inline">\(q_1q_2\ldots q_l\)</span>, <span class="math inline">\(z\)</span>&nbsp;the values <span class="math inline">\(z_1z_2\ldots z_m\)</span> with probabilities <span class="math inline">\(r_1r_2\ldots r_m\)</span> and so on, so that</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}r@{}l}
+&amp;  &amp; \displaystyle{}\sum_1^k p=1,\quad
+  \sum_1^l q=1,\quad
+  \sum_1^m r=1, \text{ etc.} \\
+\text{Write} &amp;  &amp; \displaystyle{}\sum_1^k p_\kappa x_\kappa = a,\quad
+  \sum_1^l q_\lambda y_\lambda = b,\quad
+  \sum_1^m r_\mu z_\mu =c, \text{ etc.,} \\
+\text{and} &amp;  &amp; \displaystyle{}\sum_1^k p_\kappa x_\kappa^2 = a_1,\quad
+  \sum_1^l q_\lambda y_\lambda^2 = b_1,\quad
+  \sum_1^m r_\mu z_\mu^2 = c_1, \text{ etc.,}
+\end{array}\]</span></p>
+<p>so that we can describe&nbsp;<span class="math inline">\(a\)</span> as the mathematical expectation or average value of&nbsp;<span class="math inline">\(x\)</span> and <span class="math inline">\(a_1\)</span>&nbsp;as the mathematical expectation or average value of <span class="math inline">\(x^2\)</span>,&nbsp;etc.</p>
+<p><span id="pg354" class="pagenum">354</span> Consider the expression:</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}r}
+&amp; \displaystyle \sum (x_\kappa + y_\lambda + z_\mu + \ldots - a - b - c - \ldots)^2 p_\kappa q_\lambda r_\mu \ldots \\
+\text{Now} &amp; \displaystyle \begin{aligned}[t]
+\sum_1^k (x_\kappa^2 - 2ax_\kappa + a^2)p_\kappa
+  &amp;= \sum p_\kappa x_\kappa^2 - 2a\sum p_\kappa x_\kappa + a^2\sum p_\kappa \\
+  &amp;= a_1 - 2a^2 + a^2 = a_1-a^2.
+\end{aligned}
+\end{array}\]</span></p>
+<p>Also <span class="math inline">\(\sum q_\lambda r_\mu \ldots = 1\)</span> summed for all values of <span class="math inline">\(\lambda\)</span>,&nbsp;<span class="math inline">\(\mu~\ldots\)</span>, and</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}c}
+&amp; \displaystyle \sum_1^k 2(x_\kappa - a)(y_\lambda - b)p_\kappa
+  = \sum_1^k 2(x_\kappa y_\lambda - bx_\kappa - ay_\lambda + ab) p_\kappa \\
+&amp; \displaystyle = 2\left(y_\lambda\sum p_\kappa x_\kappa - b\sum p_\kappa x_\kappa
+       - a y_\lambda\sum p_\kappa + ab\sum p_\kappa\right) \\
+&amp; \displaystyle = 2(ay_\lambda - ab - ay_\lambda + ab) = 0. \\
+\text{Therefore} &amp; \displaystyle \sum(x_\kappa + y_\lambda + z_\mu + \ldots - a - b - c\ldots)^2 p_\kappa q_\lambda r_\mu\ldots \\
+&amp; \displaystyle = a_1 + b_1 + c_1 + \ldots - a^2 - b^2 - c^2 - \ldots, \\
+\text{whence} &amp; \displaystyle \frac{\sum(x_\kappa + y_\lambda + z_\mu + \ldots - a - b - c\ldots)^2 p_\kappa q_\lambda r_\mu\ldots}
+     {\alpha^2(a_1 + b_1 + c_1 + \ldots - a^2 - b^2 - c^2 - \ldots)}
+  = \frac{1}{\alpha^2},
+\end{array}\]</span></p>
+<p>where the summation extends over all values of <span class="math inline">\(\kappa\)</span>,&nbsp;<span class="math inline">\(\lambda\)</span>,&nbsp;<span class="math inline">\(\mu~\ldots\)</span> and <span class="math inline">\(\alpha\)</span>&nbsp;is some arbitrary number greater than unity.</p>
+<p>If we omit those terms of the sum on the left-hand side of the above equation for which <span class="math display">\[\frac{(x_\kappa + y_\lambda + z_\mu + \ldots - a - b - c\ldots)^2}
+     {\alpha^2(a_1 + b_1 + c_1 + \ldots - a^2 - b^2 - c^2 - \ldots)} &lt; 1,\]</span> and write unity for this expression in the remaining terms, both these processes diminish the magnitude of the left-hand side. Hence <span class="math inline">\(\sum p_\kappa q_\lambda r_\mu \ldots &lt; \dfrac{1}{\alpha^2}\)</span>, where the summation covers those sets of values only for which <span class="math display">\[\frac{(x_\kappa + y_\lambda + z_\mu + \ldots - a - b - c\ldots)^2}
+     {\alpha^2(a_1 + b_1 + c_1 + \ldots - a^2 - b^2 - c^2 \ldots)} \geq 1.\]</span></p>
+<p>If <span class="math inline">\(P\)</span>&nbsp;is the probability that <span class="math display">\[\frac{(x_\kappa + y_\lambda + z_\mu + \ldots - a - b - c\ldots)^2}
+     {\alpha^2(a_1 + b_1 + c_1 + \ldots - a^2 - b^2 - c^2 - \ldots)}\]</span> is equal to or less than unity, it follows that</p>
+<p><span id="pg355" class="pagenum">355</span> <span class="math display">\[\begin{array}{l@{\qquad}c}
+&amp; \displaystyle 1-P &lt; \frac{1}{\alpha ^2} \\
+\text{\textit{i.e.}} &amp; \displaystyle P &gt; 1 - \frac{1}{\alpha ^2}
+\end{array}\]</span></p>
+<p>Hence the probability that the sum</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}c@{\qquad}l}
+&amp; \displaystyle x_\kappa + y_\lambda + z_\mu \ldots &amp; \text{lies between the limits} \\
+&amp; \displaystyle a + b + c + \ldots
+  - \alpha\sqrt{a_1 + b_1 + c_1 + \ldots - a^2 - b^2 - c^2 - \ldots} &amp;  \\
+\text{and} &amp; \displaystyle a + b + c + \ldots
+  + \alpha\sqrt{a_1 + b_1 + c_1 + \ldots - a^2 - b^2 - c^2 - \ldots} &amp;
+\end{array}\]</span></p>
+<p>is greater than <span class="math inline">\(1-\dfrac{1}{\alpha ^2}\)</span>, where <span class="math inline">\(\alpha\)</span>&nbsp;is some number greater than unity.</p>
+<p>This result constitutes Tchebycheff’s Theorem. It may also be written in the following form:</p>
+<p>Let <span class="math inline">\(n\)</span> be the number of the magnitudes <span class="math inline">\(x, y, z\ldots\)</span>, and write <span class="math inline">\(\alpha = \dfrac{\sqrt{n}}{t}\)</span>; then the probability that the arithmetic mean <span class="math inline">\(\dfrac{x_\kappa + y_\lambda + z_\mu+\ldots}{n}\)</span> lies between the limits <span class="math display">\[\frac{a + b + c+ \ldots}{n}
+  \pm  \frac{1}{t}\sqrt{\frac{a_1 + b_1 + c_1 + \ldots}{n}
+  - \frac{a^2 + b^2 + c^2 + \ldots}{n}}\]</span> is greater than <span class="math inline">\(1-\dfrac{t^2}{n}\)</span>.</p>
+<p>It is also easy to show<a href="#fn29" class="footnote-ref" id="fnref29" role="doc-noteref"><sup>29</sup></a> as a deduction from Tchebycheff’s Theorem that, if an amount&nbsp;<span class="math inline">\(A\)</span> is won when an event of probability <span class="math inline">\(p\,[p=1-q]\)</span> occurs and an amount&nbsp;<span class="math inline">\(B\)</span> lost when it fails, then in <span class="math inline">\(s\)</span>&nbsp;trials the probability that the total winnings (or losses) will lie between the limits <span class="math display">\[s(pA - qB) \pm  \alpha(A + B)\sqrt{spq}\]</span> is greater than <span class="math inline">\(1-\dfrac{1}{\alpha^2}\)</span>.</p>
+<p><span id="s14" class="paranum"><strong>14.</strong></span> From this very general result for the probable limits of a sum composed of a number of independently varying magnitudes, Bernoulli’s Theorem is easily derived. For let there be <span id="pg356" class="pagenum">356</span> <span class="math inline">\(s\)</span>&nbsp;observations or trials, and <span class="math inline">\(s\)</span> magnitudes <span class="math inline">\(x_1x_2\ldots x_s\)</span> corresponding, such that <span class="math inline">\(x=1\)</span> when the event under consideration occurs, and <span class="math inline">\(x=0\)</span> when it fails. If the probability of the events occurrence is&nbsp;<span class="math inline">\(p\)</span>, we have <span class="math inline">\(a=p\)</span>, <span class="math inline">\(b=p\)</span>, etc., and <span class="math inline">\(a_1=p\)</span>, <span class="math inline">\(b_1=p\)</span>, etc. Hence the probability&nbsp;<span class="math inline">\(P\)</span> that the number of the event’s occurrences will lie between the limits <span class="math inline">\(sp \pm  \alpha \sqrt{sp - sp^2}\)</span>, <em>i.e.</em>&nbsp;between the limits <span class="math inline">\(sp \pm  \alpha\sqrt{spq}\)</span> where <span class="math inline">\(q=1-p\)</span>, is <span class="math inline">\(&gt;1-\dfrac{1}{\alpha^2}\)</span>. If we compare this formula with the formula for Bernoulli’s Theorem already given, we find that, where this formula gives <span class="math inline">\(P &gt; 1 - \dfrac{1}{\alpha^2}\)</span>, Bernoulli’s Theorem with greater precision gives <span class="math inline">\(P = \Theta\left(\dfrac{\alpha}{\sqrt{2}}\right)\)</span>. The degree of superiority in the matter of precision supplied by the latter can be illustrated by the following table: <span class="math display">\[\begin{array}{|&gt;{\quad}r&lt;{\quad}|&gt;{\quad}l&lt;{\quad}|&gt;{\quad}l&lt;{\quad}|}
+\hline
+\rule[-12pt]{0pt}{32pt}
+\alpha^2. &amp;
+\Theta\left(\frac{\alpha}{\sqrt{2}}\right). &amp;
+1-\frac{1}{\alpha^2}. \\
+\hline
+\rule{0pt}{20pt}
+1.5             &amp;.7788   &amp;.333 \\
+2\phantom{.5}   &amp;.8427   &amp;.5  \\
+4.5             &amp;.9661   &amp;.7778  \\
+8\phantom{.5}   &amp;.9953   &amp;.875  \\
+12.5            &amp;.9996   &amp;.92 \\
+\rule[-12pt]{0pt}{12pt}
+18\phantom{.5}  &amp;.99998  &amp;.9445 \\
+\hline
+\end{array}\]</span> Thus when the limits are narrow and <span class="math inline">\(\alpha\)</span>&nbsp;is small, Bernoulli’s formula gives a value of&nbsp;<span class="math inline">\(P\)</span> very much in excess of <span class="math inline">\(1-\dfrac{1}{\alpha^2}\)</span>. But Bernoulli’s formula involves a process of approximation which is only valid when <span class="math inline">\(s\)</span>&nbsp;is large. Tchebycheff’s formula involves no such process and is equally valid for all values of&nbsp;<span class="math inline">\(s\)</span>. We have seen in <a href="#s11">§&nbsp;11</a> that there are numerous cases in which for a different reason Bernoulli’s formula exaggerates the results, and, therefore, Tchebycheff’s more cautious limits may sometimes prove useful.</p>
+<p>The deduction of a corresponding form of Poisson’s Theorem from Tchebycheff’s general formula obviously follows on similar lines. For we put<a href="#fn30" class="footnote-ref" id="fnref30" role="doc-noteref"><sup>30</sup></a> <span class="math inline">\(a=p_1\)</span>, <span class="math inline">\(b=p_2\)</span>, etc., and <span class="math inline">\(a_1=p_1\)</span>, <span class="math inline">\(b_1=p_2\)</span>, etc., <span id="pg357" class="pagenum">357</span> and find that the probability that the number of the event’s occurrences will lie between the limits <span class="math display">\[\sum_1^\lambda p_\lambda \pm  \alpha \sqrt{\sum_1^\lambda p_\lambda
+  - \sum_1^\lambda p_\lambda^2},\]</span></p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}c}
+\text{\textit{i.e.}\ between the limits} &amp; \displaystyle sp \pm  \alpha\sqrt{\sum^\lambda p_\lambda q_\lambda}, \\
+\text{\textit{i.e.}\ between the limits} &amp; \displaystyle sp \pm  \sqrt{2}\,\alpha k\sqrt{s},
+\end{array}\]</span></p>
+<p>is greater than <span class="math inline">\(t-\dfrac{1}{\alpha^2}\)</span>.</p>
+<p>In <em>Crelle’s Journal</em><a href="#fn31" class="footnote-ref" id="fnref31" role="doc-noteref"><sup>31</sup></a> Tchebycheff proves Poisson’s Theorem directly by a method similar to his general method, and also obtains several supplementary results such as the following:</p>
+<p>I. If the chances of an event&nbsp;<span class="math inline">\(E\)</span> in <span class="math inline">\(\mu\)</span>&nbsp;consecutive trials are <span class="math inline">\(p_1p_2\ldots p_\mu\)</span> respectively, and their sum is&nbsp;<span class="math inline">\(s\)</span>, the probability that <span class="math inline">\(E\)</span>&nbsp;will occur at least <span class="math inline">\(m\)</span>&nbsp;times is less than <span class="math display">\[\frac{1}{2(m-s)} \sqrt\frac{m(\mu - m)}{\mu}
+  \left(\frac{s}{\mu}\right)^m
+  \left(\frac{\mu - s}{\mu - m}\right)^{\mu - m + 1}\]</span></p>
+<div class="flushright">
+<p>provided that <span class="math inline">\(m&gt;s+1\)</span>;</p>
+</div>
+<p>II. and the probability that <span class="math inline">\(E\)</span>&nbsp;will not occur more than <span class="math inline">\(n\)</span>&nbsp;times is less than <span class="math display">\[\frac{1}{2(s-n)} \sqrt\frac{\mu(\mu - n)}{\mu}
+  \left(\frac{\mu - s}{\mu - n}\right)^{\mu - n}
+  \left(\frac{s}{n}\right)^{n + 1}\]</span></p>
+<div class="flushright">
+<p>provided that <span class="math inline">\(n&lt;s-1\)</span>.</p>
+</div>
+<p>III. Hence the probability that <span class="math inline">\(E\)</span>&nbsp;will occur less than <span class="math inline">\(m\)</span>&nbsp;times and more than&nbsp;<span class="math inline">\(n\)</span> is greater than <span class="math display">\[\begin{align*}
+1 &amp;- \frac{1}{2(m-s)}\sqrt\frac{m(\mu -m)}{\mu}\left(\frac{s}{m}\right)^m
+     \left(\frac{\mu -s}{\mu -m}\right)^{\mu -m+1}\\
+  &amp;- \frac{1}{2(s-n)}\sqrt\frac{n(\mu -n)}{\mu}\left(\frac{s}{n}\right)^{n+1}
+     \left(\frac{\mu -s}{\mu -n}\right)^{n-\mu}
+\end{align*}\]</span></p>
+<div class="flushright">
+<p>provided <span class="math inline">\(m&gt;s+1\)</span>, <span class="math inline">\(n&lt;s-1\)</span>.</p>
+</div>
+<p><span id="s15" class="paranum"><strong>15.</strong></span> Tchebycheff’s methods have been set out and his results admirably extended by A.&nbsp;A. Markoff.<a href="#fn32" class="footnote-ref" id="fnref32" role="doc-noteref"><sup>32</sup></a> And some developments <span id="pg358" class="pagenum">358</span> along the same lines by Tschuprow (“Zur Theorie der Stabilität statistischer Reihen,” <em>Skandinavisk Aktuarietidskrift</em>, 1919) have convinced me that Tchebycheff’s discovery is far more than a technical device for solving a special problem, and points the way to the fundamental method for attacking these questions on the mathematical side. The Laplacian mathematics, although it still holds the field in most text-books, is really obsolete, and ought to be replaced by the very beautiful work which we owe to these three Russians.</p>
+<p><span id="s16" class="paranum"><strong>16.</strong></span> There is one other investigation relating to Bernoulli’s Theorem which deserves remark. I have already pointed out, in <a href="#s2">§&nbsp;2</a>, that the dispersion about the most probable value, even when the conditions for the applicability of Bernoulli’s Theorem in its non-approximate form are strictly fulfilled, is unsymmetrical. The fact, that the usual approximation for the probability of a divergence&nbsp;<span class="math inline">\(h\)</span> from the most probable number of occurrences (the notation is that of <a href="#s2">§&nbsp;2</a> above) takes the form <span class="math inline">\(\dfrac{1}{\sqrt{2\pi mpq}}\, e^{-\frac{h^2}{2mpq}}\)</span>, which is the same for&nbsp;<span class="math inline">\(+h\)</span> as for&nbsp;<span class="math inline">\(-h\)</span>, has led to this want of symmetry being very generally overlooked; and it is not uncommon to assume that the probability of a given divergence less than&nbsp;<span class="math inline">\(pm\)</span> is equal to that of the same divergence in excess of&nbsp;<span class="math inline">\(pm\)</span>, and, in general, that the probability of the frequency’s exceeding&nbsp;<span class="math inline">\(pm\)</span> in a set of <span class="math inline">\(m\)</span>&nbsp;trials is <em>equal</em> to that of its falling short of&nbsp;<span class="math inline">\(pm\)</span>.</p>
+<p>That this is not strictly the case is obvious. If a die is cast <span class="math inline">\(60\)</span>&nbsp;times, the most probable number of appearances of the ace is&nbsp;<span class="math inline">\(10\)</span>; but the ace is more likely to appear <span class="math inline">\(9\)</span>&nbsp;times than <span class="math inline">\(11\)</span>&nbsp;times; and much more likely (about <span class="math inline">\(5\)</span>&nbsp;times as likely) not to appear at all than to appear exactly <span class="math inline">\(20\)</span>&nbsp;times. That this must be so will be clear to the reader (without his requiring to trouble himself with the algebra), when he reflects that the ace cannot appear less often than not at all, whereas it may well appear more than <span class="math inline">\(20\)</span>&nbsp;times, so that the smallness of the possible divergence in defect from the most probable value&nbsp;<span class="math inline">\(10\)</span>, as compared with the possible divergence in excess, must be made up for by the greater <span id="pg359" class="pagenum">359</span> frequency of any given defection as compared with the corresponding excess. Thus the actual frequency in a series of trials of an event, of which the probability at each trial is less than&nbsp;<span class="math inline">\(\frac{1}{2}\)</span>, is likely to fall short of its most probable value more often than it exceeds it. What is in fact true is that the mathematical expectation of deficiency is equal to the mathematical expectation of excess, <em>i.e.</em>&nbsp;that the sum of the possible deficiencies each multiplied by its probability is equal to the sum of the possible excesses each multiplied by its probability.</p>
+<p>The actual measurement of this want of symmetry and the determination of the conditions, in which it can be safely neglected, involves laborious mathematics, of which I am only acquainted with one direct investigation, that published in the <em>Proceedings of the London Mathematical Society</em> by Mr.&nbsp;T.&nbsp;C. Simmons.<a href="#fn33" class="footnote-ref" id="fnref33" role="doc-noteref"><sup>33</sup></a></p>
+<p>For the details of the proof I must refer the reader to Mr.&nbsp;Simmons’s article. His principal theorem<a href="#fn34" class="footnote-ref" id="fnref34" role="doc-noteref"><sup>34</sup></a> is as follows: If <span class="math inline">\(\dfrac{1}{a+1}\)</span>&nbsp;is the probability of the event at each trial and <span class="math inline">\(n(a+1)\)</span> the number of trials, <span class="math inline">\(n\)</span>&nbsp;and&nbsp;<span class="math inline">\(a\)</span> being integers,<a href="#fn35" class="footnote-ref" id="fnref35" role="doc-noteref"><sup>35</sup></a> the probability that the frequency of occurrence will fall short of&nbsp;<span class="math inline">\(n\)</span> is always greater than the probability that it will exceed&nbsp;<span class="math inline">\(n\)</span>; the difference between the two probabilities being a maximum when <span class="math inline">\(n=1\)</span>, constantly diminishing as <span class="math inline">\(n\)</span>&nbsp;increases, lying always between <span class="math inline">\(\dfrac{1}{3}\,\dfrac{a-1}{a+1}\)</span>&nbsp;times the greatest term in <span class="math inline">\(\left(\dfrac{a}{a+1}+\dfrac{1}{a+1}\right)^{n(a+1)}\)</span> and <span class="math inline">\(\dfrac{1}{3}\,\dfrac{a-1}{a+1}\)</span> times the <span id="pg360" class="pagenum">360</span> greatest term in <span class="math inline">\(\left(\dfrac{a}{a+1} + \dfrac{1}{a+1}\right)^{(n+1)(a + 1)}\)</span>, and being approximately equal, when <span class="math inline">\(n\)</span>&nbsp;is very large, to <span class="math inline">\(\dfrac{1}{3}\,\dfrac{a-1}{\sqrt{2\pi na(a+1)}}\)</span>.</p>
+<p>The following table gives the value of the excess&nbsp;<span class="math inline">\(\Delta\)</span> of the probability of a frequency less than&nbsp;<span class="math inline">\(pm\)</span> over the probability of a frequency greater than&nbsp;<span class="math inline">\(pm\)</span> for various values of&nbsp;<span class="math inline">\(p\)</span> the probability and <span class="math inline">\(m\)</span>&nbsp;the number of trials <span class="math inline">\(\left[p = \dfrac{1}{a+1},\ m=n(a+1)\right]\)</span>, as calculated by Mr.&nbsp;Simmons: <span class="math display">\[\begin{array}{|&gt;{\quad}c&lt;{\quad}|&gt;{\quad}r&lt;{\quad}|&gt;{\quad}l&lt;{\quad}|}
+\hline
+p.    &amp;  m.   &amp;  \Delta. \\
+\hline
+\frac{1}{3}    &amp;    3 &amp; .037037 \\
+\frac{1}{3}    &amp;   15 &amp; .02243662 \\
+\frac{1}{3}    &amp;   24 &amp; .0182706 \\
+\frac{1}{4}    &amp;    4 &amp; .054687 \\
+\frac{1}{4}    &amp;   20 &amp; .03201413 \\
+\frac{1}{10}   &amp;   10 &amp; .084777 \\
+\frac{1}{10}   &amp;   20 &amp; .068673713 \\
+\frac{1}{100}  &amp;  100 &amp; .101813 \\
+\frac{1}{100}  &amp;  200 &amp; .081324387 \\
+\frac{1}{1000} &amp; 1000 &amp; .103454\\
+\hline
+\end{array}\]</span> Thus unless not only <span class="math inline">\(m\)</span> but <span class="math inline">\(mp\)</span>&nbsp;also is large the want of symmetry is likely to be appreciable. Thus it is easily found that in <span class="math inline">\(100\)</span>&nbsp;sets of <span class="math inline">\(4\)</span>&nbsp;trials each, where <span class="math inline">\(p=\dfrac{1}{4}\)</span>, the actual frequency is likely to exceed the most probable <span class="math inline">\(26\)</span>&nbsp;times and to fall short of it <span class="math inline">\(31\)</span>&nbsp;times; and in <span class="math inline">\(100\)</span>&nbsp;sets of <span class="math inline">\(10\)</span>&nbsp;trials each, where <span class="math inline">\(p=\dfrac{1}{10}\)</span>, to exceed <span class="math inline">\(26\)</span>&nbsp;times and to fall short <span class="math inline">\(34\)</span>&nbsp;times.</p>
+<p>Mr.&nbsp;Simmons was first directed to this investigation through <span id="pg361" class="pagenum">361</span> noticing in the examination of sets of random digits that “each digit presented itself, with unexpected frequency, <em>less</em> than <span class="math inline">\(\dfrac{1}{10}\)</span>&nbsp;of the number of times. For instance, in <span class="math inline">\(100\)</span>&nbsp;sets of <span class="math inline">\(150\)</span>&nbsp;digits each, I found that a digit presented itself in a set more frequently under <span class="math inline">\(15\)</span>&nbsp;times than over <span class="math inline">\(15\)</span>&nbsp;times; similarly in the case of <span class="math inline">\(80\)</span>&nbsp;sets each of <span class="math inline">\(250\)</span>&nbsp;digits, and also in other aggregations.” Its possible bearing on such experiments with dice and roulette, as are described at the end of this chapter, is clear. But apart from these artificial experiments, it is sometimes worth the statistician’s while to bear in mind this appreciable want of symmetry in the distribution about the mode or most probable value in many even of those cases in which Bernoullian conditions are strictly fulfilled.</p>
+<p><span id="s17" class="paranum"><strong>17.</strong></span> I will conclude this chapter by an account of some of the attempts which have been made to verify <em>à&nbsp;posteriori</em> the conclusions of Bernoulli’s Theorem. These attempts are nearly useless, first, because we can seldom be certain <em>à&nbsp;priori</em> that the conditions assumed in Bernoulli’s Theorem are fulfilled, and, secondly, because the theorem predicts not what will happen but only what is, on certain evidence, likely to happen. Thus even where our results do not verify Bernoulli’s Theorem, the theorem is not thereby discredited. The results have bearing on the conditions in which the experiments took place, rather than upon the truth of the theorem. In spite, therefore, of the not unimportant place which these attempts have in the history of probability, their scientific value is very small. I record them, because they have a good deal of historical and psychological interest, and because they satisfy a certain idle curiosity from which few students of probability are altogether free.<a href="#fn36" class="footnote-ref" id="fnref36" role="doc-noteref"><sup>36</sup></a></p>
+<p><span id="s18" class="paranum"><strong>18.</strong></span> The <em>data</em> for these investigations have been principally drawn from four sources—coin-tossing, the throw of dice, lotteries, and roulette; for in such cases as these the conditions for Bernoulli’s Theorem seem to be fulfilled most nearly. The earliest recorded experiment was carried out by Buffon,<a href="#fn37" class="footnote-ref" id="fnref37" role="doc-noteref"><sup>37</sup></a> who, assisted <span id="pg362" class="pagenum">362</span> by a child tossing a coin into the air, played <span class="math inline">\(2048\)</span>&nbsp;<em>partis</em> of the Petersburg game, in which a coin is thrown successively until the <em>parti</em> is brought to an end by the appearance of heads. The same experiment was repeated by a young pupil of De&nbsp;Morgan’s ‘for his own satisfaction.’<a href="#fn38" class="footnote-ref" id="fnref38" role="doc-noteref"><sup>38</sup></a> In Buffon’s trials there were <span class="math inline">\(1992\)</span> tails to <span class="math inline">\(2048\)</span> heads; in Mr.&nbsp;H.’s (De&nbsp;Morgan’s pupil) <span class="math inline">\(2044\)</span> tails to <span class="math inline">\(2048\)</span> heads. A further experiment, due to Buffon’s example, was carried out by Quetelet<a href="#fn39" class="footnote-ref" id="fnref39" role="doc-noteref"><sup>39</sup></a> in 1837. He drew <span class="math inline">\(4096\)</span> balls from an urn, replacing them each time, and recorded the result at different stages, in order to show that the precision of the result tended to increase with the number of the experiments. He drew altogether <span class="math inline">\(2066\)</span> white balls and <span class="math inline">\(2030\)</span> black balls. Following in this same tradition is the experiment of Jevons,<a href="#fn40" class="footnote-ref" id="fnref40" role="doc-noteref"><sup>40</sup></a> who made <span class="math inline">\(2048\)</span> throws of ten coins at a time, recording the proportion of heads at each throw and the proportion of heads altogether. In the whole number of <span class="math inline">\(20,480\)</span> single throws, he obtained heads <span class="math inline">\(10,353\)</span> times; More recently Weldon<a href="#fn41" class="footnote-ref" id="fnref41" role="doc-noteref"><sup>41</sup></a> threw twelve dice <span class="math inline">\(4096\)</span> times, recording the proportion of dice at each throw which showed a number greater than three.</p>
+<p>All these experiments, however, are thrown completely into the shade by the enormously extensive investigations of the Swiss astronomer Wolf, the earliest of which were published in 1850 and the latest in&nbsp;1893.<a href="#fn42" class="footnote-ref" id="fnref42" role="doc-noteref"><sup>42</sup></a> In his first set of experiments Wolf completed <span class="math inline">\(1000\)</span> sets of tosses with two dice, each set continuing until every one of the <span class="math inline">\(21\)</span>&nbsp;possible combinations had occurred at least once. This involved altogether <span class="math inline">\(97,899\)</span> tosses, and he then completed a total of <span class="math inline">\(100,000\)</span>. These <em>data</em> enabled him to work out a great number of calculations, of which Czuber quotes the following, namely a proportion of&nbsp;<span class="math inline">\(.83533\)</span> of unlike pairs, as against the theoretical value <span class="math inline">\(.83333\)</span>, <em>i.e.</em>&nbsp;<span class="math inline">\(\dfrac{5}{6}\)</span>. In his second set of experiments <span id="pg363" class="pagenum">363</span> Wolf used two dice, one white and one red (in the first set the dice were indistinguishable), and completed <span class="math inline">\(20,000\)</span> tosses, the details of each result being recorded in the <em>Vierteljahrsschrift der Naturforschenden Gesellschaft in Zürich</em>. He studied particularly the number of sequences with each die, and the relative frequency of each of the <span class="math inline">\(36\)</span>&nbsp;possible combinations of the two dice. The sequences were somewhat fewer than they ought to have been, and the relative frequency of the different combinations very different indeed from what theory would predict.<a href="#fn43" class="footnote-ref" id="fnref43" role="doc-noteref"><sup>43</sup></a> The explanation of this is easily found; for the records of the relative frequency of each face show that the dice must have been very irregular, the six face of the white die, for example, falling <span class="math inline">\(38\)</span>&nbsp;per cent more often than the four face of the same die. This, then, is the sole conclusion of these immensely laborious experiments,—that Wolf’s dice were very ill made. Indeed the experiments could have had no bearing except upon the accuracy of his dice. But ten years later Wolf embarked upon one more series of experiments, using <em>four</em> distinguishable dice,—white, yellow, red, and blue,—and tossing this set of four <span class="math inline">\(10,000\)</span> times. Wolf recorded altogether, therefore, in the course of his life <span class="math inline">\(280,000\)</span> results of tossing individual dice. It is not clear that Wolf had any well-defined object in view in making these records, which are published in curious conjunction with various astronomical results, and they afford a wonderful example of the pure love of experiment and observation.<a href="#fn44" class="footnote-ref" id="fnref44" role="doc-noteref"><sup>44</sup></a></p>
+<p><span id="s19" class="paranum"><strong>19.</strong></span> Another series of calculations have been based upon the ready-made <em>data</em> provided by the published results of lotteries and roulette.<a href="#fn45" class="footnote-ref" id="fnref45" role="doc-noteref"><sup>45</sup></a></p>
+<p><span id="pg364" class="pagenum">364</span> Czuber<a href="#fn46" class="footnote-ref" id="fnref46" role="doc-noteref"><sup>46</sup></a> has made calculations based on the lotteries of Prague (<span class="math inline">\(2854\)</span>&nbsp;drawings) and Brünn (<span class="math inline">\(2703\)</span>&nbsp;drawings) between the years 1754&nbsp;and&nbsp;1886, in which the actual results agree very well with theoretical predictions. Fechner<a href="#fn47" class="footnote-ref" id="fnref47" role="doc-noteref"><sup>47</sup></a> employed the lists of the ten State lotteries of Saxony between the years 1843 and&nbsp;1852. Of a rather more interesting character are Professor Karl Pearson’s investigations<a href="#fn48" class="footnote-ref" id="fnref48" role="doc-noteref"><sup>48</sup></a> into the results of Monte Carlo Roulette as recorded in <em>Le Monaco</em> in the course of eight weeks. Applying Bernoulli’s Theorem, on the hypothesis of the equiprobability of all the compartments throughout the investigation, he found that the actually recorded proportions of red and black were not unexpected, but that alternations and long runs were so much in excess that, on the assumption of the exact accuracy of the tables, the <em>à&nbsp;priori</em> odds were at least a thousand millions to one against some of the recorded deviations. Professor Pearson concluded, therefore, that Monte Carlo Roulette is not objectively a game of chance in the sense that the tables on which it is played are absolutely devoid of bias. Here also, as in the case of Wolf’s dice, the conclusion is solely relevant, not to the theory or philosophy of Chance, but to the material shapes of the tools of the experiment.</p>
+<p>Professor Pearson’s investigations into Roulette, which dealt with <span class="math inline">\(33,000\)</span> Monte Carlo coups, have been overshadowed, just <span id="pg365" class="pagenum">365</span> as all other tosses of coins and dice have been outdone by Wolf, by Dr.&nbsp;Karl Marbe,<a href="#fn49" class="footnote-ref" id="fnref49" role="doc-noteref"><sup>49</sup></a> who has examined <span class="math inline">\(80,000\)</span> coups from Monte Carlo and elsewhere. Dr.&nbsp;Marbe arrived at exactly opposite conclusions; for he claims to have shown that long runs, so far from being in excess, were greatly in defect. Dr.&nbsp;Marbe introduces this experimental result in support of his thesis that the world is so constituted that long runs do not as a matter of fact occur in it.<a href="#fn50" class="footnote-ref" id="fnref50" role="doc-noteref"><sup>50</sup></a> Not merely are long runs very improbable. They do not, according to him, occur at all. But we may doubt whether roulette can tell us very much either of the laws of logic or of the constitution of the universe.</p>
+<p>Dr.&nbsp;Marbe’s main thesis is identical, as he himself recognises, with one of the heterodox contentions of D’Alembert.<a href="#fn51" class="footnote-ref" id="fnref51" role="doc-noteref"><sup>51</sup></a> But this principle of variety, precisely opposite to the usual principle of Induction, can have no claim to be accepted <em>à&nbsp;priori</em> and, as a <em>general</em> principle, there is no adequate evidence to support it from experience. Its origin is to be found, perhaps, in the fact that <span id="pg366" class="pagenum">366</span> in a certain class of cases, especially where conscious human agency comes in, it may contain some element of truth. The fact of an act’s having been done in a particular way once may be a special reason for thinking that it will not be performed on the next occasion in precisely the same manner. Thus in many so-called random events some slight degree of causal and material dependence between successive occurrences may, nevertheless, exist. In these cases ‘runs’ may be fewer and shorter than those which we should predict, if a complete absence of such dependence is assumed. If, for example, a pack of cards be dealt, collected, and shuffled, to the extent that card-players do as a rule shuffle, there may be a greater presumption against the second hand’s being identical with the first than against any other particular distribution. In the case of croupiers long experience might possibly suggest some psychological generalisation,—that they are very mechanical, giving an excess of numbers belonging to a particular section of the wheel, or, on the other hand, that when a croupier sees a run beginning, he tends to vary his spin more than usual, thus bringing runs to an end sooner than he ought.<a href="#fn52" class="footnote-ref" id="fnref52" role="doc-noteref"><sup>52</sup></a> At any rate, it is worth emphasising once more that from such experiments as these this is the only <em>kind</em> of knowledge which we can hope to obtain,—knowledge of the material construction of a die or of the psychology of a croupier.</p>
+
+
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p><em>Ars Conjectandi</em>, p.&nbsp;227.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>In the simplest cases, dealt with by Bernoulli, these probabilities are all supposed equal.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>See, <em>e.g.</em>, Bowley, <em>Elements of Statistics</em>, p.&nbsp;298. The objection about to be raised does not apply to these closer approximations.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>The replacement of the integer&nbsp;<span class="math inline">\(h\)</span> by the continuous variable&nbsp;<span class="math inline">\(z\)</span> may render the formula rather deceptive. It is certain, for example, that the error does not lie between <span class="math inline">\(h\)</span>&nbsp;and&nbsp;<span class="math inline">\(h + 1\)</span>.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>The<span id="ref-339"></span> above proof follows the general lines of Bertrand’s (<em>Calcul des probabilités</em>, chap.&nbsp;iv.). Some writers, using rather more precision, give the result as <span class="math display">\[\frac{2}{\sqrt{\pi}}
+  \int^{\gamma}_{0} e^{-t^2}\, dt + \frac{e^{-\gamma^2}}{\sqrt{2\pi mpq}}\]</span> (<em>e.g.</em>&nbsp;Laplace, by the use of Euler’s Theorem, and more recently Czuber, <em>Wahrscheinlichkeitsrechnung</em>, vol.&nbsp;i.&nbsp;p.&nbsp;121). As the whole formula is approximate, the simpler expression given in the text is probably not less satisfactory in practice. See also Czuber, <em>Entwicklung</em>, pp.&nbsp;76,&nbsp;77, and Eggenberger, <em>Beiträge zur Darstellung des Bernoullischen Theorems</em>.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>A list of the principal tables is given by Czuber, <em>loc.&nbsp;cit.</em>&nbsp;vol.&nbsp;i.&nbsp;p.&nbsp;122.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p><em>Ars Conjectandi</em>, p.&nbsp;236 (I have translated freely). There is a brief account of Bernoulli’s proof in Todhunter’s <em>History</em>, pp.&nbsp;71,&nbsp;72. The problem is dealt with by Laplace, <em>Théorie analytique</em>, livre&nbsp;ii.&nbsp;chap.&nbsp;iii. For an account of Laplace’s proof see Todhunter’s <em>History</em>, pp.&nbsp;548–553.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p><em>On the Foundation of the Theory of Probabilities</em>: “If the probability of a given event be correctly determined, the event will on a long run of trials tend to recur with frequency proportional to this probability. This is generally proved mathematically. It seems to me to be true <em>à&nbsp;priori</em>…. I have been unable to sever the judgment that one event is more likely to happen than another from the belief that in the long run it will occur more frequently.”<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p><em>Essai philosophique</em>, p.&nbsp;53: “On peut tirer du théorème précédent cette conséquence qui doit être regardée comme une loi générale, savoir, que les rapports des effets de la nature, sont à fort peu près constans, quand ces effets sont considérés en grand nombre.”<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>Introduction, pp.&nbsp;liii, liv.<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p>Even by Mr.&nbsp;Bradley, <em>Principles of Logic</em>, p.&nbsp;214. After criticising Venn’s view he adds: “It is false that the chances must be realised in a series. It is, however, true that they most probably will be, and true again that this probability is increased, the greater the length we give to our series.”<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p>In the discussion in <a href="./ch16.html">Chapter&nbsp;XVI</a>., <a href="./ch16.html#ref-170">p.&nbsp;170</a>, of the probability of a divergence from an equality of heads and tails in coin-tossing, an example has been given of the construction of an artificial series in which the application of Bernoulli’s Theorem is more legitimate than in the natural series.<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p><em>Recherches</em>, pp.&nbsp;246 <em>et&nbsp;seq.</em><a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn14"><p>For the proof see Poisson, <em>Recherches</em>, <em>loc.&nbsp;cit.</em>, or Czuber, <em>Wahrscheinlichkeitsrechnung</em>, vol.&nbsp;i.&nbsp;pp.&nbsp;153–159.<a href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn15"><p>For the analogous form of Bernoulli’s Theorem see <a href="#ref-339">p.&nbsp;339</a> (footnote).<a href="#fnref15" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn16"><p>Numerous instances could be quoted. To take a recent English example, reference may be made to Yule, <em>Introduction to the Theory of Statistics</em>, p.&nbsp;251. Mr.&nbsp;Yule thinks that the condition of independence is satisfied if “the <em>result</em> of any one throw or toss does not affect, and is unaffected by, the results of the preceding and following tosses,” and does not allow for the cases in which <em>knowledge</em> of the result is relevant apart from any change in the physical conditions.<a href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn17"><p>The types which I distinguish under four heads (the Bernoullian, the Poissonian, and the two described above) Bachelier (<em>Calcul des probabilités</em>, p.&nbsp;155) classifies as follows:</p>
+<p>(i.) When the conditions are identical throughout, the problem has <em>uniformité</em>;</p>
+<p>(ii.) When they vary from stage to stage, but according to a law given from the beginning and in a manner which does not depend upon what has happened at the earlier stages, it has <em>indépendance</em>;</p>
+<p>(iii.) When they vary in a manner which depends upon what has happened at the earlier stages, it has <em>connexité</em>.</p>
+<p>Bachelier gives solutions for each type on the assumption that the number of trials is very great, and that the number of successes or failures can be regarded as a continuous variable. This is the same kind of assumption as that made in the proof of Bernoulli’s Theorem given in <a href="#s2">§&nbsp;2</a>, and is open to the same objections,—or rather the value of the results is limited in the same way.<a href="#fnref17" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn18"><p>It is of no consequence whether the balls are drawn successively and not replaced, or are drawn simultaneously.<a href="#fnref18" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn19"><p><em>Loc.&nbsp;cit.</em>&nbsp;vol.&nbsp;i.&nbsp;pp.&nbsp;163,&nbsp;164.<a href="#fnref19" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn20"><p>“Skew Variation in Homogeneous Material,” <em>Phil.&nbsp;Trans.</em>&nbsp;(1895), p.&nbsp;360.<a href="#fnref20" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn21"><p>“Zur Theorie der Stabilität statistischer Reihen,” p.&nbsp;216, published in the <em>Skandinavisk Aktuarietidskrift</em> for&nbsp;1919.<a href="#fnref21" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn22"><p><em>Loc.&nbsp;cit.</em>&nbsp;pp.&nbsp;231,&nbsp;232.<a href="#fnref22" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn23"><p>For an attempt to solve other problems of this type see Bachelier, <em>Calcul des probabilités</em>, chap.&nbsp;ix.&nbsp;<em>(Probabilités connexes</em>). I think, however, that the solutions of this chapter are vitiated by his assuming in the course of them both that certain quantities are very large, and also, at a later stage, that the same quantities are infinitesimal. On this account, for example, his solution of the following difficult problem breaks down: Given an urn&nbsp;<span class="math inline">\(A\)</span> with <span class="math inline">\(m\)</span>&nbsp;white and <span class="math inline">\(n\)</span>&nbsp;black balls and an urn&nbsp;<span class="math inline">\(B\)</span> with <span class="math inline">\(m'\)</span>&nbsp;white and <span class="math inline">\(n'\)</span>&nbsp;black balls, if at each move a ball is taken from&nbsp;<span class="math inline">\(A\)</span> and put into&nbsp;<span class="math inline">\(B\)</span>, and at the same time a ball is taken from&nbsp;<span class="math inline">\(B\)</span> and put into&nbsp;<span class="math inline">\(A\)</span>, what is the probability after <span class="math inline">\(x\)</span>&nbsp;moves that the urns <span class="math inline">\(A\)</span>&nbsp;and&nbsp;<span class="math inline">\(B\)</span> shall have a given composition?<a href="#fnref23" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn24"><p>Cf.&nbsp;Yule, <em>Theory of Statistics</em>, p.&nbsp;258: “We are not able to assign an <em>à&nbsp;priori</em> value to the chance&nbsp;<span class="math inline">\(p\)</span> (<em>i.e.</em>&nbsp;of a male birth) as in the case of dice-throwing, but it is quite sufficiently accurate for practical purposes to use the proportion of male births actually observed if that proportion be based on a moderately large number of observations.”<a href="#fnref24" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn25"><p>This paragraph is concerned with a different point from that dealt with in Professor Pearson’s article “On the Influence of Past Experience on Future Expectation,” to which it bears a superficial resemblance. Professor Pearson’s article which deals, not with Bernoulli’s Theorem, but with Laplace’s “Rule of Succession,” will be referred to in <a href="#s16">§&nbsp;16</a> of this chapter and in <a href="#s12">§&nbsp;12</a> of the next.<a href="#fnref25" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn26"><p>Bachelier (<em>Calcul des probabilités</em>, p.&nbsp;201) classifies these two kinds of conditions as <em>conditions accélératrices</em> and <em>conditions retardatrices</em>.<a href="#fnref26" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn27"><p><em>Loc.&nbsp;cit.</em>&nbsp;vol.&nbsp;ii.&nbsp;p.&nbsp;15. I choose my example from Professor Czuber because he is usually so careful an exponent of theoretical statistics.<a href="#fnref27" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn28"><p>From <em>Journ.&nbsp;Liouville</em> (2),&nbsp;xii., 1867, “Des valeurs moyennes,” an article translated from the Russian of Tchebycheff. This proof is also quoted by Czuber, <em>loc.&nbsp;cit.</em>&nbsp;p.&nbsp;212, through whom I first became acquainted with it. Most of Tchebycheff’s work was published previous to 1870 and appeared originally in Russian. It was not easily accessible, therefore, until the publication at Petrograd in 1907 of the collected edition of his works in French. His theorems are, consequently, not nearly so well known as they deserve to be, although his most important theorems were reproduced from time to time in the Journals of Euler and Liouville. For full references see the Bibliography.<a href="#fnref28" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn29"><p>For a proof see Czuber, <em>loc.&nbsp;cit.</em>&nbsp;vol.&nbsp;i.&nbsp;p.&nbsp;216.<a href="#fnref29" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn30"><p>I am using the same notation as that used for Poisson’s Theorem in <a href="#s8">§&nbsp;8</a>.<a href="#fnref30" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn31"><p>Vol.&nbsp;33 (1846), <em>Démonstration élémentaire d’une proposition générale de la théorie des probabilités</em>.<a href="#fnref31" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn32"><p>The reader is referred to Markoff’s <em>Wahrscheinlichkeitsrechnung</em>, and particularly to p.&nbsp;67, for a striking development, along mathematical lines, of Tchebycheff’s leading idea. Further references to later memôirs, which, being in the Russian language, are inaccessible to me, will be found in the Bibliography.<a href="#fnref32" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn33"><p>“A New Theorem in Probability.” Mr.&nbsp;Simmons claimed novelty for his investigation, and so far as I know this claim is justified; but recent investigations obtaining closer approximations to Bernoulli’s Theorem by means of the Method of Moments are essentially directed towards the same problem.</p>
+<p>A somewhat analogous point has, however, been raised by Professor Pearson in his article (<em>Phil.&nbsp;Mag.</em>, 1907) on “The Influence of Past Experience on Future Expectation.” He brings out an exactly similar want of symmetry in the probabilities of the various possible frequencies about the most probable frequency, when the calculation is based, not on Bernoulli’s Theorem as in Mr.&nbsp;Simmons’s investigation, but on Laplace’s rule of succession (see next chapter). The want of symmetry has also been pointed out by Professor Lexis (<em>Abhandlungen</em>, p.&nbsp;120).<a href="#fnref33" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn34"><p>I am not giving his own enunciation of it.<a href="#fnref34" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn35"><p>Mr.&nbsp;Simmons does not seem to have been able to remove this restriction on the generality of his theorem, but there does not seem much reason to doubt that it can be removed.<a href="#fnref35" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn36"><p>Mr.&nbsp;Yule (<em>Introduction to Statistics</em>, p.&nbsp;254) recommends its indulgence: “The student is strongly recommended to carry out a few series of such experiments personally, in order to acquire confidence in the use of the theory.” Mr.&nbsp;Yule himself has indulged moderately.<a href="#fnref36" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn37"><p><em>Essai d’arithmètique morale</em> (see Bibliography), published 1777, said to have been composed about 1760.<a href="#fnref37" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn38"><p><em>Formal Logic</em>, p.&nbsp;185, published 1847. De&nbsp;Morgan gives Buffon’s results, as well as his pupil’s, in full. Buffon’s results are also investigated by Poisson, <em>Recherches</em>, pp.&nbsp;132–135.<a href="#fnref38" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn39"><p><em>Letters on the Theory of Probabilities</em> (Eng.&nbsp;trans.), p.&nbsp;37.<a href="#fnref39" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn40"><p><em>Principles of Science</em> (2nd&nbsp;ed.), p.&nbsp;208.<a href="#fnref40" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn41"><p>Quoted by Edgeworth, “Law of Error” (<em>Ency.&nbsp;Brit.</em>&nbsp;10th&nbsp;ed.), and by Yule, <em>Introduction to Statistics</em>, p.&nbsp;254.<a href="#fnref41" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn42"><p>See Bibliography. Of the earliest of these investigations I have no first-hand knowledge and have relied upon the account given by Czuber, <em>loc.&nbsp;cit.</em>&nbsp;vol.&nbsp;i.&nbsp;p.&nbsp;149. For a general account of empirical verifications of Bernoulli’s Theorem reference may be made to Czuber, <em>Wahrscheinlichkeitsrechnung</em>, vol.&nbsp;i.&nbsp;pp.&nbsp;139–152, and Czuber, <em>Entwicklung der Wahrscheinlichkeitstheorie</em>, pp.&nbsp;88–91.<a href="#fnref42" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn43"><p>Czuber quotes the principal results (<em>loc.&nbsp;cit.</em>&nbsp;vol.&nbsp;i.&nbsp;pp.&nbsp;149–151). The frequencies of only&nbsp;<span class="math inline">\(4\)</span>, instead of&nbsp;<span class="math inline">\(18\)</span>, out of the <span class="math inline">\(36\)</span>&nbsp;combinations lay within the probable limits, and the standard deviation was&nbsp;<span class="math inline">\(76.8\)</span> instead of&nbsp;<span class="math inline">\(23.2\)</span>.<a href="#fnref43" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn44"><p>The latest experiment of the kind, of which I am aware, is that of Otto Meissner (“Würfelversuche,” <em>Zeitschrift für Math.&nbsp;und Phys.</em>&nbsp;vol.&nbsp;62 (1913), pp.&nbsp;149–156), who recorded <span class="math inline">\(24\)</span>&nbsp;series of <span class="math inline">\(180\)</span>&nbsp;throws each with four distinguishable dice.<a href="#fnref44" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn45"><p>For the publication of such returns there has always been a sufficient demand on the part of gamblers. An <em>Almanach romain sur la loterie royale de France</em> was published at Paris in&nbsp;1830, which contained all the drawings of the French lottery (two or three a month) from 1758&nbsp;to&nbsp;1830. Players at Monte Carlo are provided with cards and pins with which to record the results of successive coups, and the results at the tables are regularly published in <em>Le Monaco</em>. Gamblers study these returns on account of the belief, which they usually hold, that as the number of cases is increased the <em>absolute</em> deviation from the most probable proportion becomes less, whereas at the best Bernoulli’s Theorem shows that the <em>proportionate</em> deviation decreases while the absolute deviation <em>increases</em>. Cf.&nbsp;Houdin’s <em>Les Tricheries des Grecs dévoilées</em>: “In a game of chance, the oftener the same combination has occurred in succession, the nearer we are to the certainty that it will not recur at the next cast or turn-up. This is the most elementary of the theories on probabilities; it is termed the <em>maturity of the chances</em>.” Laplace (<em>Essai philosophique</em>, p.&nbsp;142) quotes an amusing instance of the same belief not drawn from the annals of gambling: “J’ai vu des hommes désirant ardemment d’avoir un fils, n’apprendre qu’avec peine les naissances des garçons dans le mois où ils allaient devenir pères. S’imaginant que le rapport de ces naissances à celles des filles devait être le même à la fin de chaque mois, ils jugaient que les garçons déjà nés rendaient plus probables les naissances prochaines des filles.”</p>
+<p>The literature of gambling is very extensive, but, so far as I am acquainted with it, excessively lacking in variety, the maturity of the chances and the martingale continually recurring in one form or another. The curious reader will find tolerable accounts of such topics in Proctor’s <em>Chance and Luck</em>, and Sir Hiram Maxim’s <em>Monte Carlo Facts and Fallacies</em>.<a href="#fnref45" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn46"><p><em>Zum Gesetz der grossen Zahlen</em>. The results are summarised in his <em>Wahrscheinlichkeitsrechnung</em>, vol.&nbsp;i.&nbsp;p.&nbsp;139.<a href="#fnref46" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn47"><p><em>Kollektivmasslehre</em>, p.&nbsp;229. These results also are summarised by Czuber, <em>loc.&nbsp;cit.</em><a href="#fnref47" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn48"><p><em>The Chances of Death</em>, vol.&nbsp;i.<a href="#fnref48" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn49"><p><em>Naturphilosophische Untersuchungen zur Wahrscheinlichkeitstheorie</em>.<a href="#fnref49" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn50"><p>Dr.&nbsp;Marbe’s monograph has given rise in Germany to a good deal of discussion, not directed towards showing what a preposterous method this is for demonstrating a natural law, but because the experimental result itself does not really follow from the <em>data</em> and is due to a somewhat subtle error in Marbe’s reasoning, by which he has been led into an incorrect calculation of the probable proportions of the various sequences. The problem is discussed by Von Bortkiewicz, Brömse, Bruns, Grimsehl, and Grünbaum (for exact references to these see the Bibliography), and by Lexis (<em>Abhandlungen</em>, pp.&nbsp;222–226) and Czuber (<em>Wahrscheinlichkeitsrechnung</em>, vol.&nbsp;i.&nbsp;pp.&nbsp;144–149). Largely as a result of this controversy, Von Bortkiewicz has lately devoted a complete treatise (<em>Die Iterationen</em>) to the mathematics of ‘runs.’ Dr.&nbsp;Marbe has been given far more attention by his colleagues in Germany than he conceivably deserves.<a href="#fnref50" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn51"><p>D’Alembert’s principal contributions to Probability are most accessible in the volumes of his <em>Opuscules mathématiques</em> (1761). Works on Probability usually contain some reference to D’Alembert, but his sceptical opinions, rejected rather than answered by the orthodox school of Laplace, have not always received full justice. D’Alembert has three main contentions to which in his various papers he constantly recurs:</p>
+<p>(1) That a probability very small mathematically is really zero;</p>
+<p>(2) That the probabilities of two successive throws with a die are not independent;</p>
+<p>(3) That ‘mathematical expectation’ is not properly measured by the product of the probability and the prize.</p>
+<p>The first and third of these were partly advanced in explanation of the Petersburg paradox (see <a href="./ch26.html#ref-316">p.&nbsp;316</a>). The second is connected with the first, and was also used to support his incorrect evaluation of the probability of heads twice running; but D’Alembert, in spite of many of his results being wrong, does not altogether deserve the ridicule which he has suffered at the hands of writers, who accepted without sceptical doubts the hardly less incorrect conclusions of the orthodox theory of that time.<a href="#fnref51" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn52"><p>A good roulette table is, however, so delicate an instrument that no probable degree of regularity of habit on the part of the spinner could be sufficient to produce regularity in the result.<a href="#fnref52" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch28.html" class="pagination-link" aria-label="Chapter XXVIII: The Law of Great Numbers">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Chapter XXVIII: The Law of Great Numbers</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch30.html" class="pagination-link" aria-label="Chapter XXX: The Mathematical use of Statistical Frequencies for the Determination of Probability *à posteriori*—the Methods of Laplace">
+        <span class="nav-page-text">Chapter XXX: The Mathematical use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Laplace</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

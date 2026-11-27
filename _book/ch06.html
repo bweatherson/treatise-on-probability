@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Chapter VI: The Weight of Arguments – A Treatise on Probability</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch07.html" rel="next">
+<link href="./ch05.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script>
+  // Let \text{...} inside equations understand text-mode macros (~, \textit, etc.)
+  window.MathJax = {
+    loader: { load: ['[tex]/textmacros'] },
+    tex: { packages: { '[+]': ['textmacros'] } }
+  };
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch01.html">Part I: Fundamental Ideas</a></li><li class="breadcrumb-item"><a href="./ch06.html">Chapter VI: The Weight of Arguments</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">A Treatise on Probability</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About this edition</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I: Fundamental Ideas</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter I: The Meaning of Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter II: Probability in Relation to the Theory of Knowledge</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter III: The Measurement of Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter IV: The Principle of Indifference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter V: Other Methods of Determining Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Chapter VI: The Weight of Arguments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VII: Historical Retrospect</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VIII: The Frequency Theory of Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter IX: The Constructive Theory of Part I. Summarized</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II: Fundamental Theorems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter X: Introductory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XI: The Theory of Groups, with special reference to Logical Consistence, Inference, and Logical Priority</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XII: The Definitions and Axioms of Inference and Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIII: The Fundamental Theorems of Necessary Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIV: The Fundamental Theorems of Probable Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XV: Numerical Measurement and Approximation of Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVI: Observations on the Theorems of Chapter XIV. and their Developments, including Testimony</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVII: Some Problems in Inverse Probability, including Averages</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III: Induction and Analogy</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVIII: Introduction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIX: The Nature of Argument by Analogy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XX: The Value of Multiplication of Instances, or Pure Induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch21.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXI: The Nature of Inductive Argument Continued</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch22.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXII: The Justification of these Methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch23.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIII: Some Historical Notes on Induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notes-part3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes on Part III</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV: Some Philosophical Applications of Probability</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch24.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIV: The Meanings of Objective Chance, and of Randomness</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch25.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXV: Some Problems arising out of the Discussion of Chance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch26.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVI: The Application of Probability to Conduct</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V: The Foundations of Statistical Inference</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch27.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVII: The Nature of Statistical Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch28.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVIII: The Law of Great Numbers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch29.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIX: The Use of <em>à priori</em> Probabilities for the Prediction of Statistical Frequency—the Theorems of Bernoulli, Poisson, and Tchebycheff</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch30.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXX: The Mathematical use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Laplace</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch31.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXI: The Inversion of Bernoulli’s Theorem</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch32.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXII: The Inductive use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Lexis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch33.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXIII: Outline of a Constructive Theory</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bibliography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bibliography</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./subject-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Index</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch01.html">Part I: Fundamental Ideas</a></li><li class="breadcrumb-item"><a href="./ch06.html">Chapter VI: The Weight of Arguments</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Chapter VI: The Weight of Arguments</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><span id="pg71" class="pagenum">71</span> <span id="s1" class="paranum"><strong>1.</strong></span> <span class="smallcaps">The</span> question to be raised in this chapter is somewhat novel; after much consideration I remain uncertain as to how much importance to attach to it. The magnitude of the probability of an argument, in the sense discussed in <a href="./ch03.html">Chapter&nbsp;III</a>., depends upon a balance between what may be termed the favourable and the unfavourable evidence; a new piece of evidence which leaves this balance unchanged, also leaves the probability of the argument unchanged. But it seems that there may be another respect in which some kind of quantitative comparison between arguments is possible. This comparison turns upon a balance, not between the favourable and the unfavourable evidence, but between the <em>absolute</em> amounts of relevant knowledge and of relevant ignorance respectively.</p>
+<p>As the relevant evidence at our disposal increases, the magnitude of the probability of the argument may either decrease or increase, according as the new knowledge strengthens the unfavourable or the favourable evidence; but <em>something</em> seems to have increased in either case,—we have a more substantial basis upon which to rest our conclusion. I express this by saying that an accession of new evidence increases the <em>weight</em> of an argument. New evidence will sometimes decrease the probability of an argument, but it will always increase its ‘weight.’</p>
+<p><span id="s2" class="paranum"><strong>2.</strong></span> The measurement of evidential weight presents similar difficulties to those with which we met in the measurement of probability. Only in a restricted class of cases can we compare the weights of two arguments in respect of more and less. But this must always be possible where the conclusion of the two arguments is the same, and the relevant evidence in the one includes and exceeds the evidence in the other. If the new evidence <span id="pg72" class="pagenum">72</span> is ‘irrelevant,’ in the more precise of the two senses defined in <a href="./ch04.html#s14">§&nbsp;14</a> of <a href="./ch04.html">Chapter&nbsp;IV</a>., the weight is left unchanged. If any part of the new evidence is relevant, then the value is increased.</p>
+<p>The reason for our stricter definition of ‘relevance’ is now apparent. If we are to be able to treat ‘weight’ and ‘relevance’ as correlative terms, we must regard evidence as relevant, part of which is favourable and part unfavourable, even if, taken as a whole, it leaves the probability unchanged. With this definition, to say that a new piece of evidence is ‘relevant’ is the same thing as to say that it increases the ‘weight’ of the argument.</p>
+<p>A proposition cannot be the subject of an argument, unless we at least attach some <em>meaning</em> to it, and this meaning, even if it only relates to the form of the proposition, may be relevant in some arguments relating to it. But there may be no other relevant evidence; and it is sometimes convenient to term the probability of such an argument an <em>à&nbsp;priori</em> probability. In this case the weight of the argument is at its lowest. Starting, therefore, with minimum weight, corresponding to <em>à&nbsp;priori</em> probability, the evidential weight of an argument rises, though its probability may either rise or fall, with every accession of relevant evidence.</p>
+<p><span id="s3" class="paranum"><strong>3.</strong></span> Where the conclusions of two arguments are different, or where the evidence for the one does not overlap the evidence for the other, it will often be impossible to compare their weights, just as it may be impossible to compare their probabilities. Some rules of comparison, however, exist, and there seems to be a close, though not a complete, correspondence between the conditions under which pairs of arguments are comparable in respect of probability and of weight respectively. We found that there were three principal types in which comparison of probability was possible, other comparisons being based on a combination of these:—</p>
+<p>(i.) Those based on the Principle of Indifference, subject to certain conditions, and of the form <span class="math inline">\({\phi a}/{\psi a\cdot  h_1}={\phi b}/{\psi b\cdot  h_2}\)</span>, where <span class="math inline">\(h_1\)</span>&nbsp;and&nbsp;<span class="math inline">\(h_2\)</span> are irrelevant to the arguments.</p>
+<p>(ii.) <span class="math inline">\({a}/{hh_1}\gtrless {a}/{h}\)</span>, where <span class="math inline">\(h_1\)</span>&nbsp;is a single unit of information, containing no independent parts which are relevant.</p>
+<p>(iii.) <span class="math inline">\({ab}/{h}\leq {a}/{h}\)</span></p>
+<p>Let us represent the evidential weight of the argument, whose probability is&nbsp;<span class="math inline">\({a}/{h}\)</span>, by <span class="math inline">\(V({a}/{h})\)</span>. Then, corresponding to <span id="pg73" class="pagenum">73</span> the above, we find that the following comparisons of weight are possible:—</p>
+<p>(i.) <span class="math inline">\(V(\phi a/\psi a\cdot  h_1) = V(\phi b/\psi b\cdot  h_2)\)</span>, where <span class="math inline">\(h_1\)</span>&nbsp;and&nbsp;<span class="math inline">\(h_2\)</span> are irrelevant in the strict sense. Arguments, that is to say, to which the Principle of Indifference is applicable, have equal evidential weights.</p>
+<p>(ii.) <span class="math inline">\(V(a/hh_1) &gt; V(a/h)\)</span>, unless <span class="math inline">\(h_1\)</span>&nbsp;is irrelevant, in which case <span class="math inline">\(V(a/hh_1) = V(a/h)\)</span>. The restriction on the composition of&nbsp;<span class="math inline">\(h_1\)</span>, which is necessary in the case of comparisons of magnitude, is not necessary in the case of weight.</p>
+<p>There is, however, no rule for comparisons of weight corresponding to (iii.)&nbsp;above. It might be thought that <span class="math inline">\(V(ab/h) &lt; V(a/h)\)</span>, on the ground that the more complicated an argument is, relative to given premisses, the less is its evidential weight. But this is invalid. The argument&nbsp;<span class="math inline">\(ab/h\)</span> is further off proof than was the argument&nbsp;<span class="math inline">\(a/h\)</span>; but it is nearer disproof. For example, if <span class="math inline">\(ab/h=0\)</span> and <span class="math inline">\(a/h&gt;0\)</span>, then <span class="math inline">\(V(ab/h)&gt;V(A/h)\)</span>. In fact it would seem to be the case that the weight of the argument <span class="math inline">\(a/h\)</span> is always equal to that of <span class="math inline">\(\bar{a}/h\)</span>, where <span class="math inline">\(\bar{a}\)</span> is the contradictory of&nbsp;<span class="math inline">\(a\)</span>; <em>i.e.</em>, <span class="math inline">\(V(a/h)=V(\bar{a}/h)\)</span>. For an argument is always as near proving or disproving a proposition, as it is to disproving or proving its contradictory.</p>
+<p><span id="s4" class="paranum"><strong>4.</strong></span> It may be pointed out that if <span class="math inline">\(a/h = b/h\)</span>, it does not necessarily follow that <span class="math inline">\(V(a/h)=V(b/h)\)</span>. It has been asserted already that if the first equality follows <em>directly</em> from a single application of the Principle of Indifference, the second equality also holds. But the first equality can exist in other cases also. If, for instance, <span class="math inline">\(a\)</span>&nbsp;and&nbsp;<span class="math inline">\(b\)</span> are members respectively of <em>different</em> sets of three equally probable exclusive and exhaustive alternatives, then <span class="math inline">\(a/h=b/h\)</span>; but these arguments may have very different weights. If, however, <span class="math inline">\(a\)</span>&nbsp;and&nbsp;<span class="math inline">\(b\)</span> can each, relatively to&nbsp;<span class="math inline">\(h\)</span>, be inferred from the other, <em>i.e.</em>&nbsp;if <span class="math inline">\(a/bh=1\)</span> and <span class="math inline">\(b/ah=1\)</span>, then <span class="math inline">\(V(a/h)= V(b/h)\)</span>. For in proving or disproving one, we are necessarily proving or disproving the other.</p>
+<p>Further principles could, no doubt, be arrived at. The above can be combined to reach results in cases upon which unaided common sense might feel itself unable to pronounce with confidence. Suppose, for instance, that we have three exclusive and exhaustive alternatives, <span class="math inline">\(a\)</span>,&nbsp;<span class="math inline">\(b\)</span>, and&nbsp;<span class="math inline">\(c\)</span>, and that <span class="math inline">\(a/h = b/h\)</span> in virtue of the Principle of Indifference, then we have <span class="math inline">\(V(a/h)=V(b/h)\)</span> and <span class="math inline">\(V(a/h)=V(\bar{a}/h)\)</span>, so that <span class="math inline">\(V(b/h)=V(\bar{a}/h)\)</span>. It is <span id="pg74" class="pagenum">74</span> also true, since <span class="math inline">\(\bar{a}/(b+c)h = 1\)</span> and <span class="math inline">\((b+c)/\bar{a}h = 1\)</span>, that <span class="math inline">\(V(\bar{a}/h) =
+V((b+c)/h)\)</span>. Hence <span class="math inline">\(V(b/h)=V((b+c)/h)\)</span>.</p>
+<p><span id="s5" class="paranum"><strong>5.</strong></span> The preceding paragraphs will have made it clear that the weighing of the <em>amount</em> of evidence is quite a separate process from the <em>balancing</em> of the evidence for and against. In so far, however, as the question of weight has been discussed at all, attempts have been made, as a rule, to explain the former in terms of the latter. If <span class="math inline">\(x/h_1h_2 = \frac{2}{3}\)</span> and <span class="math inline">\(x/h_1 = \frac{3}{4}\)</span>, it has sometimes been supposed that it is <em>more probable</em> that <span class="math inline">\(x/h_1h_2\)</span> really is&nbsp;<span class="math inline">\(\frac{2}{3}\)</span> than that <span class="math inline">\(x/h_1\)</span>&nbsp;really is&nbsp;<span class="math inline">\(\frac{3}{4}\)</span>. According to this view, an increase in the amount of evidence strengthens the probability of the probability, or, as De&nbsp;Morgan would say, the presumption of the probability. A little reflection will show that such a theory is untenable. For the probability of&nbsp;<span class="math inline">\(x\)</span> <em>on hypothesis</em>&nbsp;<span class="math inline">\(h_1\)</span> is independent of whether as a matter of fact <span class="math inline">\(x\)</span>&nbsp;is or is not true, and if we find out subsequently that <span class="math inline">\(x\)</span>&nbsp;is true, this does not make it false to say that on hypothesis&nbsp;<span class="math inline">\(h_1\)</span> the probability of&nbsp;<span class="math inline">\(x\)</span> is&nbsp;<span class="math inline">\(\frac{3}{4}\)</span>. Similarly the fact that <span class="math inline">\(x/h_1h_2\)</span> is&nbsp;<span class="math inline">\(\frac{2}{3}\)</span> does not impugn the conclusion that <span class="math inline">\(x/h_1\)</span> is&nbsp;<span class="math inline">\(\frac{3}{4}\)</span>, and unless we have made a mistake in our judgment or our calculation on the evidence, the two probabilities are <span class="math inline">\(\frac{2}{3}\)</span>&nbsp;and&nbsp;<span class="math inline">\(\frac{3}{4}\)</span> respectively.</p>
+<p><span id="s6" class="paranum"><strong>6.</strong></span> A second method, by which it might be thought, perhaps, that the question of weight has been treated, is the method of <em>probable error</em>. But while probable error is sometimes connected with weight, it is primarily concerned with quite a different question. ‘Probable error,’ it should be explained, is the name given, rather inconveniently perhaps, to an expression which arises when we consider the probability that a given quantity is measured by one of a number of different magnitudes. Our <em>data</em> may tell us that one of these magnitudes is the most probable measure of the quantity; but in some cases it will also tell us how probable each of the other possible magnitudes of the quantity is. In such cases we can determine the probability that the quantity will have a magnitude which does not differ from the most probable by more than a specified amount. The amount, which the difference between the actual value of the quantity and its most probable value is as likely as not to exceed, is the ‘probable error.’ In many practical questions the existence of a small probable error is of the greatest importance, if our conclusions are to prove valuable. The probability that <span id="pg75" class="pagenum">75</span> the quantity has any particular magnitude may be very small; but this may matter very little, if there is a high probability that it lies within a certain range.</p>
+<p>Now it is obvious that the determination of probable error is intrinsically a different problem from the determination of weight. The method of probable error is simply a summation of a number of alternative and exclusive probabilities. If we say that the most probable magnitude is&nbsp;<span class="math inline">\(x\)</span> and the probable error&nbsp;<span class="math inline">\(y\)</span>, this is a way, convenient for many purposes, of summing up a number of probable conclusions regarding a variety of magnitudes other than&nbsp;<span class="math inline">\(x\)</span> which, on the evidence, the quantity may possess. The connection between probable error and weight, such as it is, is due to the fact that in scientific problems a large probable error is not uncommonly due to a great lack of evidence, and that as the available evidence increases there is a tendency for the probable error to diminish. In these cases the probable error may conceivably be a good practical measure of the weight.</p>
+<p>It is necessary, however, in a theoretical discussion, to point out that the connection is casual, and only exists in a limited class of cases. This is easily shown by an example. We may have data on which the probability of <span class="math inline">\(x=5\)</span> is&nbsp;<span class="math inline">\(\frac{1}{3}\)</span>, of <span class="math inline">\(x=6\)</span> is&nbsp;<span class="math inline">\(\frac{1}{4}\)</span>, of <span class="math inline">\(x=7\)</span> is&nbsp;<span class="math inline">\(\frac{1}{5}\)</span>, of <span class="math inline">\(x=8\)</span> is&nbsp;<span class="math inline">\(\frac{1}{6}\)</span>, and of <span class="math inline">\(x=9\)</span> is&nbsp;<span class="math inline">\(\frac{1}{20}\)</span>. Additional evidence might show that <span class="math inline">\(x\)</span>&nbsp;must either be <span class="math inline">\(5\)</span>&nbsp;or <span class="math inline">\(8\)</span> or&nbsp;<span class="math inline">\(9\)</span>, the probabilities of each of these conclusions being <span class="math inline">\(\frac{7}{16}\)</span>,&nbsp;<span class="math inline">\(\frac{5}{16}\)</span>,&nbsp;<span class="math inline">\(\frac{4}{16}\)</span>. The evidential weight of the latter argument is greater than that of the former, but the probable error, so far from being diminished, has been increased. There is, in fact, no reason whatever for supposing that the probable error must necessarily diminish, as the weight of the argument is increased.</p>
+<p>The typical case, in which there may be a <em>practical</em> connection between weight and probable error, may be illustrated by the two cases following of balls drawn from an urn. In each case we require the probability of drawing a white ball; in the first case we know that the urn contains black and white in equal proportions; in the second case the proportion of each colour is unknown, and each ball is as likely to be black as white. It is evident that in either case the probability of drawing a white ball is&nbsp;<span class="math inline">\(\frac{1}{2}\)</span> but that the weight of the argument in favour of this conclusion is greater in the first case. When we consider the most probable proportion in which balls will be drawn in the long run, if after <span id="pg76" class="pagenum">76</span> each withdrawal they are replaced, the question of probable error enters in, and we find that the greater evidential weight of the argument on the first hypothesis is accompanied by the smaller probable error.</p>
+<p>This conventionalised example is typical of many scientific problems. The more we know about any phenomenon, the less likely, as a rule, is our opinion to be modified by each additional item of experience. In such problems, therefore, an argument of high weight concerning some phenomenon is likely to be accompanied by a low probable error, when the character of a series of similar phenomena is under consideration.</p>
+<p><span id="s7" class="paranum"><strong>7.</strong></span> Weight cannot, then, be explained in terms of probability. An argument of high weight is not ‘more likely to be right’ than one of low weight; for the probabilities of these arguments only state relations between premiss and conclusion, and these relations are stated with equal accuracy in either case. Nor is an argument of high weight one in which the probable error is small; for a small probable error only means that magnitudes in the neighbourhood of the most probable magnitude have a relatively high probability, and an increase of evidence does not necessarily involve an increase in these probabilities.</p>
+<p>The conclusion, that the ‘weight’ and the ‘probability’ of an argument are independent properties, may possibly introduce a difficulty into the discussion of the application of probability to practice.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> For in deciding on a course of action, it seems plausible to suppose that we ought to take account of the weight as well as the probability of different expectations. But it is difficult to think of any clear example of this, and I do not feel sure that the theory of ‘evidential weight’ has much practical significance.</p>
+<p>Bernoulli’s second maxim, that we must take into account all<span id="ref-76"></span> the information we have, amounts to an injunction that we should be guided by the probability of that argument, amongst those of which we know the premisses, of which the evidential weight is the greatest. But should not this be re-enforced by a further maxim, that we ought to make the weight of our arguments as great as possible by getting all the information we can?<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> It is <span id="pg77" class="pagenum">77</span> difficult to see, however, to what point the strengthening of an argument’s weight by increasing the evidence ought to be pushed. We may argue that, when our knowledge is slight but capable of increase, the course of action, which will, relative to such knowledge, probably produce the greatest amount of good, will often consist in the acquisition of more knowledge. But there clearly comes a point when it is no longer worth while to spend trouble, before acting, in the acquisition of further information, and there is no evident principle by which to determine <em>how far</em> we ought to carry our maxim of strengthening the weight of our argument. A little reflection will probably convince the reader that this is a very confusing problem.</p>
+<p><span id="s8" class="paranum"><strong>8.</strong></span> The fundamental distinction of this chapter may be briefly repeated. One argument has more <em>weight</em> than another if it is based upon a greater amount of relevant evidence; but it is not always, or even generally, possible to say of two sets of propositions that one set embodies <em>more</em> evidence than the other. It has a greater <em>probability</em> than another if the balance in its favour, of what evidence there is, is greater than the balance in favour of the argument with which we compare it; but it is not always, or even generally, possible to say that the balance in the one case is greater than the balance in the other. The weight, to speak metaphorically, measures the <em>sum</em> of the favourable and unfavourable evidence, the probability measures the <em>difference</em>.</p>
+<p><span id="s9" class="paranum"><strong>9.</strong></span> The phenomenon of ‘weight’ can be described from the point of view of other theories of probability than that which is adopted here. If we follow certain German logicians in regarding probability as being based on the disjunctive judgment, we may say that the weight is increased when the number of alternatives is reduced, although the ratio of the number of favourable to the number of unfavourable alternatives may not have been disturbed; or, to adopt the phraseology of another German school, we may say that the weight of the probability is increased, as the field of possibility is contracted.</p>
+<p>The same distinction may be explained in the language of the frequency theory.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> We should then say that the weight is increased if we are able to employ as the class of reference a class which is contained in the original class of reference.</p>
+<p><span id="s10" class="paranum"><strong>10.</strong></span> The subject of this chapter has not usually been discussed <span id="pg78" class="pagenum">78</span> by writers on probability, and I know of only two by whom the question has been explicitly raised:<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> Meinong, who threw out a suggestion at the conclusion of his review of Von Kries’ “Principien,” published in the <em>Göttingische gelehrte Anzeigen</em> for 1890 (see especially pp.&nbsp;70–74), and A.&nbsp;Nitsche, who took up Meinong’s suggestion in an article in the <em>Vierteljahrsschrift für wissenschaftliche Philosophie</em>, 1892, vol.&nbsp;xvi.&nbsp;pp.&nbsp;20–35, entitled “Die Dimensionen der Wahrscheinlichkeit und die Evidenz der Ungewissheit.”</p>
+<p>Meinong, who does not develop the point in any detail, distinguishes probability and weight as ‘Intensität’ and ‘Qualität,’ and is inclined to regard them as two independent dimensions in which the judgment is free to move—they are the two dimensions of the ‘Urteils-Continuum.’ Nitsche regards the weight as being the measure of the reliability (Sicherheit) of the probability, and holds that the probability continually approximates to its true magnitude (reale Geltung) as the weight increases. His treatment is too brief for it to be possible to understand very clearly what he means, but his view seems to resemble the theory already discussed that an argument of high weight is ‘more likely to be right’ than one of low weight.</p>
+
+
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>See also <a href="./ch26.html">Chapter&nbsp;XXVI</a>. <a href="./ch26.html#s7">§&nbsp;7</a>.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Cf.&nbsp;Locke, <em>Essay concerning Human Understanding</em>, book&nbsp;ii.&nbsp;chap.&nbsp;xxi.&nbsp;§&nbsp;67: “He that judges without informing himself to the utmost that he is capable, cannot acquit himself of judging amiss.”<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>See <a href="./ch08.html">Chap.&nbsp;VIII</a>.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>There are also some remarks by Czuber (<em>Wahrscheinlichkeitsrechnung</em>, vol.&nbsp;i.&nbsp;p.&nbsp;202) on the <em>Erkenninisswert</em> of probabilities obtained by different methods, which may have been intended to have some bearing on it.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch05.html" class="pagination-link" aria-label="Chapter V: Other Methods of Determining Probabilities">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Chapter V: Other Methods of Determining Probabilities</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch07.html" class="pagination-link" aria-label="Chapter VII: Historical Retrospect">
+        <span class="nav-page-text">Chapter VII: Historical Retrospect</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

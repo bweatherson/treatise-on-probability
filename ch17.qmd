@@ -1,0 +1,569 @@
+# Chapter XVII: Some Problems in Inverse Probability, including Averages {.unnumbered}
+
+[186]{#pg186 .pagenum} [**1.**]{#s1 .paranum} [The]{.smallcaps} present chapter deals with ‘problems’—that is to say, with applications to particular abstract questions of some of the fundamental theorems demonstrated in [Chapter XIV](ch14.qmd). It is without philosophical interest and should probably be omitted by most readers. I introduce it here in order to show the analytical power of the method developed above and its advantage in ease and especially in accuracy over other methods which have been employed.[^1] [§ 2](#s2) is mainly based upon some problems discussed by Boole. [§§ 3](#s3)–7 deal with the fundamental theory connecting averages and laws of error. [§§ 8](#s8)–11 treat discursively the Arithmetic Average, the Method of Least Squares, and Weighting.
+
+[**2.**]{#s2 .paranum} In the following paragraph solutions are given of some problems posed by Boole in chapter xx. of his *Laws of Thought*. Boole’s own method of solving them is constantly erroneous,[^2] and the difficulty of his method is so great that I do not know of any one but himself who has ever attempted to use it. The term ‘cause’ is frequently used in these examples where it might have been better to use the term ‘hypothesis.’ For by a possible cause of an event no more is here meant than an antecedent occurrence, the knowledge of which is relevant to our anticipation of the event; it does not mean an antecedent from which the event in question *must* follow.
+
+\(56\) The *à priori* probabilities of two causes $A_1$ and $A_2$ are $c_1$ and $c_2$ respectively. The probability that if the cause $A_1$ [187]{#pg187 .pagenum} occur, an event $E$ will accompany it (whether as a consequence of $A_1$ or not), is $p_1$, and the probability that $E$ will accompany $A_2$, if $A_2$ present itself, is $p_2$. Moreover, the event $E$ cannot appear in the absence of both the causes $A_1$ and $A_2$. Required the probability of the event $E$.
+
+This problem is of great historical interest and has been called Boole’s ‘Challenge Problem.’ Boole originally proposed it for solution to mathematicians in 1851 in the *Cambridge and Dublin Mathematical Journal*. A result was given by Cayley[^3] in the *Philosophical Magazine*, which Boole declared to be erroneous.[^4] He then entered the field with his own solution.[^5] “Several attempts at its solution,” he says, “have been forwarded to me, all of them by mathematicians of great eminence, all of them admitting of particular verification, yet differing from each other and from the truth.”[^6] After calculations of considerable length and great difficulty he arrives at the conclusion that $u$ is the probability of the event $E$ where $u$ is that root of the equation $$\frac{\left[1 - c_1(1 - p_1) - u\right]\left[1 - c_2(1 - p_2) - u\right]}{1 - u}
+  = \frac{(u - c_1p_1)(u - c_2p_2)}{c_1p_1 + c_2p_2 - u}$$ which is not less than $c_1p_1$ and $c_2p_2$ and not greater than $1 - c_1(1 - p_1)$, $1 - c_2(1 - p_2)$ or $c_1p_1 + c_2p_2$.
+
+This solution can easily be seen to be wrong. For in the case where $A_1$ and $A_2$ cannot both occur, the solution is $u = c_1p_1 + c_2p_2$; whereas Boole’s equations do not reduce to [188]{#pg188 .pagenum} this simplified form. The mistake which Boole has made is the one general to his system, referred to in [Chapter XVI](ch16.qmd)., [§ 6](#s6).[^7]
+
+The correct solution, which is very simple, can be reached as follows:
+
+Let $a_1$, $a_2$, $e$ assert the occurrences of the two causes and the event respectively, and let $h$ be the *data* of the problem.
+
+Then we have $a_1/h = c_1$, $a_2/h = c_2$, $e/a_1 h = p_1$, $e/a_2 h = p_2$: we require $e/h$. Let $e/h = u$, and let $a_1a_2/eh = z$. Since the event cannot occur in the absence of both the causes, $$e/\bar{a}_1 \bar{a}_2 h = 0.$$ It follows from this that $\bar{a}_1 \bar{a}_2/eh = 0$, unless $e/h = 0$,
+
+$$\begin{array}{l@{\qquad}c@{\qquad}l}
+\text{\textit{i.e.}} & \displaystyle (a_1 + a_2)/eh = 1, &  \\
+\text{whence} & \displaystyle a_1/eh + a_2/eh = 1 + a_1 a_2/eh & \text{by~(24).} \\
+\text{Now} & \displaystyle a_1/eh = \frac{c_1 p_1}{u} \text{ and } a_2/eh = \frac{c_2 p_2}{u}, &  \\
+ & \displaystyle \therefore u = \frac{c_1 p_1 + c_2 p_2}{1 + z}, & 
+\end{array}$$
+
+where $z$ is the probability after the event that *both* the causes were present.
+
+If we write $e a_1 a_2/h = y$,
+
+$$\begin{array}{l@{\qquad}r@{}l}
+ & \displaystyle y & \displaystyle{}= a_1 a_2/eh \cdot  e/h = uz \\
+\text{so that} & \displaystyle u & \displaystyle{}= (c_1 p_1 + c_2 p_2) - y.
+\end{array}$$
+
+Boole’s solution fails by attempting to be independent of $y$ or $z$.
+
+(56.1) Suppose that we wish to find limits for the solution which are independent of $y$ and $z$: then, since $y \eqslantless 0$, $u \eqslantless c_1 p_1 + c_2 p_2$.
+
+Again $$e/h = e\bar{a}_1/h + ea_1/h
+    \eqslantless \bar{a}_1/h + ea_1/h
+    \eqslantless 1 - c_2 + c_2 p_2
+  \quad\text{by (24.2) and~(4).}$$ Similarly $e/h \eqslantless -c_2 + c_2p_2$. From the same equations it appears that $e/h \eqslantless c_1 p_1$ and $c_2 p_2$.
+
+[189]{#pg189 .pagenum} $\therefore u$ lies between $$\text{the greatest of }
+\smash[t]{\left\{
+\begin{aligned}
+& c_1p_1\\
+& c_2p_2
+\end{aligned}
+\right.}
+\text{ and the least of }
+\smash[t]{\left\{
+\begin{aligned}
+&c_1p_1 + c_2p_2\\
+&1 - c_1(1 - p_1)\\
+&1 - c_2(1 - p_2).
+\end{aligned}
+\right.}$$
+
+It will be seen that these numerical limits are the same as the limits obtained by Boole for the roots of his equations.
+
+(56.2) Suppose that the *à priori* probabilities of the causes $c_1$ and $c_2$ are to be eliminated. The only limit we then have is $u < p_1 + p_2$.
+
+(56.3) Suppose that one of the *à priori* probabilities $c_2$ is to be eliminated. We then have limits $c_1p_1 \eqslantless u \eqslantless 1 - c_1 + c_1p_1$. If, therefore, $c_1$ is large, $u$ does not differ widely from $c_1p_1$.
+
+(56.4) Suppose $p_2$ is to be eliminated. We then have $$\begin{align*}
+c_1p_1 \eqslantless u
+  &\eqslantless c_1p_1 + c_2\\
+  &\eqslantless c_1p_1 + 1 - c_1.
+\end{align*}$$
+
+If therefore $c_1$ is large or $c_2$ small, $u$ does not differ widely from $c_1p_1$.
+
+(56.5) If $a_1/a_2h = a_1/h$, *i.e.* if our knowledge of each of the causes is independent, we have a closer approximation. For $$\begin{gather*}
+y = ea_1a_2/h
+  = e/a_1a_2h \cdot  a_1/a_2h \cdot  a_2/h
+  = e/a_1a_2h \cdot  c_1c_2, \\
+\therefore u = c_1p_1 + c_2p_2 - c_1c_2 \cdot  e/a_1a_2h, \\
+\therefore u > c_1p_1 + c_2p_2 - c_1c_2.
+\end{gather*}$$
+
+\(57\) We may now generalise (56) and discuss the case of $n$ causes. If an event can only happen as a consequence of one *or more* of certain causes $A_1$, $A_2$, $\ldots~A_n$, and if $c_1$ is the *à priori* probability of the cause $A_1$ and $p_1$ the probability that, if the cause $A_1$ be known to exist, the event $E$ will occur: required the probability of $E$.
+
+This is Boole’s problem VI. (*Laws of Thought*, p. 336). As the result of ten pages of mathematics, he finds the solution to be the root lying between certain limits of an equation of the $n$^*th*^ degree which he cannot solve. I know no other discussion of the problem. The solution is as follows:
+
+$$\begin{array}{c@{\qquad}l}
+\displaystyle e/h = e\bar{a}_1/h + ea_1/h
+    = e\bar{a}_1/h + e/a_1h \cdot  a_1/h
+    = e\bar{a}_1/h + c_1p_1 & \text{(i.)} \\
+\displaystyle e\bar{a}_1/h
+    = e\bar{a}_1\bar{a}_2/h + e\bar{a}_1/a_2h \cdot  a_2/h
+    = e\bar{a}_1\bar{a}_2/h + c_2 \cdot  e\bar{a}_1/a_2h, &  \\
+\displaystyle e\bar{a}_1/a_2h
+    = e/a_2h - ea_1/a_2h
+    = p_2 - \frac{1}{c_2} \cdot  ea_1a_2/h, & 
+\end{array}$$
+
+[190]{#pg190 .pagenum} $$\begin{gather*}
+\therefore e/h
+  = e\bar{a}_1\bar{a}_2/h + c_1p_1 + c_2p_2 - ea_1a_2/h, \\
+    e\bar{a}_1\bar{a}_2/h
+  = e\bar{a}_1\bar{a}_2\bar{a}_3/h + e\bar{a}_1\bar{a}_2a_3/h,
+\end{gather*}$$
+
+$$\begin{array}{l@{\qquad}r@{}l}
+\text{and} & \displaystyle e\bar{a}_1\bar{a}_2a_3/h & \displaystyle{}= e\bar{a}_1\bar{a}_2/a_3h \cdot  c_3
+   = c_3\left\{e/a_3h - e\overline{\bar{a}_1\bar{a}_2}/a_3/h\right\} \\
+ &  & \displaystyle{}= c_3p_3 - e\overline{\bar{a}_1\bar{a}_2}a_3/h,
+\end{array}$$
+
+$$\therefore e/h
+  = e\bar{a}_1\bar{a}_2\bar{a}_3/h + c_1p_1 + c_2p_2 + c_3p_3
+  - e\bar{a}_1a_2/h - e\overline{\bar{a}_1\bar{a}_2}a_3/h.$$ In general $$\begin{align*}
+e\bar{a}_1\bar{a}_2 \ldots \bar{a}_{r-1}/h
+  &= e\bar{a}_1\bar{a}_2 \ldots \bar{a}_{r-1}\bar{a}_r/h
+   + e\bar{a}_1\bar{a}_2 \ldots \bar{a}_{r-1}a_r/h \\
+&= e\bar{a}_1 \ldots \bar{a}_r/h
+   + e\bar{a}_1 \ldots \bar{a}_{r-1}/a_r h \cdot  c_r \\
+&= e\bar{a}_1 \ldots \bar{a}_r/h
+   + c_r \left\{e/a_rh - \overline{e\bar{a}_1 \ldots \bar{a}_{r-1}}/a_rh \right\} \\
+&= e\bar{a}_1 \ldots \bar{a}_r/h + c_rp_r
+   - e\overline{\bar{a}_1 \ldots \bar{a}_{r-1}}a_r/h.
+\end{align*}$$ $$\therefore \text{ finally we have } e/h = e\bar{a}_1 \ldots \bar{a}_n/h + \sum_1^n c_r p_r - \sum_2^n e\overline{\bar{a} \ldots \bar{a}_{r-1}}a_r/h.$$ But since the $n$ causes are supposed to be exhaustive
+
+$$\begin{array}{l@{\qquad}c@{\qquad}l}
+ & \displaystyle e\bar{a}_1 \ldots \bar{a}_n/h = 0, &  \\
+ & \displaystyle \therefore e/h = \sum_1^n c_r p_r - \sum_2^n e\overline{\bar{a}_1 \ldots \bar{a}_{r-1}}a_r/h & \text{(ii.).} \\
+\text{Let} & \displaystyle e\overline{\bar{a}_1 \ldots \bar{a}_{r-1}}a_r/h = n_r; &  \\
+\text{then} & \displaystyle e/h = \sum_1^n c_r p_r - \sum_2^n n_r & \text{(iii.).}
+\end{array}$$
+
+(57.1) If our knowledge of the several causes is independent, if, that is to say, our knowledge of the existence of any one of them is not relevant to the probability of the existence of any other, so that $a_r/a_sh = a_r/h = c_r$, then $$\begin{align*}
+e\overline{\bar{a}_1 \ldots \bar{a}_{r-1}}a_r/h
+  &= e\overline{\bar{a}_1 \ldots \bar{a}_{r-1}}/a_rh \cdot  c_r\\
+&= c_r \cdot  e\overline{\bar{a}_1 \ldots \bar{a}_{r-1}}a_rh \{1 - \bar{a}_1 \ldots \bar{a}_{r-1}/a_rh\} \\
+&= c_r \left[1 - \prod_1^{r-1}(1 - c_1) \ldots (1 - c_{r-1})\right]e
+     /\overline{\bar{a}_1 \ldots \bar{a}_{r-1}}a_rh.
+\end{align*}$$
+
+$$\begin{array}{l@{\qquad}c}
+\text{Let} & \displaystyle e/\overline{\bar{a}_1 \ldots \bar{a}_{r-1}}a_rh = m_r, \\
+\text{then} & \displaystyle e/h = \sum_{r=1}^{r=n} c_r p_r
+    - \sum_{r=2}^{r=n} c_r \left[1 - \prod_{s=1}^{s=r-1}(1 - c_s)\right]m_r.
+\end{array}$$
+
+These results do not look very promising as they stand, but they lead to some useful approximations on the elimination of $m_r$ and $n_r$ and to some interesting special cases.
+
+[191]{#pg191 .pagenum} (57.2) From equation (i.) it follows that $e/h \eqslantgtr c_1p_1$ and $e/h \eqslantless 1 - c_1(1 - p_1)$; and from equation (ii.) that $e/h \eqslantless \sum_1^n c_r p_r$;
+
+$\therefore e/h$ lies between $$\text{the greatest of }
+\left\{
+\begin{aligned}
+&c_1p_1 \\
+&\vdots \\
+&c_np_n
+\end{aligned}
+\right.
+\text{ and the least of }
+\left\{
+\begin{aligned}
+&\sum_1^n c_rp_r \\
+&1 - c_1(1 - p_1) \\
+& \vdots \\
+&1 - c_n(1 - p_n).
+\end{aligned}
+\right.$$
+
+(57.3) Further, if the causes are independent it follows from (57.1) that $$e/h \eqslantgtr \sum_1^n c_r p_r
+  - \sum_2^n c_r {\textstyle\left[1 - \prod_1^{r-1}(1 - c_s)\right]},$$ so that $e/h$ lies between $$\begin{array}{@{}c@{}}\text{the} \\ \text{greatest} \\ \text{of}\end{array}
+\left\{
+\begin{aligned}
+&{\textstyle\sum_1^n c_rp_r - \sum_2^n c_r \bigl[1 - \prod\limits_1^{r-1}(1 - c_s)\bigr]}\\
+&c_1p_1 \\
+&\vdots \\
+&c_np_n
+\end{aligned}
+\right.
+\begin{array}{@{}l@{}}\text{and the} \\ \text{least of}\end{array}
+\left\{
+\begin{aligned}
+&{\textstyle\sum_1^n c_r p_r} \\
+&1 - c_1(1 - p_1)\\
+&\vdots \\
+&1 - c_n(1 - p_n).
+\end{aligned}
+\right.$$
+
+(57.4) Now consider the case in which $p_1 = p_2 = \ldots = p_n = 1$, *i.e.* in which any of the causes would be sufficient, and in which the causes are independent. Then $m_r = 1$; so that $$\begin{align*}
+e/h &= \sum_{r=1}^{r=n}c_r
+     - \sum_{r=2}^{r=n}c_r \left[1 - \prod_{s=1}^{s=r-1}(1 - c_s)\right] \\
+    &= 1 - (1 - c_1)(1 - c_2) \ldots (1 - c_n).
+\end{align*}$$
+
+(57.5) Let $c_1$, $c_2 \ldots c_n$ be small quantities so that their squares and products may be neglected.
+
+$$\begin{array}{l@{\qquad}c}
+\text{Then} & \displaystyle e/h = \sum c_rp_r,
+\end{array}$$
+
+*i.e.* the smaller the probabilities of the causes the more do they approach the condition of being mutually exclusive.[^8]
+
+(57.6) The *à posteriori* probability of a particular cause $a_r$ after the event has been observed is $$\begin{align*}
+a_r/eh &= \frac{e/a_rh \cdot  a_r/h}{e/h} \\
+       &= \frac{p_rc_r}{e/h}.
+\end{align*}$$
+
+(This is Boole’s problem IX., p. 357).
+
+[192]{#pg192 .pagenum} (58) The probability of the occurrence of a certain natural phenomenon under given circumstances is $p$. There is also a probability $a$ of a permanent cause of the phenomenon, *i.e.* of a cause which would always produce the event under the circumstances supposed. What is the probability that the phenomenon, being observed $n$ times, will occur the $n+1$^*th*^?
+
+This is Boole’s problem X. (*Laws of Thought*, p. 358). Boole arrives by his own method at the same result as that given below. It is necessary first of all to state the assumption somewhat more precisely. If $x_r$ asserts the occurrence of the event at the $r^\text{th}$ trial and $t$ the existence of the ‘permanent cause’ we have
+
+$$\begin{array}{l@{\qquad}c}
+ & \displaystyle x_r/h = p,\quad t/h = a,\quad x_r/th = 1, \\
+\text{and we require} & \displaystyle x_{n+1}/x_1 \ldots x_nh = y_{n+1}.
+\end{array}$$
+
+It is also assumed that if there is *no* permanent cause the probability of $x_s$ is not affected by the observations $x_r$, etc., *i.e.* 
+
+$$\begin{array}{l@{\qquad}c}
+ & \displaystyle x_s/x_r \ldots x_t\bar{t}h = x_s/\bar{t}h,  \\
+ & \displaystyle x_s/\bar{t}h
+  = \frac{x_s\bar{t}/h}{\bar{t}/h}
+  = \frac{x_s/h - x_s t/h}{\bar{t}/h}
+  = \frac{p - a}{1 - a}, \\
+ & \displaystyle \begin{aligned}
+x_r/x_1 \ldots x_{r-1}h
+  &= x_r t/x_1 \ldots x_{r-1}h + x_r\bar{t}/x_1 \ldots x_{r-1}h \\
+  &= t/x_1 \ldots x_{r-1}h + x_r/\bar{t}x_1 \ldots x_{r-1}h \cdot  \bar{t}/x_1 \ldots x_{r-1}h \\
+  &= \frac{x_1 \ldots x_{r-1}t/h}{x_1 \ldots x_{r-1}/h}
+   + \frac{p-a}{1-a}
+   \cdot  \frac{x_1 \ldots x_{r-1}/\bar{t}h \cdot  \bar{t}/h}{x_1 \ldots x_{r-1}/h} \\
+&= \frac{a}{y_1y_2 \ldots y_{r-1}}
+   + \frac{p-a}{1-a}
+     \frac{\left(\dfrac{p-a}{1-a}\right)^{r-1}(1-a)}{y_1y_2\ldots y_{r-1}},
+\end{aligned} \\
+\text{\textit{i.e.}} & \displaystyle y_r = \frac{a + (p-a)\left(\dfrac{p-a}{1-a}\right)^{r-1}}{y_1y_2 \ldots y_{r-1}}. \\
+\text{Also} & \displaystyle y_1 = p \text{ and } y_2 = \frac{a + (p-a)\dfrac{p-a}{1-a}}{y_1},
+\end{array}$$[^9]
+
+[193]{#pg193 .pagenum} $$\begin{array}{l@{\qquad}c}
+\text{so that} & \displaystyle y_{n+1} = \frac{a + (p-a)\left(\dfrac{p-a}{1-a}\right)^n}
+               {a + (p-a)\left(\dfrac{p-a}{1-a}\right)^{n-1}}.
+\end{array}$$
+
+(58.1) If $p=a$, $y_n=1$; for if an event can only occur as the result of a permanent cause, a single occurrence makes future occurrences certain under similar conditions.
+
+(58.2) $$y_{n+1} - y_n = \frac{a(p-a)\left(\dfrac{p-a}{1-a}\right)^{n-2}\left(1 - \dfrac{p-a}{1-a}\right)}
+               {\left[a + (p-a)\left(\dfrac{p-a}{1-a}\right)^{n-1}\right]\left[a + (p-a)\left(\dfrac{p-1}{1-a}\right)^{n-2}\right]}$$ (by easy algebra);
+
+and $p$ is always $>a$ and $<1$.
+
+So that $(p-a)\left(\dfrac{p-a}{1-a}\right)^r$ is positive and decreases as $r$ increases, $$\therefore y_{n+1} > y_n.$$
+
+As $n$ increases $y_n=1-\epsilon$, where $$\epsilon = (p-a)\left[1 - \left(\dfrac{p-a}{1-a}\right)\right]\frac{\left(\dfrac{p-a}{1-a}\right)^{n-2}}{a + (p-a)\left(\dfrac{p-a}{1-a}\right)^{n-2}},$$ so that for any positive value of $\eta$ however small a value of $n$ can be found such that $\epsilon<\eta$ so long as $a$ is not zero.
+
+(58.3) $t_n$ the *à posteriori* probability of a permanent cause after $n$ successful observations is
+
+$$\begin{array}{l@{\qquad}c}
+ & \displaystyle t/x_1 \ldots x_nh
+  = \frac{x_1 \ldots x_n/th\cdot  t/h}{x_1 \ldots x_n/h}
+  = \frac{a}{y_1y_2 \ldots y_n}, \\
+\text{\textit{i.e.}} & \displaystyle t_n
+  = \frac{a}{a + (p-a)\left(\dfrac{p-a}{1-a}\right)^n}, \\
+ & \displaystyle t_n = 1-\epsilon'\text{, where }
+\epsilon'
+  = \frac{(p-a)\left(\dfrac{p-a}{1-a}\right)^n}
+         {a + (p-a)\left(\dfrac{p-a}{1-a}\right)^n}.
+\end{array}$$
+
+[194]{#pg194 .pagenum} So that $t_n$ approaches the limit unity as $n$ increases, so long as $a$ is not zero.
+
+[**3.**]{#s3 .paranum} The following is a common type of statistical problem.[^10] We are given a series of measurements, or observations, or estimates of the true value of a given quantity; and we wish to determine what function of these measurements will yield us the *most probable* value of the quantity, on the basis of this evidence. The problem is not determinate unless we have some good ground for making an assumption as to how likely we are in each case to make errors of given magnitudes. But such an assumption, with or without justification, is frequently made.
+
+The functions of the original measurements which we commonly employ, in order to yield us approximations to the most probable value of the quantity measured, are the various kinds of means or averages—the arithmetic mean, for example, or the median. The relation, which we assume, between errors of different magnitudes and the probabilities that we have made errors of those magnitudes, is called a *law of error*. Corresponding to each law of error which we might assume, there is some function of the measurements which represents the most probable value of the quantity. The object of the following paragraphs is to discover what laws of error, if we assume them, correspond to each of the simple types of average, and to discover this by means of a systematic method.
+
+[**4.**]{#s4 .paranum} Let us assume that the real value of the quantity is either $b_1, \ldots b_r \ldots b_n$, and let $a_r$ represent the conclusion that the value is, in fact, $b_r$. Further let $x_r$ represent the evidence that a measurement has been made of magnitude $y_r$.
+
+If a measurement $y_p$ has been made, what is the probability that the real value is $b_s$? The application of the theorem of inverse probability yields the following result: $$a_s/x_ph
+  = \frac{x_p/a_sh \cdot  a_s/h}
+         {\sum^{r=n}_{r=1}x_p/a_rh \cdot  a_r/h}$$ (the number of possible values of the quantity being $n$), where $h$ stands for any other relevant evidence which we may have, in addition to the fact that a measurement $x_p$ has been made.
+
+Next, let us suppose that a number of measurements $y_1 \ldots y_m$ [195]{#pg195 .pagenum} have been made; what is now the probability that the real value is $b_s$? We require the value of $a_s/x_1x_2 \ldots x_mh$. As before, $$a_s/x_1x_2 \ldots x_mh
+  = \frac{x_1 \ldots x_m/a_sh \cdot  a_s/h}
+         {\sum^{r=x}_{r=1}x_1\ldots x_m/a_rh \cdot  a_r/h}.$$
+
+At this point we must introduce the simplifying assumption that, if we knew the real value of the quantity, the different measurements of it would be *independent*, in the sense that a knowledge of what errors have actually been made in some of the measurements would not affect in any way our estimate of what errors are likely to be made in the others. We assume, in fact, that $x_r/x_p \ldots x_sa_rh = x_r/a_rh$. This assumption is exceedingly important. It is tantamount to the assumption that our law of error is unchanged throughout the series of observations in question. The general evidence $h$, that is to say, which justifies our assumption of the particular law of error which we do assume, is of such a character that a knowledge of the actual errors made in a number of measurements, not more numerous than those in question, are absolutely or approximately irrelevant to the question of what form of law we ought to assume. The law of error which we assume will be based, presumably, on an experience of the relative frequency with which errors of different magnitudes have been made under analogous circumstances in the past. The above assumption will *not* be justified if the additional experience, which a knowledge of the errors in the new measurements would supply, is sufficiently comprehensive, relatively to our former experience, to be capable of modifying our assumption as to the shape of the law of error, or if it suggests that the circumstances, in which the measurements are being carried out, are not so closely analogous as was originally supposed.
+
+With this assumption, *i.e.* that $x_1$, etc., are independent of one another relatively to evidence $a_r h$, etc., it follows from the ordinary rule for the multiplication of independent probabilities that
+
+$$\begin{array}{l@{\qquad}c}
+ & \displaystyle x_1\ldots x_m/a_sh = \prod \limits^{q=m}_{q=1}x_q/a_s h. \\
+\text{Hence} & \displaystyle a_s/x_1x_2 \ldots x_mh
+  = \frac{a_s/h \cdot  \prod \limits^{q=m}_{q=1}x_q/a_sh}
+         {\sum^{r=n}_{r=1}
+          \left[ \prod \limits^{q=m}_{q=1} x_q/a_rh \cdot  a_r/h \right]}.
+\end{array}$$
+
+[196]{#pg196 .pagenum} The *most probable* value of the quantity under measurement, given the $m$ measurements $y_1$, etc.—which is our *quaesitum*—is therefore that value which makes the above expression a maximum. Since the denominator is the same for all values of $b_s$, we must find the value which makes the numerator a maximum. Let us assume that $a_1/h = a_2/h = \ldots = a_n/h$. We assume, that is to say, that we have no reason *à priori* (*i.e.* before any measurements have been made) for thinking any one of the possible values of the quantity more likely than any other. We require, therefore, the value of $b_s$ which makes the expression $\prod \limits^{q=m}_{q=1}x_q/a_s h$ a maximum. Let us denote this value by $y$.
+
+We can make no further progress without a further assumption. Let us assume that $x_q/a_sh$—namely, the probability of a measurement $y_q$ assuming the real value to be $b_s$—is an algebraic function $f$ of $y_q$ and $b_s$, the same function for all values of $y_q$ and $b_s$ within the limits of the problem.[^11] We assume, that is to say, $x_q/a_sh = f(y_q, b_s)$, and we have to find the value of $b_s$, namely $y$, which makes $\prod \limits^{q=m}_{q=1}f(y_q, y)$ a maximum. Equating to zero the differential coefficient of this expression with respect to $y$, we have $\sum^{q=m}_{q=1}\dfrac{f'(y_q, y)}{f(y_q, y)} = 0$,[^12] where $f' = \dfrac{df}{dy}$. This equation may be written for brevity in the form $\sum \dfrac{f'_q}{f_q} = 0$.
+
+If we solve this equation for $y$, the result gives us the value of the quantity under observation, which is most probable relatively to the measurements we have made.
+
+The act of differentiation assumes that the possible values of $y$ are so numerous and so uniformly distributed within the range in question, that we may, without sensible error, regard them as continuous.
+
+[**5.**]{#s5 .paranum} This completes the *prolegomena* of the inquiry. We are [197]{#pg197 .pagenum} now in a position to discover what laws of error correspond to given assumptions respecting the algebraic relation between the measurements and the most probable value of the quantity, and *vice versa*. For the law of error determines the form of $f(y_q,y)$. And the form $f(y_q,y)$ determines the algebraic relation $\sum \dfrac{f'_q}{f_q} = 0$ between the measurements and the most probable value. It may be well to repeat that $f(y_q,y)$ denotes the probability to us that an observer will make a measurement $y_q$ in observing a quantity whose true value we know to be $y$. A law of error tells us what this probability is for all possible values of $y_q$ and $y$ within the limits of the problem.
+
+(i.) If the most probable value of the quantity is equal to the arithmetic mean of the measurements, what law of error does this imply? $$\begin{align*}
+\sum\frac{f'_q}{f_q}
+  &= \begin{array}[t]{@{}l@{}}\text{$0$} \\ \text{must be equivalent to $\sum (y - y_q) = 0$, since the most} \\ \text{probable value~$y$ must equal $\dfrac{1}{m} \sum^{q=m}_{q=1} y_q$.}\end{array} \\
+\therefore \dfrac{f'_q}{f_q}
+  &= \begin{array}[t]{@{}l@{}}\text{$\phi''(y)(y - y_q)$} \\ \text{where $\phi''(y)$ is some function which} \\ \text{is not zero and is independent of~$y_q$.}\end{array}
+\end{align*}$$
+
+Integrating,
+
+$$\begin{array}{l@{\qquad}r@{}l}
+ & \displaystyle \log f_q & \displaystyle{}= \begin{array}[t]{@{}l@{}}\text{$\int \phi''(y)(y - y_q)\, dy + \psi(y_q)$} \\ \text{where $\psi(y_q)$ is some function} \\ \text{independent of~$y$.}\end{array} \\
+ &  & \displaystyle{}= \phi'(y)(y - y_q) - \phi(y) + \psi(y_q). \\
+\text{So that} & \displaystyle f_q & \displaystyle{}= e^{\phi'(y)(y - y_q) - \phi(y) + \psi(y_q)}.
+\end{array}$$
+
+Any law of error of this type, therefore, leads to the arithmetic mean of the measurements as the most probable value of the quantity measured.
+
+If we put $\phi(y) = -k^2y^2$ and $\psi(y_q) = -k^2y_q^2 + \log A$, we obtain $$\begin{align*}
+f_q &= Ae^{-k^2(y - y_q)^2}, \text{ the form normally assumed}, \\
+    &= Ae^{-k^2z_q^2},
+\end{align*}$$ where $z_q$ is the absolute magnitude of the error in the measurement $y_q$.
+
+This is, clearly, only one amongst a number of possible solutions. But with one additional assumption we can prove that this is the only law of error which leads to the arithmetic mean. [198]{#pg198 .pagenum} Let us assume that negative and positive errors of the same absolute amount are equally likely.
+
+In this case $f_q$ must be of the form $Be^{\theta(y - y_q)^2}$, $$\therefore \phi'(y)(y - y_q) - \phi(y) + \psi(y_q) = \theta(y - y_q)^2.$$
+
+Differentiating with respect to $y$, $$\phi''(y) = 2\frac{d}{d(y - y_q)^2}\theta (y - y_q)^2.$$
+
+But $\phi''(y)$ is, by hypothesis, independent of $y_q$.
+
+$\therefore \dfrac{d}{d(y - y_q)^2} \theta(y - y_q)^2 = -k^2$ where $k$ is constant; integrating, $\theta (y - y_q)^2 = -k^2(y - y_q)^2 + \log C$ and we have $f_q = Ae^{-k^2(y - y_q)^2}$ (where $A = BC$).
+
+(ii.) What is the law of error, if the geometric mean of the measurements leads to the most probable value of the quantity?
+
+In this case $\sum \dfrac{f'_q}{f_q}= 0$ must be equivalent to $\prod \limits^{q=m}_{q=1} y_q = y^m$, *i.e.* to $$\sum \log\frac{y_q}{y} = 0.$$ Proceeding as before, we find that the law of error is $$f_q = Ae^{\phi'(y) \log \frac{y_q}{y} + \int \frac{\phi'(y)}{y}\, dy + \psi(y_q)}.$$ There is no solution of this which satisfies the condition that negative and positive errors of the same absolute magnitude are equally likely. For we must have $$\begin{gather*}
+\phi'(y) \log \frac{y_q}{y} + \int \frac{\phi'(y)}{y}\, dy + \psi(y_q) = \phi(y - y_q)^2 \\
+\text{or } \phi''(y) \log \frac{y_q}{y} = \frac{d}{dy} \phi(y - y_q)^2,
+\end{gather*}$$ which is impossible.
+
+The simplest law of error, which leads to the geometric mean, seems to be obtained by putting $\phi'(y) = -ky$, $\psi(y_q) = 0$. This gives $f_q = A \left(\dfrac{y}{y_q}\right)^{ky} e^{-ky}$.
+
+A law of error, which leads to the geometric mean of the observations as the most probable value of the quantity, has been previously discussed by Sir Donald McAlister (*Proceedings of the Royal Society*, vol. xxix. (1879) p. 365). His investigation depends upon the obvious fact that, if the geometric mean of the [199]{#pg199 .pagenum} observations yields the most probable value of the quantity, the arithmetic mean of the logarithms of the observations must yield the most probable value of the logarithm of the quantity. Hence, if we suppose that the logarithms of the observations obey the normal law of error (which leads to their arithmetic mean as the most probable value of the logarithms of the quantity), we can by substitution find a law of error for the observations themselves which must lead to the geometric mean of them as the most probable value of the quantity itself.
+
+If, as before, the observations are denoted by $y_q$, etc., and the quantity by $y$, let their logarithms be denoted by $l_q$, etc., and by $l$. Then, if $l_q$, etc., obey the normal law of error, $f(l_q, l) = Ae^{-k^2(l_q - l)^2}$. Hence the law of error for $y_q$, etc., is determined by $$\begin{align*}
+f(y_q, y)
+  &= Ae^{-k^2(\log y_q - \log y)^2}\\
+  &= Ae^{-k^2(\log \frac{y_q}{y})^2},
+\end{align*}$$ and the most probable value of $y$ must, clearly, be the geometric mean of $y_q$, etc.
+
+This is the law of error which was arrived at by Sir Donald McAlister. It can easily be shown that it is a special case of the generalised form which I have given above of all laws of error leading to the geometric mean. For if we put $\psi(y_q) = -k^2(\log y_q)^2$, and $\phi'(y) = 2k^2 \log y$, we have $$\begin{align*}
+f_q &= Ae^{2k^2 \log y \log \frac{y_q}{y} + \int 2k^2\, \frac{\log y}{y}\, dy - k^2(\log y_q)^2}\\
+    &= Ae^{2k^2 \log y \log y_q - 2k^2 (\log y)^2 + k^2(\log y)^2 - k^2 (\log y_q)^2}\\
+    &= Ae^{-k^2\left(\log \frac{y_q}{y}\right)^2}.
+\end{align*}$$
+
+A similar result has been obtained by Professor J. C. Kapteyn.[^13] But he is investigating frequency curves, not laws of error, and this result is merely incidental to his main discussion. His method, however, is not unlike a more generalised form of Sir Donald McAlister’s. In order to discover the frequency curve of certain quantities $y$, he supposes that there are certain other quantities $z$, functions of the quantities $y$, which are given by $z = F(y)$, and that the frequency curve of these quantities $z$ is *normal*. By this device he is enabled in the investigation of a type of skew frequency curve, which is likely to be met with often, to utilise certain statistical constants corresponding to [200]{#pg200 .pagenum} those which have been already calculated for the normal curve.
+
+In fact the main advantage both of Sir Donald McAlister’s law of error and of Professor Kapteyn’s frequency curves lies in the possibility of adapting without much trouble to unsymmetrical phenomena numerous expressions which have been already calculated for the normal law of error and the normal curve of frequency.[^14]
+
+This method of proceeding from arithmetic to geometric laws of error is clearly capable of generalisation. We have dealt with the geometric law which can be derived from the normal arithmetic law. Similarly if we start from the simplest geometric law of error, namely, $f_q = A\left(\dfrac{y}{y_q}\right)^{k^2y} e^{-k^2y}$, we can easily find, by writing $\log y = l$ and $\log y_q = l_q$, the corresponding arithmetic law, namely, $f_q = Ae^{k^2el(l - l_q) - k^2el}$, which is obtained from the generalised arithmetic law by putting $\phi(l) = k^2e^{l}$ and $\psi(l_q) = 0$. And, in general, corresponding to the arithmetic law $$f_q = Ae^{\phi'(y)(y - y_q) - \phi(y) + \psi(y_q)},$$ we have the geometric law $$f_q = Ae^{\phi'_l(z) \log \frac{z_q}{z } + \int \frac{\phi_l(z)}{z}\, dz + \psi_l(z_q)},$$ where $$y = \log z,\
+y_q = \log z_q,\
+\int \frac{\phi'_1(z)}{z}\, dz = \phi(\log z) \text{ and } \psi_l(z_q) = \psi(\log z_q).$$
+
+(iii.) What law of error does the harmonic mean imply?
+
+In this case, $\sum\dfrac{f'_q}{f_q} = 0$ must be equivalent to $\sum\left(\dfrac{1}{y_q} - \dfrac{1}{y}\right) = 0$.
+
+Proceeding as before, we find that $f_q = Ae^{\phi'(y)\left[\frac{1}{y_q} - \frac{1}{y}\right] - \int \frac{\phi'(y)}{y^2}\, dy + \psi(y_q)}$. A simple form of this is obtained by putting $\phi'(y) = -k^2y^2$ and $\psi(y_q) = -k^2y_q$. Then $f_q = Ae^{\frac{k^2}{y_q} (y - y_q)^2} = Ae^{-k^2\frac{z_q^2}{y_q}}$. With this law, positive and negative errors of the same absolute magnitude are not equally likely.
+
+(iv.) If the most probable value of the quantity is equal to the median of the measurements, what is the law of error?
+
+The median is usually defined as the measurement which [201]{#pg201 .pagenum} occupies the middle position when the measurements are ranged in order of magnitude. If the number of measurements $m$ is odd, the most probable value of the quantity is the $\dfrac{m+1}{2}$th, and, if the number is even, all values between the $\dfrac{m}{2}$th and the $\left(\dfrac{m}{2}+1\right)$th are equally probable amongst themselves and more probable than any other. For the present purpose, however, it is necessary to make use of another property of the median, which was known to Fechner (who first introduced the median into use) but which seldom receives as much attention as it deserves. *If $y$ is the median of a number of magnitudes, the sum of the absolute differences *(*i.e.* *the difference always reckoned positive*)* between $y$ and each of the magnitudes is a minimum.* The median $y$ of $y_1y_2\ldots y_m$ is found, that is to say, by making $\sum^m_1 |y_q - y|$ a minimum where $|y_q - y|$ is the difference always reckoned positive between $y_q$ and $y$.
+
+We can now return to the investigation of the law of error corresponding to the median.
+
+Write $|y - y_q| = z_q$. Then since $\sum^m_1 z_q$ is to be a minimum we must have $\sum^m_1 \dfrac{y - y_q}{z_q} = 0$. Whence, proceeding as before, we have $$f_q = Ae^{\int \frac{y - y_q}{z_q}\, \phi''(y)\, dy + \psi(y_q).}$$
+
+The simplest case of this is obtained by putting
+
+$$\begin{array}{l@{\qquad}r@{}l}
+ & \displaystyle \phi''(y) & \displaystyle{}= -k^2, \\
+ & \displaystyle \psi(y_q) & \displaystyle{}= \frac{y-y_q}{z_q}\, k^2y_q, \\
+\text{whence} & \displaystyle f_q & \displaystyle{}= Ae^{-k^2|y - y_q|} = Ae^{-k^2 z_q}.
+\end{array}$$
+
+This satisfies the additional condition that positive and negative errors of equal magnitude are equally likely. Thus in this important respect the median is as satisfactory as the arithmetic mean, and the law of error which leads to it is as simple. It also resembles the normal law in that it is a function of the error *only*, and not of the magnitude of the measurement as well.
+
+The median law of error, $f_q = Ae^{-k^2 z_q}$, where $z_q$ is the absolute amount of the error always reckoned positive, is of some historical [202]{#pg202 .pagenum} interest, because it was the earliest law of error to be formulated. The first attempt to bring the doctrine of averages into definite relation with the theory of probability and with laws of error was published by Laplace in 1774 in a memoir “sur la probabilité des causes par les événemens.”[^15] This memoir was not subsequently incorporated in his *Théorie analytique*, and does not represent his more mature view. In the *Théorie* he drops altogether the law tentatively adopted in the memoir, and lays down the main lines of investigation for the next hundred years by the introduction of the *normal* law of error. The popularity of the normal law, with the arithmetic mean and the method of least squares as its corollaries, has been very largely due to its overwhelming advantages, in comparison with all other laws of error, for the purposes of mathematical development and manipulation. And in addition to these technical advantages, it is probably applicable as a first approximation to a larger and more manageable group of phenomena than any other single law. So powerful a hold indeed did the normal law obtain on the minds of statisticians, that until quite recent times only a few pioneers have seriously considered the possibility of preferring in certain circumstances other means to the arithmetic and other laws of error to the normal. Laplace’s earlier memoir fell, therefore, out of remembrance. But it remains interesting, if only for the fact that a law of error there makes its appearance for the first time.
+
+Laplace sets himself the problem in a somewhat simplified form: “Déterminer le milieu que l’on doit prendre entre trois observations données d’un même phénomène.” He begins by assuming a law of error $z = \phi(y$), where $z$ is the probability of an error $y$; and finally, by means of a number of somewhat arbitrary assumptions, arrives at the result $\phi (y) = \dfrac{m}{2} e^{-my}$. If this formula is to follow from his arguments, $y$ must denote the *absolute* error, always taken positive. It is not unlikely that Laplace was led to this result by considerations other than those by which he attempts to justify it.
+
+Laplace, however, did not notice that his law of error led to the median. For, instead of finding the most probable value, which would have led him straight to it, he seeks the “mean of error”—the value, that is to say, which the true value is as likely [203]{#pg203 .pagenum} to fall short of as to exceed. This value is, for the median law, laborious to find and awkward in the result. Laplace works it out correctly for the case where the observations are no more than three.
+
+[**6.**]{#s6 .paranum} I do not think that it is possible to find by this method a law of error which leads to the mode. But the following general formulae are easily obtained:
+
+(v.) If $\sum \theta(y_q, y)$ is the law of relation between the measurements and the most probable value of the quantity, then the law of error $f_q(y_q, y)$ is given by $f_q = Ae^{\int \theta (y_qy)\phi''(y)\, dy + \psi(y_q)}$. Since $f_q$ lies between $0$ and $1$, $\int \theta (y_qy)\phi''(y)\, dy + \psi(y_q) + \log A$ must be negative for all values of $y_q$ and $y$ that are physically possible; and, since the values of $y_q$ are between them exhaustive, $$\sum Ae^{\int \theta (y_qy)\phi''(y)\, dy + \psi(y_q)} = 1,$$ where the summation is for all terms that can be formed by giving $y_q$ every value *à priori* possible.
+
+(vi.) The most general form of the law of error, when it is assumed that positive and negative errors of the same magnitude are equally probable, is $Ae^{-k^2 f(y - y_q)^2}$, where the most probable value of the quantity is given by the equation $$\sum (y - y_q) f'(y - y_q)^2 = 0,\text{ where }
+f'(y - y_q)^2 = \frac{d}{d(y - y_q)^2} f(y - y_q)^2.$$ The arithmetic mean is a special case of this obtained by putting $f(y - y_q)^2 = (y - y_q)^2$; and the median is a special case obtained by putting $f(y - y_q)^2 = +\sqrt{(y - y_q)^2}$.
+
+We can obtain other special cases by putting $$f(y - y_q)^2 = (y - y_q)^4,$$ when the law of error is $Ae^{-k^2(y - y_q)^2}$ and the most probable values are the roots of $my^3 - 3y^2\sum y_q + 3y\sum y^2_q - \sum y^3_q = 0$; and by putting $f(y - y_q)^2 = \log(y - y_q)^2$, when the law of error is $\dfrac{A}{(y - y_q)} = 0$ and the most probable values the roots of $\sum \dfrac{1}{(y - y_q)} = 0$. In all these cases the law is a function of the error only.
+
+[**7.**]{#s7 .paranum} These results may be summarised thus. We have assumed:
+
+\(a\) That we have no reason, before making measurements, for [204]{#pg204 .pagenum} supposing that the quantity we measure is more likely to have any one of its possible values than any other.
+
+\(b\) That the errors are independent, in the sense that a *knowledge* of how great an error has been made in one case does not affect our expectation of the probable magnitude of the error in the next.
+
+\(c\) That the probability of a measurement of given magnitude, when in addition to the *à priori* evidence the real value of the quantity is supposed known, is an algebraic function of this given magnitude of the measurement and of the real value of the quantity.
+
+\(d\) That we may regard the series of possible values as continuous, without sensible error.
+
+\(e\) That the *à priori* evidence permits us to assume a law of error of the type specified in (c); *i.e.* that the algebraic function referred to in (c) is known to us *à priori*.
+
+Subject to these assumptions, we have reached the following conclusions:
+
+\(1\) The most general form of the law of error is $$f_q = Ae^{\int \phi''(y)\theta (y_qy)\, dy + \psi(y_q)},$$ leading to the equation $\sum\theta (y_qy) = 0$, connecting the most probable value and the actual measurements, where $y$ is the most probable value and $y_q$, etc., the measurements.
+
+\(2\) Assuming that positive and negative errors of the same absolute magnitude are equally likely, the most general form is $f_q = Ae^{-k^2 f(y - y_q)^2}$, leading to the equation $\sum (y - y_q) f'(y - y_q)^2 = 0$, where $f'z = \dfrac{d}{dz}fz$. Of the special cases to which this form gives rise, the most interesting were
+
+\(3\) $f_q = Ae^{-k^2(y - y_q)^2} = Ae^{-k^2z_q^2}$, where $z_q = |y - y_q|$, leading to the arithmetic mean of the measurements as the most probable value of the quantity; and
+
+\(4\) $f_q = Ae^{-k^2z_q}$, leading to the median.
+
+\(5\) The most general form leading to the arithmetic mean is $f_q = Ae^{\phi'(y - y_q) - \phi(y) + \psi(y_q)}$, with the special cases (3), and
+
+\(6\) $f_q = Ae^{k^2e^y (y - y_q) - k^2 e^y}$.
+
+\(7\) The most general form leading to the geometric mean is $f_q = Ae^{\phi'(y)\log \frac{y_q}{y} + \int \frac{\phi'(y)}{y}\, dy + \psi (y_q)}$, with the special cases:
+
+[205]{#pg205 .pagenum} (8) $f_q = A\left(\frac{y}{y_q}\right)^{k^2y} e^{-k^2y}$, and
+
+\(9\) $f_q = Ae^{-k^2\left(\log\frac{y_q}{y}\right)^2}$.
+
+\(10\) The most general form leading to the harmonic mean is $f_q = Ae^{\phi'(y)\left[\frac{1}{y_q} - \frac{1}{y}\right] - \int\frac{\phi'(y}{y^2}\,dy + \psi(y_q)}$, with the special case
+
+\(11\) $f_q = Ae^{-k^2\frac{(y - y_q)^2}{y_q}} = Ae^{-k^2\frac{z_q^2}{y_q}}$.
+
+\(12\) The most general form leading to the median is $$f_q = Ae^{\phi'(y)\frac{y - y_q}{z_q} + \psi(y_q)},$$ with the special case (4).
+
+In each of these expressions, $f_q$ is the probability of a measurement $y_q$, given that the true value is $y$.
+
+[**8.**]{#s8 .paranum} The doctrine of Means and the allied theory of Least Squares comprise so extensive a subject-matter that they cannot be adequately treated except in a volume primarily devoted to them. As, however, they are one of the important practical applications of the theory of probability, I am unwilling to pass them by entirely; and the following discursive observations, chiefly relating to the Normal Law of Error, will serve, taken in conjunction with the paragraphs immediately preceding, to illustrate the connection between the theories of this treatise and the general treatment of averages.
+
+[**9.**]{#s9 .paranum} *The Claims of the Arithmetic Average*.—By definition the arithmetic average of a number of quantities is nothing more than their arithmetic sum divided by their number. But the utility of an average generally consists in our supposed right to substitute, in certain cases, this single measure for the varying measures of which it is a function. Sometimes this requires no justification; the word “average” is in these cases used for the sake of shortness, and merely to summarise a set of facts: as, for instance, when we say that the birth-rate in England is greater than the birth-rate in France.
+
+But there are other cases in which the average makes a more substantial claim to add to our knowledge. After a number of examiners of equal capacity have given varying marks to a candidate for the same paper, it may be thought fair to allow the candidate the average of the different marks allotted: and in general if several estimates of a magnitude have been made, [206]{#pg206 .pagenum} between the accuracy of which we have no reason to discriminate, we often think it reasonable to act as if the true magnitude were the average of the several measurements. Perhaps De Witt, in his report on Annuities to the States General in 1671,[^16] was the first to use it scientifically. But as Leibniz points out: “Our peasants have made use of it for a long time according to their natural mathematics. For example, when some inheritance or land is to be sold, they form three bodies of appraisers; these bodies are called *Schurzen* in Low Saxon, and each body makes an estimate of the property in question. Suppose, then, that the first estimates its value to be $1000$ crowns, the second, $1400$, the third, $1500$; the sum of these three estimates is taken, viz. $3900$, and because they were three bodies, the third, *i.e.* $1300$, is taken as the mean value asked for. This is the axiom: *aequalibus aequalia*, equal suppositions must have equal consideration.”[^17]
+
+But this is a very inadequate axiom. Equal suppositions would have equal consideration, if the three estimates had been multiplied together instead of being added. The truth is that at all times the arithmetic mean has had *simplicity* to recommend it. It is always easier to add than to multiply. But simplicity is a dangerous criterion: “La nature,” says Fresnel, “ne s’est pas embarassée des difficultés d’analyse, elle n’a évité que la complication des moyens.”
+
+With Laplace and Gauss there began a series of attempts to *prove* the worth of the arithmetic mean. It was discovered that its use involved the assumption of a particular type of law of error for the *à priori* probabilities of given errors. It was also found that the assumption of this law led on to a more complicated rule, known as the Method of Least Squares for combining the results of observations which contain more than one doubtful quantity. In spite of a popular belief that, whilst the Arithmetic Mean is intuitively obvious, the Method of Least Squares depends upon doubtful and arbitrary assumptions, it can be demonstrated that the two stand and fall together.[^18]
+
+[207]{#pg207 .pagenum} The analytical theorems of Laplace and Gauss are complicated, but the special assumptions upon which they are based are easily stated.[^19] Gauss supposes (*a*) that the probability of a given error is a function of the error only and not also of the magnitude of the observation, (*b*) that the errors are so small that their cubes and higher powers may be neglected. Assumption (*a*) is arbitrary,[^20] and Gauss did not state it explicitly. These two assumptions, together with certain others, lead us to the result. For let $\phi(z)$ be the law of error where $z$ is the error, and let us assume, as it always is assumed in these proofs, that $\phi(z)$ can be expanded by Maclaurin’s Theorem. Then $\phi (x) = \phi (0) + z\phi'(0) + \dfrac{z^2}{2!}\phi''(0) + \dfrac{z^3}{3!}\phi'''(0) + \ldots$. It is also supposed that positive and negative errors are equally probable, *i.e.* $\phi(z) = \phi(-z)$, so that $\phi'(0)$ and $\phi'''(0)$ vanish. Since we may neglect $z^4$ in comparison with $z^2$, $\phi{z} = \phi(0) + \frac{1}{2}z^2\phi''(0)$. But (neglecting $z^4$ and higher powers) $a + bz^2 = ae^{\frac{bz^2}{a}}$, so that $\phi(z) = ae^{\frac{bz^2}{a}}$.
+
+Gauss’s proof looks much more complicated than this, but he obtains the form $ae^{\frac{bz^2}{a}}$ by neglecting higher powers of $z$, so that this expression is really equivalent to $a + bz^2$. By this approximation he has reduced all the possible laws to an equivalent form.[^21] It is true, therefore, that the normal law of error is, to the second power of the error, equivalent to any law of error, *which is a function of the error only, and for which positive and negative errors are equally probable*. Laplace also introduces assumptions equivalent to these.
+
+While mathematicians have endeavoured to establish the normal law of error and the arithmetic mean as a law of logic, [208]{#pg208 .pagenum} others have claimed for it the testimony of experience and have deemed it a law of nature.[^22]
+
+That this cannot be so, is evident. For suppose that $x_1x_2 \ldots x_n$ are a set of observations of an unknown quantity $x$. Then, by this principle, $x = \dfrac{1}{n}\sum x_r$ gives the most probable value of $x$. But suppose we had wished to determine $x^2$, our observations, assuming that we can multiply correctly, would be $x_1^2$, $x_2^2 \ldots x_n^2$, and the most probable value of $x^2 = \dfrac{1}{n}\sum x_r^2$. But $(\dfrac{1}{n}\sum x_r)^2 = \dfrac{1}{n}\sum x_r^2$. And in general, $\dfrac{1}{n}\sum f(x_r) \neq f(\dfrac{1}{n}\sum x_r)$. Nor is this a consideration which can safely be ignored in practice. For our “observations” are often the result of some manipulation, and the particular shape in which we get them is not necessarily fixed for us. It is not easy to say what the *direct* observation is. In particular if any such law of sensation, as that enunciated by Fechner, is true (*i.e.* that sensation varies as the logarithm of the stimulus), the arithmetic mean must break down as a *practical* rule in all cases where human sensation is part of the instrument by means of which the observations are recorded.[^23]
+
+Apart, however, from theoretical refutations, statisticians now recognise that the arithmetic mean and the normal law of error can only be applied to certain special classes of phenomena. Quetelet[^24] was, I think, the first to point this out. In England, Galton drew attention to the fact many years ago, and Professor Pearson[^25] has shown “that the Gaussian-Laplace normal distribution is very far from being a general law of frequency distribution either for errors of observation or for the distribution of deviations from type such as occur in organic populations…. It is not even approximately correct, for example, in the distribution of barometric variations, of grades of fertility and incidence of disease.”
+
+[209]{#pg209 .pagenum} The Arithmetic Mean occupies, therefore, no unique position; and it is worth while, from the point of view of probability, to discuss the properties of other possible means and laws of error, as, for example, on the lines indicated in the earlier part of this chapter.
+
+[**10.**]{#s10 .paranum} *The Method of Least Squares.*—The problem, to which this method is applied, is no more than the application of the same considerations, as those which we have just been discussing, to cases where the relation between the observed measurements and the quantity whose most probable value we require, involves more than one unknown.
+
+Owing to the surprising character of its conclusions, if they could be accepted as universally valid, and to the obscurity of the mathematical fabric that has been reared on and about it, this method has been surrounded by an unnecessary air of mystery. It is true that in recent times scepticism has grown at the expense of mystery. It is also true that just views have been held by individuals for sixty years past, notably by Leslie Ellis. But the old mistakes are not always corrected in the current text-books, and even so useful and generally used a treatise on Least Squares, as Professor Mansfield Merriman’s, opens with a series of very fallacious statements.
+
+The controversial side of the Method of Least Squares is purely logical; in the later developments there is much elaborate mathematics of whose correctness no one is in doubt. What it is important to state with the utmost possible clearness is the precise assumptions on which the mathematics is based; when these assumptions have been set forth, it remains to determine their applicability in particular cases.
+
+In dealing with averages we supposed ourselves to be presented with a number of direct observations of some quantity which it is desired to determine. But it is obvious that direct observations will be in many cases either impracticable or inconvenient; and our natural course will be to measure certain other quantities which we know to bear fixed and invariable relations to the unknowns we wish to determine. In surveying, for instance, or in astronomy, we constantly prefer to take measurements of angles or distances in which we are not interested for their own sakes, but which bear known geometrical relationships to the set of ultimate unknowns.
+
+[210]{#pg210 .pagenum} If we wish to determine the most probable values of a set of unknowns $x_1, x_2, \ldots x_r$, instead of obtaining a number of sets of direct observations of each, we may obtain a number of equations of observation of the following type: $$\begin{array}{*{4}{r@{}}l}
+a_1x_1 &{}+ a_2x_2 &{}+ \ldots &{}+ a_rx_r &{}= V_1,\\
+b_1x_1 &{}+ b_2x_2 &{}+ \ldots &{}+ b_rx_r &{}= V_2,\\
+\cdots & \cdots & \cdots & \cdots & \cdots\\
+k_1x_1 &{}+ k_2x_2 &{}+ \ldots &{}+ k_rx_r &{}= V_n,
+\end{array}$$ where $V_1$, etc., are the quantities *directly* observed, and the $a'$s, $b'$s, etc., are supposed known ($n>r$).
+
+We have in such a case $n$ equations to determine $r$ unknowns, and since the observations are likely to be inexact, there may be no precise solution whatever. In these circumstances we wish to know the most probable set of values of the $x$’s warranted by these observations.
+
+The problem is precisely similar in kind to that dealt with by averages and differs only in the degree of its complexity. It is the problem of finding the most probable solution of such a set of discrepant equations of observation that the Method of Least Squares claims to solve.
+
+By 1750 the astronomers were obtaining such equations of observation in the course of their investigations, and the question arose as to the proper manner of their solution. Boscovich in Italy, Mayer and Lambert in Germany, Laplace in France, Euler in Russia, and Simpson in England proposed different methods of solution. Simpson, in 1757, was the first to introduce, by way of simplification, the assumption or axiom that positive and negative errors are equally probable.[^26] The Method of Least Squares was first definitely stated by Legendre in 1805, who proposed it as an advantageous method of adjusting observations. This was soon followed by the ‘proofs’ of Laplace and Gauss. But it is easily shown that these proofs involve the normal law of error $y = ke^{-k^2x^2}$, and the theory of Least Squares simply develops the mathematical results of applying to equations of observation, which involve more than one unknown, that law [211]{#pg211 .pagenum} of error which leads to the Arithmetic Mean in the case of a single unknown.
+
+[**11.**]{#s11 .paranum} *The Weighting of Averages.*—It is necessary to recur to the distinction made at the beginning of [§ 9](#s9) between the two types to which our average, or, as it is generally termed in social inquiries, our index number, may belong. The average or index number may simply summarise a set of facts and give us the actual value of a composite quantity, as, for example, the index number of the cost of living. In such cases the composite quantity, in which we are interested, need not contain precisely the same number of units of each of the elementary quantities of which it is composed, so that the ‘weights,’ which denote the numbers of each elementary quantity appropriate to the composite quantity, are part of the definition of the composite quantity, and can no more be dispensed with than the magnitudes of the elementary quantities themselves. Nor in such cases is the rejection of discordant observations permissible; if, that is to say, some of the elementary quantities are subject to much wider variation, or to variations of a different type than the majority, that is no reason for rejecting them.
+
+On the other hand, the individual items, out of which the average is composed, may each be *indications* or approximate estimates of some *one single* quantity; and the average, instead of representing the measure of a composite quantity, may be selected as furnishing the most probable value of the single quantity, given, as evidence of its magnitude, the values of the various terms which make up the average.
+
+If this is the character of our average, the problem of weighting depends upon what we know about the individual observations or samples or indications, out of which our average is to be built up. The units in question may be *known* to differ in respects relevant to the probable value of the *quaesitum*. Thus there may be reasons, quite apart from the actual results of the individual observations or samples, for trusting some of them more than others. Our knowledge may indicate to us, in fact, that the constants of the laws of error appropriate to the several instances, even if the type of the law can be assumed to be constant, should be varied according to the data we possess about each. It may also indicate to us that the condition of *independence* between the instances, which the method of averages [212]{#pg212 .pagenum} presumes, is imperfectly satisfied, and consequently that our mode of combining the instances in an average must be modified accordingly.
+
+Some modern statisticians, who, really influenced perhaps by practical considerations, have been inclined to deprecate the importance of weighting on theoretical grounds, have not always been quite clear what kind of average they supposed themselves to be dealing with. In particular, discussions of the question of weighting in connection with index numbers of the value of money have suffered from this confusion. It has not been clear whether such index numbers really represent measures of a composite quantity or whether they are probable estimates of the value of a single quantity formed by combining a number of independent approximations towards the value of this quantity. The original Jevonian conception of an index number of the value of money was decidedly of the latter type. Modern work on the subject has been increasingly dominated by the other conception. A discussion of where the truth lies would lead me too far into the field of a subject-matter alien to that of this treatise.
+
+Theoretical arguments against weighting have sometimes been based on the fact that to weight the items of the average in an irrelevant manner, or, as it is generally expressed, in a random manner, is not likely, provided the variations between the weights are small compared with the variations between the items, to affect the result very much. But why should any one wish to weight an average “at random”? Such observations overlook the real meaning and significance of weights. They are probably inspired by the fact that a superficial treatment of statistics would sometimes lead to the introduction of weights which are irrelevant. In drawing a conclusion, for example, from the vital statistics of various towns, the figures of population for the different towns may or may not be relevant to our conclusion. It depends on the character of the argument. If they are relevant, it may be right to employ them as weights. If they are irrelevant, it must be wrong and unnecessary to do so. The fact that what is a more important article of consumption than pins *may*, on certain assumptions, be irrelevant to the usefulness of variations in the price of each article as indications of variation in the value of money. With other assumptions, it may be [213]{#pg213 .pagenum} extremely relevant. Or again, we may know that observations with a particular instrument tend to be too large and must, therefore, be weighted down. It is contrary both to theory and to common sense to suppose that the possession of information as to the relative reliability of different statistics is not useful. There is no place, therefore, in my judgment, for a *generalised* argument as to the propriety or impropriety of weighting an average.
+
+It should be added that, where we seek to build up an index number of a conception, which is quantitative but is not itself numerically measurable in any defined or unambiguous sense, by combining a number of numerical quantities, which, while they do not measure our *quaesitum* are nevertheless indications of its quantitative variations and tend to fluctuate in the same sense, as, for example, by means of what are sometimes called *economic barometers* of the state of business, or the prosperity of the country or the like, some very confusing questions can arise both as to what sort of a thing our resulting index really is, and as to the mode of compilation appropriate to it.
+
+These confusing questions always arise when, instead of measuring a quantity directly, we seek an index to fluctuations in its magnitude by combining in an average the fluctuations of a series of magnitudes, which are, each of them in a different way, to some extent (but only to some extent), correlated with fluctuations in our *quaesitum*. I must not burden this book with a discussion of the problems of Index Numbers. But I venture to think that they would be sooner cleared up if the natures and purposes of differing index numbers were more sharply distinguished—those, namely, which are simply descriptive of a composite commodity, those which seek to combine results differing from one another in a way analogous to the variations of an instrument of precision, and those which combine results, not of the *quaesitum* itself, but of various other quantities, variations in which are partly due to variations in the *quaesitum*, but which we well know to be also due to other distinguishable influences. Index numbers of the third type are often treated by methods and arguments only appropriate to those of the second type.
+
+[**12.**]{#s12 .paranum} *The Rejection of Discordant Observations*.—This differs from the problem just discussed, because we have supposed so far that our system of weighting is determined by data which we [214]{#pg214 .pagenum} possess prior to and apart from our knowledge of the actual magnitude of the items of our average. The principle of the rejection of discordant observations comes in when it is argued that, if one or more of our observations show great discrepancies from the results of the greater number, these ought to be partly or entirely neglected in striking the average, even if there is no reason, except their discrepancy from the rest, for attributing less weight to them than to the others. By some this practice has been thought to be in accordance with the dictates of common sense; by others it is denounced as savouring even of forgery.[^27]
+
+This controversy, like so many others in Probability, is due to a failure to understand the meaning of ‘independence.’ The mathematics of the orthodox theory of Averages and Least Squares depend, as we have seen, upon the assumption that the observations are ‘independent’; but this has sometimes been interpreted to mean a *physical* independence. In point of fact, the theory requires that the observations shall be independent, in the sense that a *knowledge* of the result of some does not affect the probability that the others, when known, involve given errors.
+
+Clearly there may be initial data in relation to which this supposition is entirely or approximately accurate. But in many cases the assumption will be inadmissible. A knowledge of the results of a number of observations may lead us to modify our opinion as to the relative reliabilities of others.
+
+The question, whether or not discordant observations should be specially weighted down, turns, therefore, upon the nature of the preliminary data by which we have been guided in initially adopting a particular law of error as appropriate to the observations. If the observations are, relevant to these data, strictly ‘independent,’ in the sense required for probability, then rejection is not permissible. But if this condition is not fulfilled, a bias against discordant observations may be well justified.
+
+[^1]: Such examples as these might sometimes be set to test the wits of students. The problems on Probability usually given are simply problems on mathematical combinations. These, on the other hand, are really problems in logic.
+
+[^2]: For the reason given in [§ 6](ch16.qmd#s6) of [Chapter XVI](ch16.qmd). The solutions of problems I.–VI., for example, in the *Laws of Thought*, chap. xx., are all erroneous.
+
+[^3]: *Phil. Mag*. 4th series, vol. vi.
+
+[^4]: Cayley’s solution was defended against Boole by Dedekind (*Crelle’s Journal*, vol. 1. p. 268). The difference arises out of the extreme ambiguity as to the meaning of the terms as employed by Cayley.
+
+[^5]: “Solution of a Question in the Theory of Probabilities,” *Phil. Mag*. 4th series, vol. vii., 1854. This solution is the same as that printed by Boole shortly afterwards in the *Laws of Thought*, pp. 321–326. In the *Phil. Mag*. Wilbraham gave as the solution $u = c_1p_1 + c_2p_2 - z$, where $z$ is necessarily less than either $c_1p_1$ or $c_2p_2$. This solution is correct so far as it goes, but is not complete. The problem is also discussed by Macfarlane, *Algebra of Logic*, p. 154.
+
+[^6]: In proposing the problem Boole had said: “The motives which have led me, after much consideration, to adopt, with reference to this question, a course unusual in the present day, and not upon slight grounds to be revived, are the following: First, I propose the question as a test of the sufficiency of received methods. Secondly, I anticipate that its discussion will in some measure add to our knowledge of an important branch of pure analysis.” When printing his own solution in the *Laws of Thought*, he adds, that the above “led to some interesting private correspondence, but did not elicit a solution.”
+
+[^7]: Boole’s error is pointed out and a correct solution given in Mr. M^c^Coll’s “Sixth Article on the Calculus of Equivalent Statements” (*Proc. Lond. Math. Soc.* vol. xxviii. p. 562).
+
+[^8]: Boole arrives at this result, *Laws of Thought*, p. 345, but I doubt his proof.
+
+[^9]: This assumption, which is tacitly introduced by Boole, is not generally justifiable. I use it here, as my main purpose is to illustrate a method. The same problem, *without* this assumption, will be discussed in dealing with Pure Induction.
+
+[^10]: The substance of [§§ 3](#s3)–7 has been printed in the *Journal of the Royal Statistical Society*, vol. lxxiv. p. 323 (February 1911).
+
+[^11]: Gauss, in obtaining the normal law of error, made, in effect, the more special assumption that $x_q/a_sh$ is a function of $e_q$ only, where $e_q$ is the error and $e_q = b_s - y_q$. We shall find in the sequel that all symmetrical laws of error, such that positive and negative errors of the same absolute magnitude are equally likely, satisfy this condition—the normal law, for example, and the simplest median law. But other laws, such as those which lead to the geometric mean, do not satisfy it.
+
+[^12]: Since none of the measurements actually made can be impossible, none of the expressions $f(y_q, y)$ can vanish.
+
+[^13]: *Skew Frequency Curves*, p. 22, published by the Astronomical Laboratory at Groningen (1903).
+
+[^14]: It may be added that Professor Kapteyn’s monograph brings forward considerations which would be extremely valuable in determining the types of phenomena to which geometric laws of error are likely to be applicable.
+
+[^15]: *Mémoires présentés à l’Académie des Sciences*, vol. vi.
+
+[^16]: *De vardye van de lif-renten na proportie van de los-renten*. The Hague, 1671.
+
+[^17]: *Nouveaux Essais*. Engl. transl. p. 540.
+
+[^18]: Venn (*Logic of Chance*, p. 40) thinks that the Normal Law of Error and the Method of Least Squares “are not only totally distinct things, but they have scarcely even any necessary connection with each other. The Law of Error is the statement of a physical fact…. The Method of Least Squares, on the other hand, is not a law at all in the scientific sense of the term. It is simply a rule or direction….”
+
+[^19]: For an account of the three principal methods of arriving at the Method of Least Squares and the Arithmetic Mean, see Ellis, *Least Squares*. Gauss’s first method is in the *Theoria Motus*, and his second in the *Theoria Combinationis Observationum*. Laplace’s investigations are in chap. iv. of the second Book of the *Théorie analytique*. Laplace’s method was improved by Poisson in the *Connaissance des temps* for 1827 and 1832.
+
+[^20]: It does not follow, as G. Hagen argues (*Grundzüge der Wahrscheinlichkeitsrechnung*, p. 29), that, because a larger error is less probable than a smaller, *therefore* the probability of a given error is a function of its magnitude only.
+
+[^21]: This is pointed out by Bertrand, *Calcul des probabilités*, p. 267.
+
+[^22]: This is, of course, a very common point of view indeed. Cf. Bertrand, *op. cit.* p. 183: “Malgré les objections précédentes, la formule de Gauss doit être adoptée. L’observation la confirme: cela doit suffire dans les applications.”
+
+[^23]: This was noticed by Galton.
+
+[^24]: *E.g.* *Letters on the Theory of Probabilities*, p. 114.
+
+[^25]: On “Errors of Judgment, etc.,” *Phil. Trans.* A, vol. cxcviii. pp. 235–299. The following quotation is from his memoir *On the General Theory of Skew Correlation and Non-linear Regression*, where further references are given.
+
+[^26]: See Merriman’s *Method of Least Squares*, p. 181, for an historical sketch, from which the above is taken. In 1877 Merriman published in the *Transactions of the Connecticut Academy* a list of writings relating to the Method of Least Squares and the theory of accidental errors of observation, which comprised 408 titles—classified as 313 memoirs, 72 books, 23 parts of books.
+
+[^27]: *E.g.* G. Hagen’s *Grundzüge der Wahrscheinlichkeitsrechnung*, p. 63: “Die Täuschung, die man durch Verschweigen von Messungen begeht, lässt sich eben so wenig entschuldigen, als wenn man Messungen fälschen oder fingiren wollte.”

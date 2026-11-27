@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Chapter IV: The Principle of Indifference – A Treatise on Probability</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch05.html" rel="next">
+<link href="./ch03.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script>
+  // Let \text{...} inside equations understand text-mode macros (~, \textit, etc.)
+  window.MathJax = {
+    loader: { load: ['[tex]/textmacros'] },
+    tex: { packages: { '[+]': ['textmacros'] } }
+  };
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch01.html">Part I: Fundamental Ideas</a></li><li class="breadcrumb-item"><a href="./ch04.html">Chapter IV: The Principle of Indifference</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">A Treatise on Probability</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About this edition</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I: Fundamental Ideas</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter I: The Meaning of Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter II: Probability in Relation to the Theory of Knowledge</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter III: The Measurement of Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Chapter IV: The Principle of Indifference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter V: Other Methods of Determining Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VI: The Weight of Arguments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VII: Historical Retrospect</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VIII: The Frequency Theory of Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter IX: The Constructive Theory of Part I. Summarized</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II: Fundamental Theorems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter X: Introductory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XI: The Theory of Groups, with special reference to Logical Consistence, Inference, and Logical Priority</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XII: The Definitions and Axioms of Inference and Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIII: The Fundamental Theorems of Necessary Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIV: The Fundamental Theorems of Probable Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XV: Numerical Measurement and Approximation of Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVI: Observations on the Theorems of Chapter XIV. and their Developments, including Testimony</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVII: Some Problems in Inverse Probability, including Averages</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III: Induction and Analogy</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVIII: Introduction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIX: The Nature of Argument by Analogy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XX: The Value of Multiplication of Instances, or Pure Induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch21.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXI: The Nature of Inductive Argument Continued</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch22.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXII: The Justification of these Methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch23.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIII: Some Historical Notes on Induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notes-part3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes on Part III</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV: Some Philosophical Applications of Probability</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch24.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIV: The Meanings of Objective Chance, and of Randomness</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch25.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXV: Some Problems arising out of the Discussion of Chance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch26.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVI: The Application of Probability to Conduct</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V: The Foundations of Statistical Inference</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch27.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVII: The Nature of Statistical Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch28.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVIII: The Law of Great Numbers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch29.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIX: The Use of <em>à priori</em> Probabilities for the Prediction of Statistical Frequency—the Theorems of Bernoulli, Poisson, and Tchebycheff</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch30.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXX: The Mathematical use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Laplace</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch31.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXI: The Inversion of Bernoulli’s Theorem</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch32.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXII: The Inductive use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Lexis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch33.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXIII: Outline of a Constructive Theory</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bibliography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bibliography</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./subject-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Index</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch01.html">Part I: Fundamental Ideas</a></li><li class="breadcrumb-item"><a href="./ch04.html">Chapter IV: The Principle of Indifference</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Chapter IV: The Principle of Indifference</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="epigraph">
+<p><span id="pg41" class="pagenum">41</span> <span class="smallcaps">Absolute</span>. ‘Sure, Sir, this is not very reasonable, to summon my affection for a lady I know nothing of.’</p>
+<p><span class="smallcaps">Sir Anthony</span>. ‘I am sure, Sir, ’tis more unreasonable in you to object to a lady you know nothing of.’<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+</div>
+<p><span id="s1" class="paranum"><strong>1.</strong></span> <span class="smallcaps">In</span> the last chapter it was assumed that in some cases the probabilities of two arguments may be <em>equal</em>. It was also argued that there are other cases in which one probability is, in some sense, greater than another. But so far there has been nothing to show <em>how</em> we are to know when two probabilities are equal or unequal. The recognition of equality, when it exists, will be dealt with in this chapter, and the recognition of inequality in the next. An historical account of the various theories about this problem, which have been held from time to time, will be given in <a href="./ch07.html">Chapter&nbsp;VII</a>.</p>
+<p><span id="s2" class="paranum"><strong>2.</strong></span> The determination of equality between probabilities has received hitherto much more attention than the determination of inequality. This has been due to the stress which has been laid on the mathematical side of the subject. In order that numerical measurement may be possible, we must be given a number of <em>equally</em> probable alternatives. The discovery of a rule, by which equiprobability could be established, was, therefore, essential. A rule, adequate to the purpose, introduced by James Bernoulli, who was the real founder of mathematical probability,<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> has been widely adopted, generally under the title of <em>The Principle of Non-Sufficient Reason</em>, down to the present time. This description is clumsy and unsatisfactory, and, if it is justifiable to break away from tradition, I prefer to call it <em>The Principle of Indifference</em>.</p>
+<p><span id="pg42" class="pagenum">42</span> The Principle of Indifference asserts that if there is no <em>known</em> reason for predicating of our subject one rather than another of several alternatives, then relatively to such knowledge the assertions of each of these alternatives have an <em>equal</em> probability. Thus <em>equal</em> probabilities must be assigned to each of several arguments, if there is an absence of positive ground for assigning <em>unequal</em> ones.</p>
+<p>This rule, as it stands, may lead to paradoxical and even contradictory conclusions. I propose to criticise it in detail, and then to consider whether any valid modification of it is discoverable. For several of the criticisms which follow I am much indebted to Von Kries’s <em>Die Principien der Wahrscheinlichkeit</em>.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<p><span id="s3" class="paranum"><strong>3.</strong></span> If every probability was necessarily either greater than, equal to, or less than any other, the Principle of Indifference would be plausible. For if the evidence affords no ground for attributing unequal probabilities to the alternative predications, it seems to follow that they must be equal. If, on the other hand, there need be neither equality nor inequality between probabilities, this method of reasoning fails. Apart, however, from this objection, which is based on the arguments of <a href="./ch03.html">Chapter&nbsp;III</a>., the plausibility of the principle will be most easily shaken by an exhibition of the contradictions which it involves. These fall under three or four distinct heads. In <a href="#s4">§§&nbsp;4</a>–9 my criticism will be purely destructive, and I shall not attempt in these paragraphs to indicate my own way out of the difficulties.</p>
+<p><span id="s4" class="paranum"><strong>4.</strong></span> Consider a proposition, about the subject of which we know only the meaning, and about the truth of which, as applied to this subject, we possess no external relevant evidence. It has been held that there are here two exhaustive and exclusive alternatives—the truth of the proposition and the truth of its contradictory—while our knowledge of the subject affords no ground for preferring one to the other. Thus if <span class="math inline">\(a\)</span>&nbsp;and&nbsp;<span class="math inline">\(\bar a\)</span> are contradictories, about the subject of which we have no outside knowledge, it is inferred that the probability of each is&nbsp;<span class="math inline">\(\frac{1}{2}\)</span>.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> In <span id="pg43" class="pagenum">43</span> the same way the probabilities of two other propositions, <span class="math inline">\(b\)</span>&nbsp;and&nbsp;<span class="math inline">\(c\)</span>, having the same subject as&nbsp;<span class="math inline">\(a\)</span>, may be each&nbsp;<span class="math inline">\(\frac{1}{2}\)</span>. But without having any evidence bearing on the subject of these propositions we may know that the predicates are contraries amongst themselves, and, therefore, exclusive alternatives—a supposition which leads by means of the same principle to values inconsistent with those just obtained. If, for instance, having no evidence relevant to the colour of this book, we could conclude that <span class="math inline">\(\frac{1}{2}\)</span>&nbsp;is the probability of ‘This book is red,’ we could conclude equally that the probability of each of the propositions ‘This book is black’ and ‘This book is blue’ is also&nbsp;<span class="math inline">\(\frac{1}{2}\)</span>. So that we are faced with the impossible case of <em>three</em> exclusive alternatives all as likely as not. A defender of the Principle of Indifference might rejoin that we are assuming knowledge of the proposition: ‘Two different colours cannot be predicated of the same subject at the same time’; and that, if we know this, it constitutes relevant outside evidence. But such evidence is about the predicate, not about the subject. Thus the defender of the Principle will be driven on, either to confine it to cases where we know nothing about either the subject or the predicate, which would be to emasculate it for all practical purposes, or else to revise and amplify it, which is what we propose to do ourselves.</p>
+<p>The difficulty cannot be met by saying that we must know and take account of the <em>number</em> of possible contraries. For the number of contraries to any proposition on any evidence is always infinite; <span class="math inline">\(\bar ab\)</span>&nbsp;is contrary to&nbsp;<span class="math inline">\(a\)</span> for all values of&nbsp;<span class="math inline">\(b\)</span>. The same point can be put in a form which does not involve contraries or contradictories. For example, <span class="math inline">\(a/h=\frac{1}{2}\)</span> and <span class="math inline">\(ab/h=\frac{1}{2}\)</span>, if <span class="math inline">\(h\)</span>&nbsp;is <span id="pg44" class="pagenum">44</span> irrelevant both to&nbsp;<span class="math inline">\(a\)</span> and to&nbsp;<span class="math inline">\(b\)</span>, in the sense required by the crude Principle of Indifference.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> It follows from this that, if <span class="math inline">\(a\)</span>&nbsp;is true, <span class="math inline">\(b\)</span>&nbsp;must be true also. If it follows from the absence of positive <em>data</em> that ‘<span class="math inline">\(A\)</span>&nbsp;is a red book’ has a probability of&nbsp;<span class="math inline">\(\frac{1}{2}\)</span>, and that the probability of ‘<span class="math inline">\(A\)</span>&nbsp;is red’ is also&nbsp;<span class="math inline">\(\frac{1}{2}\)</span>, then we may deduce that, if <span class="math inline">\(A\)</span>&nbsp;is red, it must certainly be a book.</p>
+<p>We may take it, then, that the probability of a proposition, about the subject of which we have no extraneous evidence, is <em>not</em> necessarily&nbsp;<span class="math inline">\(\frac{1}{2}\)</span>. Whether or not this conclusion discredits the Principle of Indifference, it is important on its own account, and will help later on to confute some famous conclusions of Laplace’s school.</p>
+<p><span id="s5" class="paranum"><strong>5.</strong></span> Objection can now be made in a somewhat different shape. Let us suppose as before that there is no positive evidence relating to the subjects of the propositions under examination which would lead us to discriminate in any way between certain alternative predicates. If, to take an example, we have no information whatever as to the area or population of the countries of the world, a man is as likely to be an inhabitant of Great Britain as of France, there being no reason to prefer one alternative to the other.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> He is also as likely to be an inhabitant of Ireland as of France. And on the same principle he is as likely to be an inhabitant of the British Isles as of France. And yet these conclusions are plainly inconsistent. For our first two propositions together yield the conclusion that he is twice as likely to be an inhabitant of the British Isles as of France.</p>
+<p>Unless we argue, as I do not think we can, that the knowledge that the British Isles are composed of Great Britain and Ireland is a ground for supposing that a man is more likely to inhabit them than France, there is no way out of the contradiction. It is not plausible to maintain, when we are considering the relative populations of different areas, that the number of <em>names</em> of subdivisions which are within our knowledge, is, in the absence of any evidence as to their size, a piece of relevant evidence.</p>
+<p>At any rate, many other similar examples could be invented, <span id="pg45" class="pagenum">45</span> which would require a special explanation in each case; for the above is an instance of a perfectly general difficulty. The possible alternatives may be <span class="math inline">\(a\)</span>,&nbsp;<span class="math inline">\(b\)</span>,&nbsp;<span class="math inline">\(c\)</span>, and&nbsp;<span class="math inline">\(d\)</span>, and there may be no means of discriminating between them; but equally there may be no means of discriminating between (<span class="math inline">\(a\)</span>&nbsp;or&nbsp;<span class="math inline">\(b\)</span>), <span class="math inline">\(c\)</span>, and&nbsp;<span class="math inline">\(d\)</span>. This difficulty could be made striking in a variety of ways, but it will be better to criticise the principle further from a somewhat different side.</p>
+<p><span id="s6" class="paranum"><strong>6.</strong></span> Consider the specific volume of a given substance.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> Let us suppose that we know the specific volume to lie between <span class="math inline">\(1\)</span>&nbsp;and&nbsp;<span class="math inline">\(3\)</span>, but that we have no information as to whereabouts in this interval its exact value is to be found. The Principle of Indifference would allow us to assume that it is as likely to lie between <span class="math inline">\(1\)</span>&nbsp;and&nbsp;<span class="math inline">\(2\)</span> as between <span class="math inline">\(2\)</span>&nbsp;and&nbsp;<span class="math inline">\(3\)</span>; for there is no reason for supposing that it lies in one interval rather than in the other. But now consider the specific density. The specific density is the reciprocal of the specific volume, so that if the latter is&nbsp;<span class="math inline">\(v\)</span> the former is&nbsp;<span class="math inline">\(\frac{1}{v}\)</span>. Our <em>data</em> remaining as before, we know that the specific density must lie between <span class="math inline">\(1\)</span>&nbsp;and&nbsp;<span class="math inline">\(\frac{1}{3}\)</span>, and, by the same use of the Principle of Indifference as before, that it is as likely to be between <span class="math inline">\(1\)</span>&nbsp;and&nbsp;<span class="math inline">\(\frac{2}{3}\)</span> as between <span class="math inline">\(\frac{2}{3}\)</span>&nbsp;and&nbsp;<span class="math inline">\(\frac{1}{3}\)</span>. But the specific volume being a determinate function of the specific density, if the latter lies between <span class="math inline">\(1\)</span>&nbsp;and&nbsp;<span class="math inline">\(\frac{2}{3}\)</span>, the former lies between <span class="math inline">\(1\)</span>&nbsp;and&nbsp;<span class="math inline">\(1\frac{1}{2}\)</span>, and if the latter lies between <span class="math inline">\(\frac{2}{3}\)</span>&nbsp;and&nbsp;<span class="math inline">\(\frac{1}{3}\)</span>, the former lies between <span class="math inline">\(1\frac{1}{2}\)</span>&nbsp;and&nbsp;<span class="math inline">\(3\)</span>. It follows, therefore, that the specific volume is as likely to lie between <span class="math inline">\(1\)</span>&nbsp;and&nbsp;<span class="math inline">\(1\frac{1}{2}\)</span> as between <span class="math inline">\(1\frac{1}{2}\)</span>&nbsp;and&nbsp;<span class="math inline">\(3\)</span>; whereas we have already proved, relatively to precisely the same <em>data</em>, that it is as likely to lie between <span class="math inline">\(1\)</span>&nbsp;and&nbsp;<span class="math inline">\(2\)</span> as between <span class="math inline">\(2\)</span>&nbsp;and&nbsp;<span class="math inline">\(3\)</span>. Moreover, any other function of the specific volume would have suited our purpose equally well, and by a suitable choice of this function we might have proved in a similar manner that any division whatever of the interval <span class="math inline">\(1\)</span>&nbsp;to&nbsp;<span class="math inline">\(3\)</span> yields sub-intervals of equal probability. Specific volume and specific density are simply alternative methods of measuring the <em>same</em> objective quantity; and there are many methods which might be adopted, each yielding on the application of the Principle of Indifference a different probability for a given objective variation in the quantity.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></p>
+<p><span id="pg46" class="pagenum">46</span> The arbitrary nature of particular methods of measurement of this and of many other physical quantities is easily explained. The objective quality measured may not, strictly speaking, possess numerical quantitativeness, although it has the properties necessary for measurement by means of correlation with numbers. The values which it can assume may be capable of being ranged in an order, and it will sometimes happen that the series which is thus formed is <em>continuous</em>, so that a value can always be found whose order in the series is between any two selected values; but it does not follow from this that there is any meaning in the assertion that one value is <em>twice</em> another value. The relations of continuous order can exist between the terms of a series of values, without the relations of numerical quantitativeness necessarily existing also, and in such cases we can adopt a largely arbitrary measure of the successive terms, which yields results which may be satisfactory for many purposes, those, for instance, of mathematical physics, though not for those of probability. This method is to select some other series of quantities or numbers, each of the terms of which corresponds in order to one and only one of the terms of the series which we wish to measure. For instance, the series of characteristics, differing in degree, which are measured by specific volume, have this relation to the series of numerical ratios between the volumes of equal masses of the substances, the specific volumes of which are in question, and of water. They have it also to the corresponding ratios which give rise to the measure of specific density. But these only yield conventional measurements, and the numbers with which we correlate the <span id="pg47" class="pagenum">47</span> terms which we wish to measure can be selected in a variety of ways. It follows that equal intervals between the numbers which represent the ratios do not necessarily correspond to equal intervals between the qualities under measurement; for these numerical differences depend upon which convention of measurement we have selected.</p>
+<p><span id="s7" class="paranum"><strong>7.</strong></span> A somewhat analogous difficulty arises in connection with the problems of what is known as ‘geometrical’ or ‘local’ probability.<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a> In these problems we are concerned with the position of a point or infinitesimal area or volume within a continuum.<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a> The number of cases here is indefinite, but the Principle of Indifference has been held to justify the supposition that equal lengths or areas or volumes of the continuum are, in the absence of discriminating evidence, equally likely to contain the point. It has long been known that this assumption leads in numerous cases to contradictory conclusions. If, for instance, two points <span class="math inline">\(A\)</span>&nbsp;and&nbsp;<span class="math inline">\(A'\)</span> are taken at random on the surface of a sphere, and we seek the probability that the lesser of the two arcs of the great circle&nbsp;<span class="math inline">\(AA'\)</span> is less than&nbsp;<span class="math inline">\(a\)</span>, we get one result by assuming that the probability of a point’s lying on a given portion of the sphere’s surface is proportional to the area of that portion, and another result by assuming that, if a point lies on a given great circle, the probability of its lying on a given arc of that circle is proportional to the length of the arc, each of these assumptions being equally justified by the Principle of Indifference.</p>
+<p>Or consider the following problem: if a chord in a circle is drawn at random, what is the probability that it will be less than the side of the inscribed equilateral triangle. One can argue:—</p>
+<div class="subpars">
+<p>(<em>a</em>)&nbsp; It is indifferent at what point one end of the chord lies. If we suppose this end fixed, the direction is then <span id="pg48" class="pagenum">48</span> chosen at random. In this case the answer is easily shown to be&nbsp;<span class="math inline">\(\frac{2}{3}\)</span>.</p>
+<p>(<em>b</em>)&nbsp; It is indifferent in what direction we suppose the chord to lie. Beginning with this apparently not less justifiable assumption, we find that the answer is&nbsp;<span class="math inline">\(\frac{1}{2}\)</span>.</p>
+<p>(<em>c</em>)&nbsp; To choose a chord at random, one must choose its middle point at random. If the chord is to be less than the side of the inscribed equilateral triangle, the middle point must be at a greater distance from the centre than half the radius. But the area at a greater distance than this is <span class="math inline">\(\frac{3}{4}\)</span>&nbsp;of the whole. Hence our answer is&nbsp;<span class="math inline">\(\frac{3}{4}\)</span>.<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a></p>
+</div>
+<p>In general, if <span class="math inline">\(x\)</span>&nbsp;and&nbsp;<span class="math inline">\(f(x)\)</span> are both continuous variables, varying always in the same or in the opposite sense, and <span class="math inline">\(x\)</span>&nbsp;must lie between <span class="math inline">\(a\)</span>&nbsp;and&nbsp;<span class="math inline">\(b\)</span>, then the probability that <span class="math inline">\(x\)</span>&nbsp;lies between <span class="math inline">\(c\)</span>&nbsp;and&nbsp;<span class="math inline">\(d\)</span>, where <span class="math inline">\(a&lt;c&lt;d&lt;b\)</span>, seems to be <span class="math inline">\(\dfrac{d-c}{b-a}\)</span>, and the probability that <span class="math inline">\(f(x)\)</span>&nbsp;lies between <span class="math inline">\(f(c)\)</span>&nbsp;and&nbsp;<span class="math inline">\(f(d)\)</span> to be <span class="math inline">\(\dfrac{f(d)-f(c)}{f(b)-f(a)}\)</span>. These expressions, which represent the probabilities of necessarily concordant conclusions, are not, as they ought to be, equal.<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a></p>
+<p><span id="s8" class="paranum"><strong>8.</strong></span> More than one attempt has been made to separate the cases in which the Principle of Indifference can be legitimately applied to examples of geometrical probability from those in which it cannot. M.&nbsp;Borel argues that the mathematician can <em>define</em> the geometrical probability that a point&nbsp;<span class="math inline">\(M\)</span> lies on a certain segment&nbsp;<span class="math inline">\(PQ\)</span> of&nbsp;<span class="math inline">\(AD\)</span> as proportional to the length of the segment, but that this definition is <em>conventional</em> until its consequences have been confirmed <em>à&nbsp;posteriori</em> by their conformity with the results of empirical observation. He points out that in actual cases there are generally some considerations present which lead us to prefer one of the possible assumptions to the others. Whether or not this is so, the proposed procedure amounts to an abandonment of the Principle of Indifference as a valid criterion, and leaves our choice undetermined when further evidence is not forthcoming.</p>
+<p>M.&nbsp;Poincaré, who also held that judgments of equiprobability in such cases depend upon a ‘convention,’ endeavoured to minimise <span id="pg49" class="pagenum">49</span> the importance of the arbitrary element by showing that, under certain conditions, the result is independent of the particular convention which is chosen. Instead of assuming that the point is equally likely to lie in every infinitesimal interval&nbsp;<span class="math inline">\(dx\)</span> we may represent the probability of its lying in this interval by the function&nbsp;<span class="math inline">\(\phi(x)\,dx\)</span>. M.&nbsp;Poincaré showed that, in the game of <em>rouge et noir</em>, for instance, where we have a number of compartments arranged in a circle coloured alternately black and white, if we can assume that <span class="math inline">\(\phi(x)\)</span>&nbsp;is a regular function, continuous and with continuous differential coefficients, then, whatever the particular form of the function, the probability of black is approximately equal to that of white.<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a></p>
+<p>Whether or not investigations on these lines prove to have a practical value, they have not, I think, any theoretical importance. If, as I maintain, the probability&nbsp;<span class="math inline">\(\phi(x)\)</span> is not necessarily numerical, it is not a generally justifiable assumption to take its continuity for granted. We have, in the particular example quoted, a number of alternatives, half of which lead to black and half to white; the assumption of continuity amounts to the assumption that for every white alternative there is a black alternative whose probability is very nearly equal to that of the white. Naturally in such a case we can get an approximately equal probability for the whites as a whole and for the blacks as a whole, without assuming equal probability for each alternative individually. But this fact has no bearing on the theoretical difficulties which we are discussing.</p>
+<p>M.&nbsp;Bertrand is so much impressed by the contradictions of geometrical probability that he wishes to exclude all examples in which the number of alternatives is <em>infinite</em>.<a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a> It will be argued in the sequel that something resembling this is true. The discussion of this question will be resumed in <a href="#s21">§§&nbsp;21</a>–25.</p>
+<p><span id="s9" class="paranum"><strong>9.</strong></span> There is yet another group of cases, distinct in character from those considered so far, in which the principle does not seem to provide us with unambiguous guidance. The typical example is that of an urn containing black and white balls in an <span id="pg50" class="pagenum">50</span> unknown proportion.<a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a> The Principle of Indifference can be claimed to support the most usual hypothesis, namely, that all possible numerical <em>ratios</em> of black and white are equally probable. But we might equally well assume that all possible <em>constitutions</em><a href="#fn16" class="footnote-ref" id="fnref16" role="doc-noteref"><sup>16</sup></a> of the system of balls are equally probable, so that each individual ball is assumed equally likely to be black or white. It would follow from this that an approximately equal number of black and white balls is more probable than a large excess of one colour. On this hypothesis, moreover, the drawing of one ball and the resulting knowledge of its colour leaves unaltered the probabilities of the various possible constitutions of the rest of the bag; whereas on the first hypothesis knowledge of the colour of one ball, drawn and not replaced, manifestly alters the probability of the colour of the next ball to be drawn. Either of these hypotheses seems to satisfy the Principle of Indifference, and a believer in the absolute validity of the principle will doubtless adopt that one which enters his mind first.<a href="#fn17" class="footnote-ref" id="fnref17" role="doc-noteref"><sup>17</sup></a></p>
+<p>The same point is very clearly illustrated by an example which I take from Von Kries. Two cards, chosen from different packs, are placed face downwards on the table; one is taken up and found to be of a black suit: what is the chance that the other is black also? One would naturally reply that the chance is even. But this is based on the supposition, relatively unpopular with writers on the subject, that every ‘constitution’ is equally probable, <em>i.e.</em>&nbsp;that each individual card is as likely to be black as red. If we prefer this assumption, we must relinquish <span id="pg51" class="pagenum">51</span> the text-book theory that the drawing of a black ball from an urn, containing black and white balls in unknown proportions, affects our knowledge as to the proportion of black and white amongst the remaining balls.</p>
+<p>The alternative—or text-book—theory assumes that there are three equal possibilities—one of each colour, both black, both red. If both cards are black, we are twice as likely to turn up a black card than if only one is black. <em>After</em> we have turned up a black, the probability that the other is black is, therefore, twice as great as the probability that it is red. The chance of the second’s being black is therefore&nbsp;<span class="math inline">\(\frac{2}{3}\)</span>.<a href="#fn18" class="footnote-ref" id="fnref18" role="doc-noteref"><sup>18</sup></a> The Principle of Indifference has nothing to say against either solution. Until some further criterion has been proposed we seem compelled to agree with Poincaré that a preference for either hypothesis is wholly arbitrary.</p>
+<p><span id="s10" class="paranum"><strong>10.</strong></span> Such, then, are the kinds of result to which an unguarded use of the Principle of Indifference may lead us. The difficulties, to which attention has been drawn, have been noticed before; but the discredit has not been emphatically thrown on the original source of error. Yet the principle certainly remains as a <em>negative</em> criterion; two propositions cannot be equally probable, so long as there <em>is</em> any ground for discriminating between them. The principle is a necessary, but not, as it seems, a sufficient condition.</p>
+<p>The enunciation of some sufficient rule is certainly essential if we are to make any progress in the subject. But the difficulty of discovering a correct principle is considerable. This difficulty is partly responsible, I think, for the doubts which philosophers and many others have often felt regarding any practical application of the Calculus. Many candid persons, when confronted with the results of Probability, feel a strong sense of the uncertainty of the logical basis upon which it seems to rest. It is difficult to find an intelligible account of the meaning of ‘probability,’ or of how we are ever to determine the probability of any particular proposition; and yet treatises on the subject profess to arrive at complicated results of the greatest precision and the most profound practical importance.</p>
+<p>The incautious methods and exaggerated claims of the school of Laplace have undoubtedly contributed towards the existence of these sentiments. But the general scepticism, which I believe <span id="pg52" class="pagenum">52</span> to be much more widely spread than the literature of the subject admits, is more fundamental. In this matter Hume need not have felt “affrighted and confounded with that forelorn solitude, in which I am placed in my philosophy,” or have fancied himself “some strange uncouth monster, who not being able to mingle and unite in society, has been expell’d all human commerce, and left utterly abandon’d and disconsolate.” In his views on probability, he stands for the plain man against the sophisms and ingenuities of “metaphysicians, logicians, mathematicians, and even theologians.”</p>
+<p>Yet such scepticism goes too far. The judgments of probability, upon which we depend for almost all our beliefs in matters of experience, undoubtedly depend on a strong psychological propensity in us to consider objects in a particular light. But this is no ground for supposing that they are nothing more than “lively imaginations.” The same is true of the judgments in virtue of which we assent to other logical arguments; and yet in such cases we believe that there may be present some element of objective validity, transcending the psychological impulsion, with which primarily we are presented. So also in the case of probability, we may believe that our judgments can penetrate into the real world, even though their credentials are subjective.</p>
+<p><span id="s11" class="paranum"><strong>11.</strong></span> We must now inquire how far it is possible to rehabilitate the Principle of Indifference or find a substitute for it. There are several distinct difficulties which need attention in a discussion of the problems raised in the preceding paragraphs. Our first object must be to make the Principle itself more precise by disclosing how far its application is mechanical and how far it involves an appeal to logical intuition.</p>
+<p><span id="s12" class="paranum"><strong>12.</strong></span> Without compromising the objective character of relations of probability, we must nevertheless admit that there is little likelihood of our discovering a method of recognising particular probabilities, without any assistance whatever from intuition or direct judgment. Inasmuch as it is always assumed that we can sometimes judge directly that a conclusion <em>follows from</em> a premiss, it is no great extension of this assumption to suppose that we can sometimes recognise that a conclusion <em>partially follows from</em>, or stands in a relation of probability to, a premiss. Moreover, the failure to explain or define ‘probability’ in terms of other logical notions, creates a presumption that particular relations <span id="pg53" class="pagenum">53</span> of probability must be, in the first instance, directly recognised as such, and cannot be evolved by rule out of <em>data</em> which themselves contain no statements of probability.</p>
+<p>On the other hand, although we cannot exclude every element of direct judgment, these judgments may be limited and controlled, perhaps, by logical rules and principles which possess a general application. While we may possess a faculty of direct recognition of many relations of probability, as in the case of many other logical relations, yet some may be much more easily recognisable than others. The object of a logical system of probability is to enable us to know the relations, which cannot be easily perceived, by means of other relations which we can recognise more distinctly—to convert, in fact, vague knowledge into more distinct knowledge.<a href="#fn19" class="footnote-ref" id="fnref19" role="doc-noteref"><sup>19</sup></a></p>
+<p><span id="s13" class="paranum"><strong>13.</strong></span> Let us seek to distinguish between the element of direct judgment and the element of mechanical rule in the Principle of Indifference. The enunciation of this principle, as it is ordinarily expressed, cloaks, but does not avoid, the former element. It is in part a formula and in part an appeal to direct inspection; but in addition to the obscurity and ambiguity of the formula, the appeal to intuition is not as explicit as it should be. The principle states that ‘there must be no known reason for preferring one of a set of alternatives to any other.’ What does this mean? What are ‘reasons,’ and how are we to know whether they do or do not justify us in preferring one alternative to another? I do not know any discussion of Probability in which this question has been so much as asked. If, for example, we are considering the probability of drawing a black ball from an urn containing balls which are <span id="pg54" class="pagenum">54</span> black and white, we assume that the difference of <em>colour</em> between the balls is not a reason for preferring either alternative. But how do we know this, unless by a judgment that, on the evidence in hand, our knowledge of the colours of the balls is <em>irrelevant</em> to the probability in question? We know of <em>some</em> respects in which the alternatives differ; but we judge that a knowledge of <em>these</em> differences is not relevant. If, on the other hand, we were taking the balls out of the urn with a magnet, and knew that the black balls were of iron and the white of tin, we might regard the fact, that a ball was iron and not tin, as very important in determining the probability of its being drawn. Before, then, we can begin to apply the Principle of Indifference, we must have made a number of direct judgments to the effect that the probabilities under consideration are unaffected by the inclusion in the evidence of certain particular details. We have no right to say of any known difference between the two alternatives that it is ‘no reason’ for preferring one of them, unless we have judged that a knowledge of this difference is irrelevant to the probability in question.</p>
+<p><span id="s14" class="paranum"><strong>14.</strong></span> A brief digression is now necessary, in order to introduce some new terms. There are in general two principal types of probabilities, the magnitudes of which we seek to compare,—those in which the evidence is the same and the conclusions different, and those in which the evidence is different but the conclusion the same. Other types of comparison may be required, but these two are by far the commonest. In the first we compare the likelihood of two conclusions on given evidence; in the second we consider what difference a change of evidence makes to the likelihood of a given conclusion. In symbolic language we may wish to compare <span class="math inline">\(x/h\)</span>&nbsp;with&nbsp;<span class="math inline">\(y/h\)</span>, or <span class="math inline">\(x/h\)</span>&nbsp;with&nbsp;<span class="math inline">\(x/h_1h\)</span>. We may call the first type judgments of <em>preference</em>, or, when there is equality between <span class="math inline">\(x/h\)</span>&nbsp;and&nbsp;<span class="math inline">\(y/h\)</span>, of <em>indifference</em>; and the second type we may call judgments of <em>relevance</em>, or, when there is equality between <span class="math inline">\(x/h\)</span>&nbsp;and&nbsp;<span class="math inline">\(x/h_1h\)</span>, of <em>irrelevance</em>. In the first we consider whether or not <span class="math inline">\(x\)</span>&nbsp;is to be preferred to&nbsp;<span class="math inline">\(y\)</span> on evidence&nbsp;<span class="math inline">\(h\)</span>; in the second we consider whether the addition of&nbsp;<span class="math inline">\(h_1\)</span> to evidence&nbsp;<span class="math inline">\(h\)</span> is relevant to&nbsp;<span class="math inline">\(x\)</span>.</p>
+<p>The Principle of Indifference endeavours to formulate a rule which will justify judgments of <em>indifference</em>. But the rule that there must be no ground for preferring one alternative to another, <span id="pg55" class="pagenum">55</span> involves, if it is to be a guiding rule at all, and not a <em>petitio principii</em>, an appeal to judgments of <em>irrelevance</em>.</p>
+<p>The simplest definition of Irrelevance is as follows: <span class="math inline">\(h_1\)</span>&nbsp;is irrelevant to&nbsp;<span class="math inline">\(x\)</span> on evidence&nbsp;<span class="math inline">\(h\)</span>, if the probability of&nbsp;<span class="math inline">\(x\)</span> on evidence&nbsp;<span class="math inline">\(hh_1\)</span> is the same as its probability on evidence&nbsp;<span class="math inline">\(h\)</span>.<a href="#fn20" class="footnote-ref" id="fnref20" role="doc-noteref"><sup>20</sup></a> But for a reason which will appear in <a href="./ch06.html">Chapter&nbsp;VI</a>., a stricter and more complicated definition, as follows, is theoretically preferable: <span class="math inline">\(h_1\)</span>&nbsp;is irrelevant to&nbsp;<span class="math inline">\(x\)</span> on evidence&nbsp;<span class="math inline">\(h\)</span>, if there is no proposition, inferrible from&nbsp;<span class="math inline">\(h_1h\)</span> but not from&nbsp;<span class="math inline">\(h\)</span>, such that its addition to evidence&nbsp;<span class="math inline">\(h\)</span> affects the probability of&nbsp;<span class="math inline">\(x\)</span>.<a href="#fn21" class="footnote-ref" id="fnref21" role="doc-noteref"><sup>21</sup></a> Any proposition which is irrelevant in the strict sense is, of course, also irrelevant in the simpler sense; but if we were to adopt the simpler definition, it would sometimes occur that a part of evidence would be relevant, which taken as a whole was irrelevant. The more elaborate definition by avoiding this proves in the sequel more convenient. If the condition <span class="math inline">\(x/h_1h = x/h\)</span> alone is satisfied, we may say that the evidence&nbsp;<span class="math inline">\(h_1\)</span> is ‘irrelevant as a whole.’<a href="#fn22" class="footnote-ref" id="fnref22" role="doc-noteref"><sup>22</sup></a></p>
+<p>It will be convenient to define also two other phrases. <span class="math inline">\(h_1\)</span>&nbsp;and&nbsp;<span class="math inline">\(h_2\)</span> are independent and complementary parts of the evidence, if between them they make up&nbsp;<span class="math inline">\(h\)</span> and neither can be inferred from the other. If <span class="math inline">\(x\)</span>&nbsp;is the conclusion, and <span class="math inline">\(h_1\)</span>&nbsp;and&nbsp;<span class="math inline">\(h_2\)</span> are independent and complementary parts of the evidence, then <span class="math inline">\(h_1\)</span>&nbsp;is relevant if the addition of it to&nbsp;<span class="math inline">\(h_2\)</span> affects the probability of&nbsp;<span class="math inline">\(x\)</span>.<a href="#fn23" class="footnote-ref" id="fnref23" role="doc-noteref"><sup>23</sup></a></p>
+<p>Some propositions regarding irrelevance will be proved in Part&nbsp;II. If <span class="math inline">\(\bar h_1\)</span>&nbsp;is the contradictory of&nbsp;<span class="math inline">\(h_1\)</span> and <span class="math inline">\(x/h_1h=x/h\)</span>, then <span class="math inline">\(x/\bar h_1h = x/h\)</span>. Thus the contradictory of irrelevant evidence is also irrelevant. Also, if <span class="math inline">\(x/yh = x/h\)</span>, it follows that <span class="math inline">\(y/xh = y/h\)</span>. Hence if, on initial evidence&nbsp;<span class="math inline">\(h\)</span>, <span class="math inline">\(y\)</span>&nbsp;is irrelevant to&nbsp;<span class="math inline">\(x\)</span>, then, on the same initial evidence, <span class="math inline">\(x\)</span>&nbsp;is irrelevant to&nbsp;<span class="math inline">\(y\)</span>, <em>i.e.</em>&nbsp;if in a given state of knowledge one occurrence has no bearing on another then equally the second has no bearing on the first.</p>
+<p><span id="s15" class="paranum"><strong>15.</strong></span> This distinction enables us to formulate the Principle of Indifference at any rate more precisely. There must be no <em>relevant</em> evidence relating to one alternative, unless there is <em>corresponding</em> evidence relating to the other; our relevant <span id="pg56" class="pagenum">56</span> evidence, that is to say, must be symmetrical with regard to the alternatives, and must be applicable to each in the same manner. This is the rule at which the Principle of Indifference somewhat obscurely aims. We must first determine what parts of our evidence are relevant on the whole by a series of judgments of relevance, not easily reduced to rule, of the type described above. If this relevant evidence is <em>of the same form</em> for both alternatives, then the Principle authorises a judgment of indifference.</p>
+<p><span id="s16" class="paranum"><strong>16.</strong></span> This rule can be expressed more precisely in symbolic language. Let us assume, to begin with, that the alternative conclusions are expressible in the forms <span class="math inline">\(\phi(a)\)</span>&nbsp;and&nbsp;<span class="math inline">\(\phi(b)\)</span>, where <span class="math inline">\(\phi(x)\)</span>&nbsp;is a propositional function.<a href="#fn24" class="footnote-ref" id="fnref24" role="doc-noteref"><sup>24</sup></a> The difference between them, that is to say, can be represented in terms of a single variable.</p>
+<p>The Principle of Indifference is applicable to the alternatives <span class="math inline">\(\phi(a)\)</span>&nbsp;and&nbsp;<span class="math inline">\(\phi(b)\)</span>, when the evidence&nbsp;<span class="math inline">\(h\)</span> is so constituted that, if <span class="math inline">\(f(a)\)</span>&nbsp;is an independent part of&nbsp;<span class="math inline">\(h\)</span> (see <a href="#s14">§&nbsp;14</a>) which is relevant to&nbsp;<span class="math inline">\(\phi(a)\)</span>, and does not contain any independent parts which are irrelevant to&nbsp;<span class="math inline">\(\phi(a)\)</span>, then <span class="math inline">\(h\)</span>&nbsp;includes&nbsp;<span class="math inline">\(f(b)\)</span> also.</p>
+<p>The rule can be extended by successive steps to cases in which we have more than one variable. We can, if the necessary conditions are fulfilled, successively compare the probabilities of <span class="math inline">\(\phi(a_1a_2)\)</span>&nbsp;and&nbsp;<span class="math inline">\(\phi(b_1a_2)\)</span>, and of <span class="math inline">\(\phi(b_1a_2)\)</span>&nbsp;and&nbsp;<span class="math inline">\(\phi(b_1b_2)\)</span> and establish equality between <span class="math inline">\(\phi(a_1a_2)\)</span>&nbsp;and&nbsp;<span class="math inline">\(\phi(b_1b_2)\)</span>.</p>
+<p>This elucidation is suited to most of the cases to which the Principle of Indifference is ordinarily applied. Thus in the favourite examples in which balls are drawn from urns, we can infer from our evidence no relevant proposition about white balls, such that we cannot infer a corresponding proposition about black balls. Most of the examples, to which the mathematical theory of chances has been applied, and which depend upon the Principle of Indifference, can be arranged, I think, in the forms which the rule requires as formulated above.</p>
+<p><span id="s17" class="paranum"><strong>17.</strong></span> We can now clear up the difficulties which arose over the group of cases dealt with in <a href="#s9">§&nbsp;9</a>, the typical example of which was the problem of the urn containing black and white balls in an unknown proportion. This more precise enunciation of the Principle enables us to show that of the two solutions the equiprobability of each ‘constitution’ is alone legitimate, and the <span id="pg57" class="pagenum">57</span> equiprobability of each numerical ratio erroneous. Let us write the alternative ‘The proportion of black balls is&nbsp;<span class="math inline">\(x\)</span>’ <span class="math inline">\(\equiv\phi(x)\)</span>, and the datum ‘There are <span class="math inline">\(n\)</span>&nbsp;balls in the bag, with regard to none of which it is known whether they are black or white’&nbsp;<span class="math inline">\(\equiv h\)</span>. On the ‘ratio’ hypothesis it is argued that the Principle of Indifference justifies the judgment of indifference, <span class="math inline">\(\phi(x)/h=
+\phi(y)/h\)</span>. In order that this may be valid, it must be possible to state the relevant evidence in the form <span class="math inline">\(f(x)\,f(y)\)</span>. But this is not the case. If <span class="math inline">\(x=\frac{1}{2}\)</span> and&nbsp;<span class="math inline">\(y=\frac{1}{4}\)</span>, we have relevant knowledge about the way in which a proportion of black balls of one half can arise, which is not identical with our knowledge of the way in which a proportion of one quarter can arise. If there are four balls, <span class="math inline">\(A\)</span>,&nbsp;<span class="math inline">\(B\)</span>, <span class="math inline">\(C\)</span>,&nbsp;<span class="math inline">\(D\)</span>, one half are black, if <span class="math inline">\(A\)</span>,&nbsp;<span class="math inline">\(B\)</span> or <span class="math inline">\(A\)</span>,&nbsp;<span class="math inline">\(C\)</span> or <span class="math inline">\(A\)</span>,&nbsp;<span class="math inline">\(D\)</span> or <span class="math inline">\(B\)</span>,&nbsp;<span class="math inline">\(C\)</span> or <span class="math inline">\(B\)</span>,&nbsp;<span class="math inline">\(D\)</span> or <span class="math inline">\(C\)</span>,&nbsp;<span class="math inline">\(D\)</span> are black; and one quarter are black, if <span class="math inline">\(A\)</span>&nbsp;or <span class="math inline">\(B\)</span> or <span class="math inline">\(C\)</span> or&nbsp;<span class="math inline">\(D\)</span> are black. These propositions are not identical in form, and only by a false judgment of irrelevance can we ignore them. On the ‘constitution’ hypothesis, however, where <span class="math inline">\(A\)</span>,&nbsp;<span class="math inline">\(B\)</span> black and <span class="math inline">\(A\)</span>,&nbsp;<span class="math inline">\(C\)</span> black are treated as distinct alternatives, this want of symmetry in our relevant evidence cannot arise.</p>
+<p><span id="s18" class="paranum"><strong>18.</strong></span> We can also deal with the point which was illustrated by the difficulty raised in <a href="#s4">§&nbsp;4</a>. We considered there the probabilities of&nbsp;<span class="math inline">\(a\)</span> and its contradictory&nbsp;<span class="math inline">\(\bar a\)</span> when there is no external evidence relevant to either. What exactly do we mean by saying that there is <em>no</em> relevant evidence? Is the addition of the word <em>external</em> significant? If <span class="math inline">\(a\)</span>&nbsp;represents a particular proposition, we must know something about it, namely, its <em>meaning</em>. May not the apprehension of its meaning afford us some relevant evidence? If so, such evidence must not be excluded. If, then, we say that there is <em>no</em> relevant evidence, we must mean no evidence beyond what arises from the mere apprehension of the meaning of the symbol&nbsp;<span class="math inline">\(a\)</span>. If we attach <em>no</em> meaning to the symbol, it is useless to discuss the value of the probability; for the probability, which belongs to a proposition as an object of knowledge, not as a form of words, cannot in such a case exist.</p>
+<p>What exactly does the symbol&nbsp;<span class="math inline">\(a\)</span> stand for in the above? Does it stand for any proposition of which we know no more than that it is a proposition? Or does it stand for a particular proposition which we understand but of which we know no more than is involved in understanding it? In the former case we <span id="pg58" class="pagenum">58</span> cannot extend our result to a proposition of which we know even the meaning; for we should then know <em>more</em> than that it is a proposition; and in the latter case we cannot say what the probability of&nbsp;<span class="math inline">\(a\)</span> is as compared with that of its contradictory, until we know <em>what particular proposition</em> it stands for; for, as we have seen, the proposition itself may supply relevant evidence.</p>
+<p>This suggests that a source of much confusion may lie in the<span id="ref-58"></span> use of symbols and the notion of variables in probability. In the logic of implication, which deals not with probability but with truth, what is true of a variable must be equally true of all instances of the variable. In Probability, on the other hand, we must be on our guard wherever a variable occurs. In Implication we may conclude that <span class="math inline">\(\psi\)</span>&nbsp;is true of anything of which <span class="math inline">\(\phi\)</span>&nbsp;is true. In Probability we may conclude no more than that <span class="math inline">\(\psi\)</span>&nbsp;is probable of anything of which we <em>only</em> know that <span class="math inline">\(\phi\)</span>&nbsp;is true of it. If <span class="math inline">\(x\)</span>&nbsp;stands for anything of which <span class="math inline">\(\phi(x)\)</span>&nbsp;is true, as soon as we substitute in probability any particular value, whose meaning we know, for&nbsp;<span class="math inline">\(x\)</span>, the value of the probability may be affected; for knowledge, which was irrelevant before, may now become relevant. Take the following example: Does <span class="math inline">\(\phi(a)/\psi(a)=
+\phi(b)/\psi(b)\)</span>? That is to say, is the probability of <span class="math inline">\(\phi\)</span>’s&nbsp;being true of&nbsp;<span class="math inline">\(a\)</span>, given only that <span class="math inline">\(\psi\)</span>&nbsp;is true of&nbsp;<span class="math inline">\(a\)</span>, equal to the probability of <span class="math inline">\(\phi\)</span>’s&nbsp;being true of&nbsp;<span class="math inline">\(b\)</span>, given only that <span class="math inline">\(\psi\)</span>&nbsp;is true of&nbsp;<span class="math inline">\(b\)</span>? If this simply means that the probability of an object’s satisfying&nbsp;<span class="math inline">\(\phi\)</span> about which nothing is known except that it satisfies&nbsp;<span class="math inline">\(\psi\)</span> is equal to ditto ditto, the equation is an identity. For in this case <span class="math inline">\(\phi(a)/\psi(a)\)</span> <em>means</em> the same as&nbsp;<span class="math inline">\(\phi(b)/\psi(b)\)</span>, <em>i.e.</em>&nbsp;we know <em>nothing</em> about <span class="math inline">\(x\)</span>&nbsp;and&nbsp;<span class="math inline">\(y\)</span> except that they satisfy&nbsp;<span class="math inline">\(\psi\)</span>, and there is nothing whatever by which we can distinguish <span class="math inline">\(a\)</span>&nbsp;from&nbsp;<span class="math inline">\(b\)</span>. But if <span class="math inline">\(a\)</span>&nbsp;and&nbsp;<span class="math inline">\(b\)</span> represent specific entities, which we can distinguish, then the equality does not necessarily hold. If, for instance, <span class="math inline">\(\phi(x)\)</span>&nbsp;stands for ‘<span class="math inline">\(x\)</span>&nbsp;is Socrates,’ then it is plainly false that <span class="math inline">\(\phi(a)/\psi(a)=\phi(b)/\psi(b)\)</span>, where <span class="math inline">\(a\)</span>&nbsp;stands for Socrates and <span class="math inline">\(b\)</span>&nbsp;does not.</p>
+<p><span id="s19" class="paranum"><strong>19.</strong></span> Bearing this danger in mind, we can now give further precision to the enunciation of the Principle of Indifference given in <a href="#s16">§&nbsp;16</a>. Our knowledge of the meaning of <span class="math inline">\(a\)</span> must be taken account of <em>so far as it is relevant</em>; and the Principle is only satisfied if we have corresponding knowledge about the meaning of&nbsp;<span class="math inline">\(b\)</span>. Thus <span class="math inline">\(\phi(a)/h=\phi(b)/h\)</span> may be true for one pair of values <span class="math inline">\(a\)</span>,&nbsp;<span class="math inline">\(b\)</span>, and not true for another pair of values <span class="math inline">\(a'\)</span>,&nbsp;<span class="math inline">\(b'\)</span>.</p>
+<p><span id="pg59" class="pagenum">59</span> This makes it possible to explain in part the contradiction discussed in <a href="#s4">§&nbsp;4</a>. Even if it were true that the probability of&nbsp;<span class="math inline">\(a\)</span> is&nbsp;<span class="math inline">\(\frac{1}{2}\)</span>, when we know nothing except that <span class="math inline">\(a\)</span>&nbsp;is a proposition, it does not follow that the probability of ‘This book is red’ is&nbsp;<span class="math inline">\(\frac{1}{2}\)</span>, when we know the meanings of ‘book’ and ‘red,’ even if we know no more than this. Knowledge arising directly out of acquaintance with the meaning of ‘red’ may be sufficient to enable us to infer that ‘red’ and ‘not-red’ are not satisfactory alternatives to which to apply the Principle of Indifference. How this may come about will be discussed in <a href="#s20">§§&nbsp;20</a>,&nbsp;21.</p>
+<p>But the contradictions are not yet really solved; for some of the difficulties discussed in <a href="#s4">§&nbsp;4</a> can arise even when we know no more of <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> than that they are <em>different</em> propositions. In fact, although we have now stated more clearly than before how the Principle should be enunciated, it is not yet possible to explain or to avoid all the contradictions to which it led us in <a href="#s4">§§&nbsp;4</a> to&nbsp;7. For this purpose we must proceed to a further qualification.</p>
+<p><span id="s20" class="paranum"><strong>20.</strong></span> The examples, in which the Principle of Indifference broke down, had a great deal in common. We broke up the field of possibility, as we may term it, into a number of areas by a series of disjunctive judgments. But the alternative areas were not <em>ultimate</em>. They were capable of further subdivision into other areas <em>similar in kind</em> to the former. The paradoxes and contradictions arose, in each case, when the alternatives, which the Principle of Indifference treated as equivalent, actually contained or might contain a different or an indefinite number of more elementary units.</p>
+<p>In the type of cases in which the Principle of Indifference seemed to permit the assertion that, in the absence of relevant evidence, a proposition is as likely as its contradictory, its contradictory is not an ultimate and indivisible alternative (in the sense to be explained in <a href="#s21">§&nbsp;21</a> below), even if the proposition itself satisfies this condition. For its contradictory can be disjunctively resolved into an indefinite number of sets of contraries to the proposition. It was out of this that our difficulties first arose. ‘This book is not red’ includes amongst others the alternatives ‘This book is black’ and ‘This book is blue.’ It is not, therefore, an ultimate alternative.</p>
+<p>In the same way the contradiction of <a href="#s5">§&nbsp;5</a> arose out of the possibility of splitting the alternatives ‘He inhabits the British <span id="pg60" class="pagenum">60</span> Isles’ into the sub-alternatives ‘He inhabits Ireland or he inhabits Great Britain.’ And in the third type of case, to which the example of specific volume and density belongs, the alternative ‘<span class="math inline">\(v\)</span>&nbsp;lies in the interval <span class="math inline">\(1\)</span>&nbsp;to&nbsp;<span class="math inline">\(2\)</span>’ can be broken up into the sub-alternatives ‘<span class="math inline">\(v\)</span>&nbsp;lies in the interval <span class="math inline">\(1\)</span>&nbsp;to&nbsp;<span class="math inline">\(1\frac{1}{2}\)</span> or <span class="math inline">\(1\frac{1}{2}\)</span>&nbsp;to&nbsp;<span class="math inline">\(2\)</span>.’</p>
+<p><span id="s21" class="paranum"><strong>21.</strong></span> This, then, seems to point the way to the qualification of which we are in search. We must enunciate some formal rule which will exclude those cases, in which one of the alternatives involved is itself a disjunction of sub-alternatives <em>of the same form</em>. For this purpose the following condition is proposed.</p>
+<p>Let the alternatives, the equiprobability of which we seek to establish by means of the Principle of Indifference, be <span class="math inline">\(\phi(a_1)\)</span>, <span class="math inline">\(\phi(a_2) \ldots \phi(a_r)\)</span>,<a href="#fn25" class="footnote-ref" id="fnref25" role="doc-noteref"><sup>25</sup></a> and let the evidence be&nbsp;<span class="math inline">\(h\)</span>. Then it is a necessary condition for the application of the principle, that these should be, relatively to the evidence, indivisible alternatives of the form&nbsp;<span class="math inline">\(\phi(x)\)</span>. We may define a divisible alternative in the following manner:</p>
+<p>An alternative <span class="math inline">\(\phi(a_r)\)</span> is <em>divisible</em> if <span class="math display">\[\begin{align*}
+\text{(i.)}\quad   &amp; [\phi(a_r)\equiv\phi(a_{r'})+\phi(a_{r''})]/h=1,\\
+\text{(ii.)}\quad  &amp; \phi(a_{r'})\cdot  \phi(a_{r''})/h=0,\\
+\text{(iii.)}\quad &amp; \phi(a_{r'})/h\neq 0 \quad \text{and} \quad \phi(a_{r''})/h \neq 0
+\end{align*}\]</span></p>
+<p>The condition that the sub-alternatives must be <em>of the same form</em> as the original alternatives, <em>i.e.</em>&nbsp;expressible by means of the same propositional function&nbsp;<span class="math inline">\(\phi(x)\)</span>, deserves attention. It might be the case that the original alternatives had nothing substantial in common; <em>i.e.</em>&nbsp;<span class="math inline">\(\phi(x)\equiv (x=x)\)</span> is the only propositional function common to all of them, the alternatives being <span class="math inline">\(a_1\)</span>, <span class="math inline">\(a_2,\ldots, a_r\)</span>. In these circumstances the condition in question cannot be satisfied. For the proposition&nbsp;<span class="math inline">\(a_r\)</span> can always be resolved into the disjunction <span class="math inline">\(a_rb+a_r\bar b\)</span>, where <span class="math inline">\(b\)</span>&nbsp;is any proposition and <span class="math inline">\(\bar b\)</span>&nbsp;its contradictory. If, on the other hand, the alternatives which we are comparing can be expressed in the forms <span class="math inline">\(\phi(a_1)\)</span>&nbsp;and&nbsp;<span class="math inline">\(\phi(a_2)\)</span>, where the function&nbsp;<span class="math inline">\(\phi(x)\)</span> is distinct from&nbsp;<span class="math inline">\(x\)</span>, it is not necessarily the case that either of these can be resolved into a disjunctive combination of terms which can be expressed in their turn in the same form.</p>
+<p>Dispensing with symbolism, we can express these conditions as follows: Our knowledge must not enable us to split up the <span id="pg61" class="pagenum">61</span> alternative&nbsp;<span class="math inline">\(\phi(a_r)\)</span> into a disjunction of two sub-alternatives, (i.)&nbsp;which are themselves expressible in the same form&nbsp;<span class="math inline">\(\phi\)</span>, (ii.)&nbsp;which are mutually exclusive, and (iii.)&nbsp;which, on the evidence, are possible.</p>
+<p>In short, the Principle of Indifference is not applicable to a pair of alternatives, if we know that either of them is capable of being further split up into a pair of possible but incompatible alternatives of the same form as the original pair.</p>
+<p><span id="s22" class="paranum"><strong>22.</strong></span> This rule commends itself to common sense. If we know that the two alternatives are compounded of a different number or of an indefinite number of sub-alternatives which are in other respects similar, so far as our evidence goes to the original alternatives, then this is a relevant fact of which we must take account. And as it affects the two alternatives in differing and unsymmetrical ways, it breaks down the fundamental condition for the valid application of the Principle of Indifference.</p>
+<p>Neither this consideration nor that discussed in <a href="#s18">§§&nbsp;18</a> and&nbsp;19 substantially modify the Principle of Indifference as enunciated in <a href="#s16">§&nbsp;16</a>. They have only served to make explicit what was always implicit in the Principle, by explaining the manner in which our knowledge of the <em>form and meaning</em> of the alternatives may be a relevant part of the evidence. The apparent contradictions arose from paying attention to what we may term the <em>extraneous</em> evidence only, to the neglect of such part of the evidence as bore upon the form and meaning of the alternatives.</p>
+<p><span id="s23" class="paranum"><strong>23.</strong></span> The application of this result to the examples cited in <a href="#s18">§&nbsp;18</a> is not difficult. It excludes the class of cases in which a proposition and its contradictory constitute the alternatives. For if <span class="math inline">\(b\)</span>&nbsp;is the proposition and <span class="math inline">\(\bar b\)</span>&nbsp;its contradictory, we cannot find a propositional function&nbsp;<span class="math inline">\(\phi(x)\)</span> which will satisfy the necessary conditions. It deals also with the type of contradiction which arose in considering the probability that an individual taken at random was an inhabitant of a given region. If, on the other hand, the term ‘country’ is so defined that one country cannot include two countries, then an individual is, relatively to suitable hypotheses, as likely to be an inhabitant of one as of another. For the function&nbsp;<span class="math inline">\(\phi(x)\)</span>, where <span class="math inline">\(\phi(x)\equiv\)</span> ‘the individual is an inhabitant of country&nbsp;<span class="math inline">\(x\)</span>,’ satisfies the conditions. And it deals with the example of ranges of specific volume and specific density, <span id="pg62" class="pagenum">62</span> because there is no range which does not contain within itself two similar ranges. As there are in this case no definite units by which we can define <em>equal</em> ranges, the device, which will be referred to in <a href="#s25">§&nbsp;25</a> for dealing with geometrical probabilities, is not available.</p>
+<p><span id="s24" class="paranum"><strong>24.</strong></span> It is worth while to add that the qualification of <a href="#s21">§&nbsp;21</a> is fatal to the practical utility of the Principle of Indifference in those cases only in which it is possible to find <em>no</em> ultimate alternatives which satisfy the conditions. For if the original alternatives each comprise a definite number of indivisible and indifferent sub-alternatives, we can compute their probabilities. It is often the case, however, that we cannot by any process of finite subdivision arrive at indivisible sub-alternatives, or that, if we can, they are not on the evidence indifferent. In the examples given above, for instance, where <span class="math inline">\(\phi(x)\equiv x\)</span>, or where <span class="math inline">\(x\)</span> is a part of unspecified magnitude in a continuum, there are <em>no</em> indivisible sub-alternatives. The first type comprises all cases, amongst others, in which we weigh the probabilities of a proposition and its contradictory; and the second includes a great number of cases in which physical or geometrical quantities are involved.</p>
+<p><span id="s25" class="paranum"><strong>25.</strong></span> We can now return to the numerous paradoxes which arise in the study of geometrical probability (see <a href="#s7">§§&nbsp;7</a>,&nbsp;8). The qualification of <a href="#s21">§&nbsp;21</a> enables us, I think, to discover the source of the confusion. Our alternatives in these problems relate to certain areas or segments or arcs, and however small the elements are which we adopt as our alternatives, they are made up of yet smaller elements which would also serve as alternatives. Our rule, therefore, is not satisfied, and, as long as we enunciate them in this shape, we cannot employ the Principle of Indifference. But it is easy in most cases to discover another set of alternatives which do satisfy the condition, and which will often serve our purpose equally well. Suppose, for instance, that a point lies on a line of length&nbsp;<span class="math inline">\(m.l.\)</span>, we may write the alternative ‘the interval of length&nbsp;<span class="math inline">\(l\)</span> on which the point lies is the <span class="math inline">\(x\)</span>th&nbsp;interval of that length as we move along the line from left to right’&nbsp;<span class="math inline">\(\equiv\phi(x)\)</span>; and the Principle of Indifference can then be applied safely to the <span class="math inline">\(m\)</span>&nbsp;alternatives <span class="math inline">\(\phi(1)\)</span>, <span class="math inline">\(\phi(2) \ldots \phi(m)\)</span>, the number&nbsp;<span class="math inline">\(m\)</span> increasing as the length&nbsp;<span class="math inline">\(l\)</span> of the intervals is diminished. There is no reason why <span class="math inline">\(l\)</span>&nbsp;should not be of any definite length however small.</p>
+<p>If we deal with the problems of geometrical probability in <span id="pg63" class="pagenum">63</span> this way, we shall avoid the contradictory conclusions, which arise from confusing together <em>distinct</em> elementary areas. In the problem, for instance, of the chord drawn at random in a circle, which is discussed in <a href="#s7">§&nbsp;7</a>, the chord is regarded, not as a one-dimensional line, but as the limit of an area, the shape of which is different in each of the variant solutions. In the first solution it is the limit of a triangle, the length of the base of which tends to zero; in the second solution it is the limit of a quadrilateral, two of the sides of which are parallel and at a distance apart which tends to zero; and in the third solution the area is defined by the limiting position of a central section of undefined shape. These distinct hypotheses lead inevitably to different results. If we were dealing with a strictly linear chord, the Principle of Indifference would yield us no result, as we could not enunciate the alternatives in the required form; and if the chord is an elementary area, we must know the shape of the area of which it is the limit. So long as we are careful to enunciate the alternatives in a form to which the Principle of Indifference can be applied unambiguously, we shall be prevented from confusing together distinct problems, and shall be able to reach conclusions in geometrical probability which are unambiguously valid.</p>
+<p>The substance of this explanation can be put in a slightly different way by saying that it is not a matter of indifference in these cases in what manner we proceed to the limit. We must assign the probabilities <em>before</em> proceeding to the limit, which we can do unambiguously. But if the problem in hand does not stop at small finite lengths, areas, or volumes, and we have to proceed to the limit, then the final result depends upon the shape in which the body approaches the limit. Mathematicians will recognise an analogy between this case and the determination of potential at points <em>within</em> a conductor. Its value depends upon the shape of the area which in the limit represents the point.</p>
+<p><span id="s26" class="paranum"><strong>26.</strong></span> The positive contributions of this chapter to the determination of valid judgments of equiprobability are two. In the first place we have stated the Principle of Indifference in a more accurate form, by displaying its necessary dependence upon judgments of relevance and so bringing out the hidden element of direct judgment or intuition, which it has always involved. It has been shown that the Principle lays down a rule by which <span id="pg64" class="pagenum">64</span> direct judgments of relevance and irrelevance can lead on to judgments of preference and indifference. In the second place, some types of consideration, which are in fact relevant, but which are in danger of being overlooked, have been brought into prominence. By this means it has been possible to avoid the various types of doubtful and contradictory conclusions to which the Principle seemed to lead, so long as we applied it without due qualification.</p>
+
+
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>Quoted by Mr.&nbsp;Bosanquet with reference to the Principle of Non-Sufficient Reason.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>See also <a href="./ch07.html">Chap.&nbsp;VII</a>.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Published in 1886. A brief account of Von Kries’s principal conclusions will be given on <a href="./ch07.html#ref-87">p.&nbsp;87</a>. A useful summary of his book will be found in a review by Meinong, published in the <em>Göttingische gelehrte Anzeigen</em> for 1890 (pp.&nbsp;56–75).<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Cf.&nbsp;(<em>e.g.</em>)&nbsp;the well-known passage in Jevons’s <em>Principles of Science</em>, vol.&nbsp;i.&nbsp;p.&nbsp;243, in which he assigns the probability&nbsp;<span class="math inline">\(\frac{1}{2}\)</span> to the proposition “A Platythliptic Coefficient is positive.” Jevons points out, by way of proof, that no other probability could reasonably be given. This, of course, involves the assumption that every proposition must have some numerical probability. Such a contention was first criticised, so far as I am aware, by Bishop Terrot in the <em>Edin.&nbsp;Phil.&nbsp;Trans.</em>&nbsp;for 1856. It was deliberately rejected by Boole in his last published work on probability: “It is a plain consequence,” he says (<em>Edin.&nbsp;Phil.&nbsp;Trans.</em>&nbsp;vol.&nbsp;xxi.&nbsp;p.&nbsp;624), “of the logical theory of probabilities, that the state of expectation which accompanies entire ignorance of an event is properly represented, not by the fraction&nbsp;<span class="math inline">\(\frac{1}{2}\)</span>, but by the indefinite form&nbsp;<span class="math inline">\(\frac{0}{0}\)</span>.” Jevons’s particular example, however, is also open to the objection that we do not even know the <em>meaning</em> of the subject of the proposition. Would he maintain that there is any sense in saying that for those who know no Arabic the probability of every statement expressed in Arabic is even? How far has he been influenced in the choice of his example by known characteristics of the predicate ‘positive’? Would he have assigned the probability&nbsp;<span class="math inline">\(\frac{1}{2}\)</span> to the proposition ‘A Platythliptic Coefficient is a perfect cube’? What about the proposition ‘A Platythliptic Coefficient is allogeneous’?<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p><span class="math inline">\(a/h\)</span> stands for ‘the probability of&nbsp;<span class="math inline">\(a\)</span> on hypothesis&nbsp;<span class="math inline">\(h\)</span>.’<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>This example raises a difficulty similar to that raised by Von Kries’s example of the meteor. Stumpf has propounded an invalid solution of Von Kries’s difficulty. Against the example proposed here, Stumpf’s solution has less plausibility than against Von Kries’s.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>This example is taken from Von Kries, <em>op.&nbsp;cit.</em> p.&nbsp;24. Von Kries does not seem to me to explain correctly how the contradiction arises.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>A. Nitsche (“Die Dimensionen der Wahrscheinlichkeit und die Evidenz der Ungewissheit,” <em>Vierteljahrsschr.&nbsp;f.&nbsp;wissensch. Philos.</em>&nbsp;vol.&nbsp;xvi.&nbsp;p.&nbsp;29, 1892), in criticising Von&nbsp;Kries, argues that the alternatives to which the principle must be applied are the smallest <em>physically</em> distinguishable intervals, and that the probability of the specific volume’s lying within a certain range of values turns on the <em>number</em> of such distinguishable intervals in the range. This procedure might conceivably provide the correct method of computation, but it does not therefore restore the credit of the Principle of Indifference. For it is argued, not that the results of applying the principle are always wrong, but that it does not lead unambiguously to the correct procedure. If we do not know the number of distinguishable intervals we have <em>no</em> reason for supposing that the specific volume lies between <span class="math inline">\(1\)</span>&nbsp;and&nbsp;<span class="math inline">\(2\)</span> rather than <span class="math inline">\(2\)</span>&nbsp;and&nbsp;<span class="math inline">\(3\)</span>, and the principle can therefore be applied as it has been applied above. And even if we do know the number and reckon intervals as equal which contain an equal number of ‘physically distinguishable’ parts, is it certain that this does not simply provide us with a new system of measurement, which has the same conventional basis as the methods of specific volume and specific density, and is no more the one correct measure than these are?<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>The best accounts of this subject are to be found in Czuber, <em>Geometrische Wahrscheinlichkeiten und Mittelwerte</em>; Czuber, <em>Wahrscheinlichkeitsrechnung</em>, vol.&nbsp;i.&nbsp;pp.&nbsp;75–109; Crofton, <em>Encycl.&nbsp;Brit.</em>&nbsp;(9th&nbsp;edit.), article ‘Probability’; Borel, <em>Eléments de la théorie des probabilités</em>, chaps.&nbsp;vi.–viii.; a few other references are given in the following pages, and a number of discussions of individual problems will be found in the mathematical volumes of the <em>Educational Times</em>. The interest of the subject is primarily mathematical, and no discussion of its principal problems will be attempted here.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>As Czuber points out (<em>Wahrscheinlichkeiterechnung</em>, vol.&nbsp;i.&nbsp;p.&nbsp;84), all problems, whether geometrical or arithmetical, which deal with a continuum and with non-enumerable aggregates, are commonly discussed under the name of ‘geometrical probability.’ See also Lämmel, <em>Untersuchungen</em>.<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p>Bertrand, <em>Calcul des probabilités</em>, p.&nbsp;5.<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p>See (<em>e.g.</em>)&nbsp;Borel, <em>Éléments de la théorie des probabilités</em>, p.&nbsp;85.<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p>Poincaré, <em>Calcul des probabilités</em>, pp.&nbsp;126 <em>et seq</em>.<a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn14"><p>Bertrand, <em>Calcul des probabilités</em>, p.&nbsp;4: “L’infini n’est pas un nombre; on ne doit pas, sans explication, l’introduire dans les raisonnements. La précision illusoire des mots pourrait faire naitre des contradictions. Choisir au hasard, entre un nombre infini de cas possibles, n’est pas une indication suffisante.”<a href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn15"><p>The difficulty in question was first pointed out by Boole, <em>Laws of Thought</em>, pp.&nbsp;369–370. After discussing the Law of Succession, Boole proceeds to show that “there are other hypotheses, as strictly involving the principle of the ‘equal distribution of knowledge or ignorance’ which would also conduct to conflicting results.” See also Von Kries, <em>op.&nbsp;cit.</em>&nbsp;pp.&nbsp;31–34,&nbsp;59, and Stumpf, <em>Über den Begriff der mathematischen Wahrscheinlichkeit</em>, Bavarian Academy, 1892, pp.&nbsp;64–68.<a href="#fnref15" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn16"><p>If <span class="math inline">\(A\)</span>&nbsp;and&nbsp;<span class="math inline">\(B\)</span> are two balls, <span class="math inline">\(A\)</span>&nbsp;white, <span class="math inline">\(B\)</span>&nbsp;black, and <span class="math inline">\(A\)</span>&nbsp;black, <span class="math inline">\(B\)</span>&nbsp;white, are different ‘constitutions.’ But if we consider different numerical ratios, these two cases are indistinguishable, and count as one only.<a href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn17"><p>C.&nbsp;S.&nbsp;Peirce in his <em>Theory of Probable Inference</em> (Johns Hopkins <em>Studies in Logic</em>), pp.&nbsp;172,&nbsp;173, argues that the ‘constitution’ hypothesis is alone valid, on the ground that, of the two hypotheses, only this one is consistent with itself. I agree with his conclusion, and shall give at the close of the chapter the fundamental considerations which lead to the rejection of the ‘ratio’ hypothesis. Stumpf points out that the probability of drawing a white ball is, in any case,&nbsp;<span class="math inline">\(\frac{1}{2}\)</span>. This is true; but the probability of a second white clearly depends upon which of the two hypotheses has been preferred. Nitsche (<em>loc.&nbsp;cit.</em>&nbsp;p.&nbsp;31) seems to miss the point of the difficulty in the same way.<a href="#fnref17" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn18"><p>This is Poisson’s solution, <em>Recherches</em>, p.&nbsp;96.<a href="#fnref18" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn19"><p>As it is the aim of trigonometry to determine the position of an object, which is in a sense visible, not by a direct observation of it, but by observing some other object together with certain relations, so an indirect method of this kind is the aim of all logical system. If the truth of <em>some</em> propositions, and the validity of <em>some</em> arguments, could not be recognised directly, we could make no progress. We may have, moreover, some power of direct recognition where it is not necessary in our logical system that we should make use of it. In these cases the method of logical proof increases the certainty of knowledge, which we might be able to possess in a more doubtful manner without it. In other cases, that, for instance, of a complicated mathematical theorem, it enables us to know propositions to be true, which are altogether beyond the reach of our direct insight; just as we can often obtain knowledge about the position of a partially visible or even invisible object by starting with observations of other objects.<a href="#fnref19" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn20"><p>That is to say, <span class="math inline">\(h_1\)</span>&nbsp;is irrelevant to&nbsp;<span class="math inline">\(x/h\)</span> if <span class="math inline">\(x/h_1h = x/h\)</span>.<a href="#fnref20" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn21"><p>That is to say, <span class="math inline">\(h_1\)</span>&nbsp;is irrelevant to&nbsp;<span class="math inline">\(x/h\)</span>, if there is no propsition&nbsp;<span class="math inline">\(h'_1\)</span> such that <span class="math inline">\(h'_1/h_1h = 1\)</span>, <span class="math inline">\(h'_1/h \neq 1\)</span>, and <span class="math inline">\(x/h'_1h \neq x/h\)</span>.<a href="#fnref21" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn22"><p>Where no misunderstanding can arise, the qualification ‘as a whole’ will be sometimes omitted.<a href="#fnref22" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn23"><p><em>I.e.</em>&nbsp;(in symbolism) <span class="math inline">\(h_1\)</span>&nbsp;and&nbsp;<span class="math inline">\(h_2\)</span> are independent and complementary parts of&nbsp;<span class="math inline">\(h\)</span> if <span class="math inline">\(h_1h_2 = h\)</span>, <span class="math inline">\(h_1/h_2 \neq 1\)</span>, and <span class="math inline">\(h_2/h_1 \neq 1\)</span>. Also <span class="math inline">\(h_1\)</span>&nbsp;is relevant if <span class="math inline">\(x/h \neq x/h_2\)</span>.<a href="#fnref23" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn24"><p>If <span class="math inline">\(\phi(a)\)</span>, <span class="math inline">\(\phi(b)\)</span>, etc., are propositions, and <span class="math inline">\(x\)</span>&nbsp;is a variable, capable of taking the values <span class="math inline">\(a\)</span>,&nbsp;<span class="math inline">\(b\)</span>, etc, then <span class="math inline">\(\phi(x)\)</span>&nbsp;is a propositional function.<a href="#fnref24" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn25"><p>The more complicated cases in which the propositional function, of which the alternatives are instances, involves more than one variable (see <a href="#s16">§&nbsp;16</a>), can be dealt with in a similar manner <em>mutatis mutandis</em>.<a href="#fnref25" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch03.html" class="pagination-link" aria-label="Chapter III: The Measurement of Probabilities">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Chapter III: The Measurement of Probabilities</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch05.html" class="pagination-link" aria-label="Chapter V: Other Methods of Determining Probabilities">
+        <span class="nav-page-text">Chapter V: Other Methods of Determining Probabilities</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

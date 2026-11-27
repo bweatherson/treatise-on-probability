@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Chapter XV: Numerical Measurement and Approximation of Probabilities – A Treatise on Probability</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch16.html" rel="next">
+<link href="./ch14.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script>
+  // Let \text{...} inside equations understand text-mode macros (~, \textit, etc.)
+  window.MathJax = {
+    loader: { load: ['[tex]/textmacros'] },
+    tex: { packages: { '[+]': ['textmacros'] } }
+  };
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch10.html">Part II: Fundamental Theorems</a></li><li class="breadcrumb-item"><a href="./ch15.html">Chapter XV: Numerical Measurement and Approximation of Probabilities</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">A Treatise on Probability</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About this edition</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I: Fundamental Ideas</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter I: The Meaning of Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter II: Probability in Relation to the Theory of Knowledge</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter III: The Measurement of Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter IV: The Principle of Indifference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter V: Other Methods of Determining Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VI: The Weight of Arguments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VII: Historical Retrospect</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VIII: The Frequency Theory of Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter IX: The Constructive Theory of Part I. Summarized</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II: Fundamental Theorems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter X: Introductory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XI: The Theory of Groups, with special reference to Logical Consistence, Inference, and Logical Priority</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XII: The Definitions and Axioms of Inference and Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIII: The Fundamental Theorems of Necessary Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIV: The Fundamental Theorems of Probable Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Chapter XV: Numerical Measurement and Approximation of Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVI: Observations on the Theorems of Chapter XIV. and their Developments, including Testimony</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVII: Some Problems in Inverse Probability, including Averages</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III: Induction and Analogy</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVIII: Introduction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIX: The Nature of Argument by Analogy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XX: The Value of Multiplication of Instances, or Pure Induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch21.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXI: The Nature of Inductive Argument Continued</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch22.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXII: The Justification of these Methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch23.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIII: Some Historical Notes on Induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notes-part3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes on Part III</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV: Some Philosophical Applications of Probability</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch24.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIV: The Meanings of Objective Chance, and of Randomness</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch25.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXV: Some Problems arising out of the Discussion of Chance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch26.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVI: The Application of Probability to Conduct</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V: The Foundations of Statistical Inference</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch27.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVII: The Nature of Statistical Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch28.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVIII: The Law of Great Numbers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch29.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIX: The Use of <em>à priori</em> Probabilities for the Prediction of Statistical Frequency—the Theorems of Bernoulli, Poisson, and Tchebycheff</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch30.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXX: The Mathematical use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Laplace</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch31.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXI: The Inversion of Bernoulli’s Theorem</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch32.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXII: The Inductive use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Lexis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch33.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXIII: Outline of a Constructive Theory</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bibliography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bibliography</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./subject-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Index</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch10.html">Part II: Fundamental Theorems</a></li><li class="breadcrumb-item"><a href="./ch15.html">Chapter XV: Numerical Measurement and Approximation of Probabilities</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Chapter XV: Numerical Measurement and Approximation of Probabilities</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><span id="pg158" class="pagenum">158</span> <span id="s1" class="paranum"><strong>1.</strong></span> <span class="smallcaps">The</span> possibility of numerical measurement, mentioned at the close of <a href="./ch03.html">Chapter&nbsp;III</a>., arises out of the Addition Theorem&nbsp;(24.1). In introducing the definitions and the axiom, which are required in order to make the convention of numerical measurement operative, we may appear, as in the case of the original definitions of Addition and Multiplication, to be arguing in an artificial way. This appearance is due, here as in <a href="./ch12.html">Chapter&nbsp;XII</a>., to our having given the names of addition and multiplication to certain processes of compounding probabilities <em>in advance of</em> postulating that the processes in question have the properties commonly associated with these names. As common sense is hasty to impute the properties as soon as it hears the names, it may overlook the necessity of formally introducing them.</p>
+<p><span id="s2" class="paranum"><strong>2.</strong></span> The definitions and the axiom which are needed in order to give a meaning to numerical measurement are the following:—</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}r@{}l@{\qquad}l}
+\text{XVII.} &amp;  &amp; \displaystyle{}a/h + \left\{a/h + \left[a/h + (a/h + \ldots\  r \text{ terms})\right]\right\}
+  = r \cdot  a/h. &amp; \text{Def.} \\
+\text{XVIII.} &amp;  &amp; \displaystyle{}\text{If $r \cdot  a/h = b/f$, then $a/h = \dfrac{1}{r} \cdot  b/f$.} &amp; \text{Def.} \\
+\text{XIX.} &amp;  &amp; \displaystyle{}\text{If $b/f = q \cdot  c/g$, then $\dfrac{1}{r} \cdot  b/f = \dfrac{q}{r}\, c/g$.} &amp; \text{Def.}
+\end{array}\]</span></p>
+<p>Thus if <span class="math inline">\(b/h = a/h + a/h + \ldots\)</span> to <span class="math inline">\(r\)</span>&nbsp;terms, then the probability <span class="math inline">\(b/h\)</span> is said to be <span class="math inline">\(r\)</span>&nbsp;times the probability&nbsp;<span class="math inline">\(a/h\)</span>; hence if <span class="math inline">\(ab/h=0\)</span> and <span class="math inline">\(a/h = b/h\)</span>, the probability <span class="math inline">\((a+b)/h\)</span> is <em>twice</em> the probability&nbsp;<span class="math inline">\(a/h\)</span>. If <span class="math inline">\(a\)</span>&nbsp;and&nbsp;<span class="math inline">\(b\)</span> are exhaustive as well as exclusive alternatives relatively to&nbsp;<span class="math inline">\(h\)</span>, so that <span class="math inline">\((a+b)/h = 1\)</span>, since we take the relation of certainty as our unit, then <span class="math inline">\(a/h = b/h = \frac{1}{2}\)</span>.</p>
+<p>We also need the following axiom postulating the existence of relations of probability corresponding to all proper fractions:</p>
+<p><span id="pg159" class="pagenum">159</span> (vii.) If <span class="math inline">\(q\)</span>&nbsp;and&nbsp;<span class="math inline">\(r\)</span> are any finite integers and <span class="math inline">\(q &lt; r\)</span>, there exists a relation of probability which can be expressed, by means of the convention of the foregoing definitions, as&nbsp;<span class="math inline">\(\dfrac{q}{r}\)</span>.</p>
+<p><span id="s3" class="paranum"><strong>3.</strong></span> From these axioms and definitions combined with those of <a href="./ch12.html">Chapter&nbsp;XII</a>., it is easy to show (certainty being represented by unity and impossibility by zero) that we can manipulate according to the ordinary laws of arithmetic the “numbers” which by means of a special convention we have thus introduced to represent probabilities. Of the kind of proofs necessary for the complete demonstration of this the following is given as an example:</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}c}
+\text{(50)} &amp; \displaystyle \text{If $a/f = \dfrac{1}{m}$ and $b/h = \dfrac{1}{n}$, $a/f + b/h = \dfrac{m + n}{mn}$.}
+\end{array}\]</span></p>
+<p>Let the probability <span class="math inline">\(\dfrac{1}{mn} = P\)</span>, which exists by&nbsp;(vii.),</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}r@{}l@{\qquad}l}
+\text{then} &amp; \displaystyle n \cdot  P &amp; \displaystyle{}= \frac{1}{m} = a/f &amp; \text{by~(XIX.),} \\
+\text{and} &amp; \displaystyle m \cdot  P &amp; \displaystyle{}= \frac{1}{n} = b/h, &amp;
+\end{array}\]</span></p>
+<p><span class="math display">\[\begin{array}{r@{}l@{\qquad}l}
+\displaystyle \therefore a/f + b/h &amp; \displaystyle{}= n \cdot  P + m \cdot  P, \text{ if this probability exists,} &amp;  \\
+&amp; \displaystyle{}= P + P \ldots \text{ to $n$~terms} + P + P\ldots \text{ to $m$~terms,} &amp;  \\
+&amp; \displaystyle{}= P + P \ldots \text{ to $m+n$~terms,} &amp;  \\
+&amp; \displaystyle{}= (m+n)P = \frac{m+n}{mn} &amp; \text{by~(XIX.).}
+\end{array}\]</span></p>
+<p>This probability exists in virtue of&nbsp;(vii.).</p>
+<p><span id="s4" class="paranum"><strong>4.</strong></span> Many probabilities—in fact all those which are equal to the probability of some other argument which has the same premiss and of which the conclusion is incompatible with that of the original argument—are numerically measurable in the sense that there is <em>some</em> other probability with which they are comparable in the manner described above. But they are not numerically measurable in the most usual sense, unless the probability with which they are thus comparable is the relation of certainty. The conditions under which a probability <span class="math inline">\(a/h\)</span> is numerically measurable and equal to&nbsp;<span class="math inline">\(\dfrac{q}{r}\)</span> are easily seen. It <span id="pg160" class="pagenum">160</span> is necessary that there should exist probabilities <span class="math inline">\(a_1/h_1\)</span>, <span class="math inline">\(a_2/h_2 \ldots\)</span>, <span class="math inline">\(a_q/h_q \ldots a_r/h_r\)</span>, such that <span class="math display">\[\begin{gather*}
+a_1/h_1 = a_2/h_2 = \ldots = a_q/h_q = \ldots = a_r/h_r, \\
+a/h = \textstyle\sum_1^q a_s/h_s, \text{ and }
+      \textstyle\sum_1^r a_s/h_s = 1.
+\end{gather*}\]</span></p>
+<p>If <span class="math inline">\(a/h = \dfrac{q_1}{r_1}\)</span> and <span class="math inline">\(b/h = \dfrac{q_2}{r_2}\)</span>, it follows from&nbsp;(32) that <span class="math inline">\(ab/h = \dfrac{q_1q_2}{r_1r_2}\)</span> only if <span class="math inline">\(a/h\)</span>&nbsp;and&nbsp;<span class="math inline">\(b/h\)</span> are independent arguments. Unless, therefore, we are dealing with independent arguments, we cannot apply detailed mathematical reasoning even when the individual probabilities are numerically measurable. The greater part of mathematical probability, therefore, is concerned with arguments which are <em>both</em> independent <em>and</em> numerically measurable.</p>
+<p><span id="s5" class="paranum"><strong>5.</strong></span> It is evident that the cases in which exact numerical measurement is possible are a very limited class, generally dependent on evidence which warrants a judgment of equiprobability by an application of the Principle of Indifference. The fuller the evidence upon which we rely, the less likely is it to be perfectly symmetrical in its bearing on the various alternatives, and the more likely is it to contain some piece of relevant information favouring one of them. In actual reasoning, therefore, perfectly equal probabilities, and hence exact numerical measures, will occur comparatively seldom.</p>
+<p>The sphere of inexact numerical comparison is not, however, quite so limited. Many probabilities, which are incapable of numerical measurement, can be placed nevertheless <em>between</em> numerical limits. And by taking particular non-numerical probabilities as standards a great number of comparisons or approximate measurements become possible. If we can place a probability in an order of magnitude with some standard probability, we can obtain its approximate measure by comparison.</p>
+<p>This method is frequently adopted in common discourse. When we ask how probable something is, we often put our question in the form—Is it more or less probable than so and so?—where ‘so and so’ is some comparable and better known probability. We may thus obtain information in cases where it would be impossible to ascribe any <em>number</em> to the probability in question. Darwin was giving a numerical limit to a non-numerical probability <span id="pg161" class="pagenum">161</span> when he said of a conversation with Lyell that he thought it no more likely that he should be right in nearly all points than that he should toss up a penny and get heads twenty times running.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> Similar cases and others also, where the probability which is taken as the standard of comparison is itself non-numerical and not, as in Darwin’s instance, a numerical one, will readily occur to the reader.</p>
+<p>A specially important case of approximate comparison is that of ‘practical certainty.’ This differs from logical certainty since its contradictory is not impossible, but we are in practice completely satisfied with any probability which approaches such a limit. The phrase has naturally not been used with complete precision; but in its most useful sense it is essentially non-numerical—we cannot measure practical certainty in terms of logical certainty. We can only explain how great practical certainty is by giving instances. We may say, for instance, that it is measured by the probability of the sun’s rising to-morrow. The type which we shall be most likely to take will be that of a well-verified induction.</p>
+<p><span id="s6" class="paranum"><strong>6.</strong></span> Most of such comparisons must be based on the principles of <a href="./ch05.html">Chapter&nbsp;V</a>. It is possible, however, to develop a systematic method of approximation which may be occasionally useful. The theorems given below are chiefly suggested by some work of Boole’s. His theorems were introduced for a different purpose, and he does not seem to have realised this interesting application of them; but analytically his problem is identical with that of approximation.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> This method of approximation is also substantially the same analytically as that dealt with by Mr.&nbsp;Yule under the heading of <em>Consistence</em>.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<p><span id="pg162" class="pagenum">162</span> (51) <span class="math inline">\(xy/h\)</span> always lies between<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> <span class="math inline">\(x/h\)</span> and <span class="math inline">\(x/h + y/h - 1\)</span> and between <span class="math inline">\(y/h\)</span> and <span class="math inline">\(x/h + y/h - 1\)</span>.</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}r@{}l@{\qquad}l}
+\text{For} &amp; \displaystyle xy/h &amp; \displaystyle{}= x/h - x\bar{y}/h &amp; \text{by (24.2),} \\
+&amp;  &amp; \displaystyle{}= x/h - \bar{y}/h \cdot  x/\bar{y}/h &amp; \text{by~X.}
+\end{array}\]</span></p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}c@{\qquad}l}
+\text{Now} &amp; \displaystyle \text{$x/\bar{y}h$ lies between $0$~and~$1$} &amp; \text{by (2)~and~(3),} \\
+&amp; \displaystyle \text{$\therefore xy/h$ lies between $x/h$ and $x/h - \bar{y}/h$,} &amp;  \\
+&amp; \displaystyle \text{\textit{i.e.}\ between $x/h$ and $x/h + y/h - 1$.} &amp;
+\end{array}\]</span></p>
+<p>As <span class="math inline">\(xy/h \nless 0\)</span>, the above limits may be replaced by <span class="math inline">\(x/h\)</span> and&nbsp;<span class="math inline">\(0\)</span>, if <span class="math inline">\(x/h + y/h - 1 &lt; 0\)</span>.</p>
+<p>We thus have limits for&nbsp;<span class="math inline">\(xy/h\)</span>, close enough sometimes to be useful, which are available whether or not <span class="math inline">\(x/h\)</span> and&nbsp;<span class="math inline">\(y/h\)</span> are <em>independent</em> arguments. For instance, if <span class="math inline">\(y/h\)</span> is nearly certain, <span class="math inline">\(xy/h
+= x/h\)</span> nearly, quite independently of whether or not <span class="math inline">\(x\)</span> and&nbsp;<span class="math inline">\(y\)</span> are independent. This is obvious; but it is useful to have a simple and general formula for all such cases.</p>
+<p>(52) <span class="math inline">\(x_1x_2 \ldots x_{n+1}/h\)</span> is always greater than <span class="math inline">\(\sum_1^{n+1} x_r/h - n\)</span>.</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}r@{}l}
+\text{For by~(51)} &amp; \displaystyle x_1x_2 \ldots  x_{n+1}/h &amp; \displaystyle{}&gt; x_1x_2 \ldots x_n/h + x_{n+1}/h - 1 \\
+&amp;  &amp; \displaystyle{}&gt; x_1x_2 \ldots x_{n-1}/h + x_n/h + x_{n+1}/h - 2,
+\end{array}\]</span></p>
+<p>and so on.</p>
+<p>(53) <span class="math inline">\(xy/h + \bar{x}\bar{y}/h\)</span> is always less than <span class="math inline">\(x/h - y/h + 1\)</span>, and less than <span class="math inline">\(y/h - x/h + 1\)</span>.</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}r@{}l}
+\text{For as in~(51)} &amp; \displaystyle xy/h &amp; \displaystyle{}= x/h - x\bar{y}/h \\
+\text{and} &amp; \displaystyle \bar{x}\bar{y}/h &amp; \displaystyle{}= \bar{y}/h - x\bar{y}/h, \\
+&amp; \displaystyle \therefore xy/h + \bar{x}\bar{y}/h &amp; \displaystyle{}= x/h - y/h + 1 - 2x\bar{y}/h,
+\end{array}\]</span></p>
+<p>whence the required result.</p>
+<p>(54) <span class="math inline">\(xy/h -\bar{x}\bar{y}/h = x/h + y/h - 1\)</span>.</p>
+<p>This proposition, which follows immediately from the above, is really out of place here. But its close connection with conclusions (51)&nbsp;and&nbsp;(53) is obvious. It is slightly unexpected, perhaps, that the difference of the probabilities that both of two events will occur and that neither of them will, is independent of whether or not the events themselves are independent.</p>
+<p><span id="s7" class="paranum"><strong>7.</strong></span> It is not worth while to work out more of these results here. Some less systematic approximations of the same kind are given in the course of the solutions in <a href="./ch17.html">Chapter&nbsp;XVII</a>.</p>
+<p>In seeking to compare the degree of one probability with that of another we may desire to get rid of one of the terms, on account <span id="pg163" class="pagenum">163</span> of its not being comparable with any of our standard probabilities. Thus our object in general is to eliminate a given symbol of quantity from a set of equations or inequations. If, for instance, we are to obtain numerical limits within which our probability must lie, we must eliminate from the result those probabilities which are non-numerical. This is the general problem for solution.</p>
+<p>(55)&nbsp;A general method of solving these problems when we can throw our equations into a linear shape so far as all symbols of probability are concerned, is best shown in the following example:—</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}r@{}l@{\qquad}l}
+\text{Suppose we have} &amp; \displaystyle \lambda + \nu &amp; \displaystyle{}= a &amp; \text{(i.)} \\
+&amp; \displaystyle \lambda + \sigma &amp; \displaystyle{}= b &amp; \text{(ii.)} \\
+&amp; \displaystyle \lambda + \nu + \sigma &amp; \displaystyle{}= c &amp; \text{(iii.)} \\
+&amp; \displaystyle \lambda + \mu + \nu + \rho &amp; \displaystyle{}= d &amp; \text{(iv.)} \\
+&amp; \displaystyle \lambda + \mu + \sigma + \tau &amp; \displaystyle{}= e &amp; \text{(v.)} \\
+&amp; \displaystyle \lambda + \mu + \nu + \rho + \sigma + \tau + \upsilon &amp; \displaystyle{}= 1 &amp; \text{(vi.)}
+\end{array}\]</span></p>
+<p>where <span class="math inline">\(\lambda\)</span>, <span class="math inline">\(\mu\)</span>, <span class="math inline">\(\nu\)</span>, <span class="math inline">\(\rho\)</span>, <span class="math inline">\(\sigma\)</span>, <span class="math inline">\(\tau\)</span>, <span class="math inline">\(\upsilon\)</span> represent probabilities which are to be eliminated, and limits are to be found for&nbsp;<span class="math inline">\(c\)</span> in terms of the standard probabilities <span class="math inline">\(a\)</span>,&nbsp;<span class="math inline">\(b\)</span>, <span class="math inline">\(d\)</span>,&nbsp;<span class="math inline">\(e\)</span>, and&nbsp;<span class="math inline">\(1\)</span>.</p>
+<p><span class="math inline">\(\lambda\)</span>,&nbsp;<span class="math inline">\(\mu\)</span>,&nbsp;etc., must all lie between <span class="math inline">\(0\)</span>&nbsp;and&nbsp;<span class="math inline">\(1\)</span>.</p>
+<p>From (i.)&nbsp;and&nbsp;(iii.)&nbsp;<span class="math inline">\(\sigma = c - a\)</span>; from (ii.)&nbsp;and&nbsp;(iii.)&nbsp;<span class="math inline">\(\nu = c - b\)</span>.</p>
+<p>From (i.),&nbsp;(ii.), and&nbsp;(iii.)&nbsp;<span class="math inline">\(\lambda = a + b - c\)</span>,<br>
+whence <span class="math display">\[\begin{gather*}
+c - a \eqslantgtr 0,\quad c - b \eqslantgtr 0,\quad a + b - c \eqslantgtr 0,
+\end{gather*}\]</span></p>
+<p>substituting for <span class="math inline">\(\sigma\)</span>,&nbsp;<span class="math inline">\(\nu\)</span>,&nbsp;<span class="math inline">\(\lambda\)</span> in (iv.), (v.), and&nbsp;(vi.)</p>
+<p><span class="math display">\[\begin{gather*}
+\mu + \rho = d - a,\quad
+\mu + \tau = e - b,\quad
+\mu + \rho + \tau + \upsilon = 1 - c,
+\end{gather*}\]</span></p>
+<p>whence</p>
+<p><span class="math display">\[\begin{gather*}
+\rho = d - a - \mu,\quad
+\tau = e - b - \mu,\quad
+\upsilon = 1 - c - d + a - e + b + \mu, \\
+\therefore d - a - \mu \eqslantgtr 0,\quad
+  e - b - \mu \eqslantgtr 0,\quad
+  1 - c - d + a - e + b + \mu \eqslantgtr 0.
+\end{gather*}\]</span></p>
+<p>We have still to eliminate&nbsp;<span class="math inline">\(\mu\)</span>.</p>
+<p><span class="math display">\[\begin{gather*}
+\mu \eqslantgtr d - a,\quad \mu \eqslantgtr e - b, \\
+\mu \eqslantgtr c + d + e - a - b - 1, \\
+\text{$\therefore d - a \eqslantgtr c + d + e - a - b - 1$ and
+      $e - b \eqslantgtr c + d + e - a - b - 1$.}
+\end{gather*}\]</span></p>
+<p>Hence we have:</p>
+<p>Upper limits of&nbsp;<span class="math inline">\(c\)</span>:—<span class="math inline">\(b + 1 - e\)</span>, <span class="math inline">\(a + 1 - d\)</span>, <span class="math inline">\(a + b\)</span> (whichever is least),</p>
+<p>Lower limits of&nbsp;<span class="math inline">\(c\)</span>:—<span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> (whichever is greatest).</p>
+<p>This example, which is only slightly modified from one given by Boole, represents the actual conditions of a well-known problem in probability.</p>
+
+
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p><em>Life and Letters</em>, vol.&nbsp;ii.&nbsp;p.&nbsp;240.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>In Boole’s <em>Calculus</em> we are apt to be left with an equation of the second or of an even higher degree from which to derive the probability of the conclusion; and Boole introduced these methods in order to determine which of the several roots of his equation should be taken as giving the true solution of the problem in probability. In each case he shows that that root must be chosen which lies between certain limits, and that only one root satisfies this condition. The general theory to be applied in such cases is expounded by him in Chapter&nbsp;XIX. of <em>The Laws of Thought</em>, which is entitled “On Statistical Conditions.” But the solution given in that chapter is awkward and unsatisfactory, and he subsequently published a much better method in the <em>Philosophical Magazine</em> for 1854 (4th&nbsp;series, vol.&nbsp;viii.)&nbsp;under the title “On the Conditions by which the Solutions of Questions in the Theory of Probabilities are limited.”<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><em>Theory of Statistics</em>, chap.&nbsp;ii.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>In this and the following theorems the term ‘between’ includes the limits.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch14.html" class="pagination-link" aria-label="Chapter XIV: The Fundamental Theorems of Probable Inference">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Chapter XIV: The Fundamental Theorems of Probable Inference</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch16.html" class="pagination-link" aria-label="Chapter XVI: Observations on the Theorems of Chapter XIV. and their Developments, including Testimony">
+        <span class="nav-page-text">Chapter XVI: Observations on the Theorems of Chapter XIV. and their Developments, including Testimony</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

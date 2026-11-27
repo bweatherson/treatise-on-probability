@@ -1,0 +1,68 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "A Treatise on Probability"
+  author: "John Maynard Keynes"
+  search: true
+  page-navigation: true
+  chapters:
+    - index.qmd
+    - preface.qmd
+    - part: "Part I: Fundamental Ideas"
+      chapters:
+        - ch01.qmd
+        - ch02.qmd
+        - ch03.qmd
+        - ch04.qmd
+        - ch05.qmd
+        - ch06.qmd
+        - ch07.qmd
+        - ch08.qmd
+        - ch09.qmd
+    - part: "Part II: Fundamental Theorems"
+      chapters:
+        - ch10.qmd
+        - ch11.qmd
+        - ch12.qmd
+        - ch13.qmd
+        - ch14.qmd
+        - ch15.qmd
+        - ch16.qmd
+        - ch17.qmd
+    - part: "Part III: Induction and Analogy"
+      chapters:
+        - ch18.qmd
+        - ch19.qmd
+        - ch20.qmd
+        - ch21.qmd
+        - ch22.qmd
+        - ch23.qmd
+        - notes-part3.qmd
+    - part: "Part IV: Some Philosophical Applications of Probability"
+      chapters:
+        - ch24.qmd
+        - ch25.qmd
+        - ch26.qmd
+    - part: "Part V: The Foundations of Statistical Inference"
+      chapters:
+        - ch27.qmd
+        - ch28.qmd
+        - ch29.qmd
+        - ch30.qmd
+        - ch31.qmd
+        - ch32.qmd
+        - ch33.qmd
+    - bibliography.qmd
+    - subject-index.qmd
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    include-in-header: mathjax-config.html
+    number-sections: false
+    toc: true
+    toc-depth: 2
+    html-math-method: mathjax

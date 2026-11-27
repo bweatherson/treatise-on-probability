@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Chapter XVI: Observations on the Theorems of Chapter XIV. and their Developments, including Testimony – A Treatise on Probability</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch17.html" rel="next">
+<link href="./ch15.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script>
+  // Let \text{...} inside equations understand text-mode macros (~, \textit, etc.)
+  window.MathJax = {
+    loader: { load: ['[tex]/textmacros'] },
+    tex: { packages: { '[+]': ['textmacros'] } }
+  };
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch10.html">Part II: Fundamental Theorems</a></li><li class="breadcrumb-item"><a href="./ch16.html">Chapter XVI: Observations on the Theorems of Chapter XIV. and their Developments, including Testimony</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">A Treatise on Probability</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About this edition</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I: Fundamental Ideas</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter I: The Meaning of Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter II: Probability in Relation to the Theory of Knowledge</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter III: The Measurement of Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter IV: The Principle of Indifference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter V: Other Methods of Determining Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VI: The Weight of Arguments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VII: Historical Retrospect</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VIII: The Frequency Theory of Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter IX: The Constructive Theory of Part I. Summarized</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II: Fundamental Theorems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter X: Introductory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XI: The Theory of Groups, with special reference to Logical Consistence, Inference, and Logical Priority</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XII: The Definitions and Axioms of Inference and Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIII: The Fundamental Theorems of Necessary Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIV: The Fundamental Theorems of Probable Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XV: Numerical Measurement and Approximation of Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Chapter XVI: Observations on the Theorems of Chapter XIV. and their Developments, including Testimony</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVII: Some Problems in Inverse Probability, including Averages</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III: Induction and Analogy</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVIII: Introduction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIX: The Nature of Argument by Analogy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XX: The Value of Multiplication of Instances, or Pure Induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch21.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXI: The Nature of Inductive Argument Continued</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch22.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXII: The Justification of these Methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch23.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIII: Some Historical Notes on Induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notes-part3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes on Part III</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV: Some Philosophical Applications of Probability</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch24.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIV: The Meanings of Objective Chance, and of Randomness</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch25.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXV: Some Problems arising out of the Discussion of Chance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch26.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVI: The Application of Probability to Conduct</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V: The Foundations of Statistical Inference</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch27.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVII: The Nature of Statistical Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch28.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVIII: The Law of Great Numbers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch29.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIX: The Use of <em>à priori</em> Probabilities for the Prediction of Statistical Frequency—the Theorems of Bernoulli, Poisson, and Tchebycheff</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch30.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXX: The Mathematical use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Laplace</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch31.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXI: The Inversion of Bernoulli’s Theorem</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch32.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXII: The Inductive use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Lexis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch33.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXIII: Outline of a Constructive Theory</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bibliography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bibliography</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./subject-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Index</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch10.html">Part II: Fundamental Theorems</a></li><li class="breadcrumb-item"><a href="./ch16.html">Chapter XVI: Observations on the Theorems of Chapter XIV. and their Developments, including Testimony</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Chapter XVI: Observations on the Theorems of Chapter XIV. and their Developments, including Testimony</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><span id="pg164" class="pagenum">164</span> <span id="s1" class="paranum"><strong>1.</strong></span> <span class="smallcaps">In</span> Definition&nbsp;XIII. of <a href="./ch12.html">Chapter&nbsp;XII</a>. a meaning was given to the statement that <span class="math inline">\(a_1/h\)</span> and&nbsp;<span class="math inline">\(a_2/h\)</span> are independent arguments. In Theorem&nbsp;(33) of <a href="./ch14.html">Chapter&nbsp;XIV</a>. it was shown that, if <span class="math inline">\(a_1/h\)</span>&nbsp;and&nbsp;<span class="math inline">\(a_2/h\)</span> are independent, <span class="math inline">\(a_1a_2/h = a_1/h \cdot  a_2/h\)</span>. Thus where on given evidence there is independence between <span class="math inline">\(a_1\)</span>&nbsp;and&nbsp;<span class="math inline">\(a_2\)</span>, the probability on this evidence of&nbsp;<span class="math inline">\(a_1a_2\)</span> jointly is the product of the probabilities of <span class="math inline">\(a_1\)</span>&nbsp;and&nbsp;<span class="math inline">\(a_2\)</span> separately. It is difficult to apply mathematical reasoning to the Calculus of Probabilities unless this condition is fulfilled; and the fulfilment of the condition has often been assumed too lightly. A good many of the most misleading fallacies in the theory of Probability have been due to a use of the Multiplication Theorem in its simplified form in cases where this is illegitimate.</p>
+<p><span id="s2" class="paranum"><strong>2.</strong></span> These fallacies have been partly due to the absence of a clear understanding as to what is meant by <em>Independence.</em> Students of Probability have thought of the independence of events, rather than of the independence of arguments or propositions. The one phraseology is, perhaps, as legitimate as the other; but when we speak of the dependence of events, we are led to believe that the question is one of direct causal dependence, two events being dependent if the occurrence of one is a part cause or a possible part cause of the occurrence of the other. In this sense the result of tossing a coin is dependent on the existence of bias in the coin or in the method of tossing it, but it is independent of the actual results of other tosses; immunity from smallpox is dependent on vaccination, but is independent of statistical returns relating to immunity; while the testimonies of two witnesses about the same occurrence are independent, so long as there is no collusion between them.</p>
+<p><span id="pg165" class="pagenum">165</span> This sense, which it is not easy to define quite precisely, is at any rate not the sense with which we are concerned when we deal with independent probabilities. We are concerned, not with direct causation of the kind described above, but with ‘dependence for knowledge,’ with the question whether the <em>knowledge</em> of one fact or event affords any rational ground for expecting the existence of the other. The dependence for knowledge of two events usually arises, no doubt, out of causal connection, or what we term such, of <em>some</em> kind. But two events are not independent for knowledge merely because there is an absence of direct causal connection between them; nor, on the other hand, are they necessarily dependent because there is in fact a causal train which brings them into an indirect connection. The question is whether there is any <em>known</em> probable connection, direct or indirect. A knowledge of the results of other tossings of a coin may be hardly less relevant than a knowledge of the bias of the coin; for a knowledge of these results may be a ground for a probable knowledge of the bias. There is a similar connection between the statistics of immunity from smallpox and the causal relations between vaccination and smallpox. The truthful testimonies of two witnesses about the same occurrence have a common cause, namely the occurrence, however independent (in the legal sense of the absence of collusion) the witnesses may be. For the purposes of probability two facts are only independent if the existence of one is no <em>indication</em> of anything which might be a part cause of the other.</p>
+<p><span id="s3" class="paranum"><strong>3.</strong></span> While dependence and independence may be thus connected with the conception of causality, it is not convenient to found our definition of independence upon this connection. A partial or possible cause involves ideas which are still obscure, and I have preferred to define independence by reference to the conception of relevance, which has been already discussed. Whether there really are material external causal laws, how far causal connection is distinct from logical connection, and other such questions, are profoundly associated with the ultimate problems of logic and probability and with many of the topics, especially those of Part&nbsp;III., of this treatise. But I have nothing useful to say about them. Nearly everything with which I deal can be expressed in terms of logical relevance. And the relations between logical relevance and material cause must be left doubtful.</p>
+<p><span id="pg166" class="pagenum">166</span> <span id="s4" class="paranum"><strong>4.</strong></span> It will be useful to give a few examples out of writers who, as I conceive, have been led into mistakes through misapprehending the significance of Independence.</p>
+<p>Cournot,<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> in his work on Probability, which after a long period of neglect has come into high favour with a modern school of thought in France, distinguishes between ‘subjective probability’ based on ignorance and ‘objective probability’ based on the calculation of ‘objective possibilities,’ an ‘objective possibility’ being a chance event brought about by the combination or convergence of phenomena belonging to <em>independent</em> series. The existence of objectively chance events depends on his doctrine that, as there are series of phenomena causally dependent, so there are others between the causal developments of which there is independence. These objective possibilities of Cournot’s, whether they be real or fantastic, can have, however, small importance for the theory of probability. For it is not known to us what series of phenomena are thus independent. If we had to wait until we knew phenomena to be independent in this sense before we could use the simplified multiplication theorem, most mathematical applications of probability would remain hypothetical.</p>
+<p><span id="s5" class="paranum"><strong>5.</strong></span> Cournot’s ‘objective probability,’ depending wholly on objective fact, bears some resemblances to the conception in the minds of those who adopt the frequency theory of probability. The proper definition of independence on this theory has been given most clearly by Mr.&nbsp;Yule<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> as follows:</p>
+<p>“Two attributes <span class="math inline">\(A\)</span>&nbsp;and&nbsp;<span class="math inline">\(B\)</span> are usually defined to be independent, within any given field of observation or ‘universe,’ when the chance of finding them together is the product of the chances of finding either of them separately. The physical meaning of the definition seems rather clearer in a different form of statement, viz.&nbsp;if we define <span class="math inline">\(A\)</span>&nbsp;and&nbsp;<span class="math inline">\(B\)</span> to be independent <em>when the proportion of&nbsp;<span class="math inline">\(A\)</span>’s amongst the&nbsp;<span class="math inline">\(B\)</span>’s of the given universe is the same as in that universe at large</em>. If, for instance, the question were put, ‘What is the test for independence of smallpox attack and vaccination?’ the natural reply would be, ‘The percentage of vaccinated amongst the attacked should be the same as in the general population.’…”</p>
+<p><span id="pg167" class="pagenum">167</span> This definition is consistent with the rest of the theory to which it belongs, but is, at the same time, open to the general objections to it.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> Mr.&nbsp;Yule admits that <span class="math inline">\(A\)</span>&nbsp;and&nbsp;<span class="math inline">\(B\)</span> may be independent in the world at large but not in the world of&nbsp;<span class="math inline">\(C\)</span>’s. The question therefore arises as to what world given evidence specifies, and whether any step forward is possible when, as is generally the case, we do not know for certain what the proportions in a given world actually are. As in the case of Cournot’s independent series, it is in general impossible that we should know whether <span class="math inline">\(A\)</span>&nbsp;and&nbsp;<span class="math inline">\(B\)</span> are or are not independent in this sense. The logical independence for knowledge which justifies our reasoning in a certain way must be something different from either of these objective forms of independence.</p>
+<p><span id="s6" class="paranum"><strong>6.</strong></span> I come now to Boole’s treatment of this subject. The central error in his system of probability arises out of his giving two inconsistent definitions of ‘independence.’<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> He first wins the reader’s acquiescence by giving a perfectly correct definition: “Two events are said to be independent when the probability of the happening of either of them is unaffected by our <em>expectation</em> of the occurrence or failure of the other.”<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> But a moment later he interprets the term in quite a different sense; for, according to Boole’s second definition, we must regard the events as independent unless we are told either that they <em>must</em> concur or that they <em>cannot</em> concur. That is to say, they are independent unless we know for certain that there is, in fact, an invariable connection between them. “The simple events, <span class="math inline">\(x\)</span>,&nbsp;<span class="math inline">\(y\)</span>,&nbsp;<span class="math inline">\(z\)</span>, will be said to be <em>conditioned</em> when they are not free to occur in every possible combination; in other words, when some compound event depending upon them is precluded from occurring…. <span id="pg168" class="pagenum">168</span> Simple unconditioned events are by definition independent.”<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> In fact as long as <span class="math inline">\(xz\)</span> is <em>possible</em>, <span class="math inline">\(x\)</span>&nbsp;and&nbsp;<span class="math inline">\(z\)</span> are independent. This is plainly inconsistent with Boole’s first definition, with which he makes no attempt to reconcile it. The consequences of his employing the term independence in a double sense are far-reaching. For he uses a method of reduction which is only valid when the arguments to which it is applied are independent in the first sense, and assumes that it is valid if they are independent in the second sense. While his theorems are true if all the propositions or events involved are independent in the first sense, they are not true, as he supposes them to be, if the events are independent only in the second sense. In some cases this mistake involves him in results so paradoxical that they might have led him to detect his fundamental error.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> Boole was almost certainly led into this error through supposing that the <em>data</em> of a problem can be of the form, “Prob.&nbsp;<span class="math inline">\(x = p\)</span>,” <em>i.e.</em>&nbsp;that it is sufficient to state that the probability of a proposition is such and such, without stating to what premisses this probability is referred.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></p>
+<p>It is interesting that De&nbsp;Morgan should have given, incidentally, a definition of independence almost identical with Boole’s second definition: “Two events are independent if the latter might have existed without the former, or the <span id="pg169" class="pagenum">169</span> former without the latter, for anything that we know to the contrary”<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a></p>
+<p><span id="s7" class="paranum"><strong>7.</strong></span> In many other cases errors have arisen, not through a misapprehension of the meaning of independence, but merely through careless assumptions of it, or through enunciating the Theorem of Multiplication without its qualifying condition. Mathematicians have been too eager to assume the legitimacy of those complicated processes of multiplying probabilities, for which the greater part of the mathematics of probability is engaged in supplying simplifications and approximate solutions. Even De&nbsp;Morgan was careless enough in one of his writings<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a> to enunciate the Multiplication Theorem in the following form: “The probability of the happening of two, three, or more events is the product of the probabilities of their happening separately (p.&nbsp;398)…. Knowing the probability of a compound event, and that of one of its components, we find the probability of the other by dividing the first by the second. This is a mathematical result of the last too obvious to require further proof (p.&nbsp;401).”</p>
+<p>An excellent and classic instance of the danger of wrongful assumptions of independence is given by the problem of determining the probability of throwing heads twice in two consecutive tosses of a coin. The plain man generally assumes without hesitation that the chance is&nbsp;<span class="math inline">\((\frac{1}{2})^2\)</span>. For the <em>à&nbsp;priori</em> chance of heads at the first toss is&nbsp;<span class="math inline">\(\frac{1}{2}\)</span>, and we might naturally suppose that the two events are independent,—since the mere fact of heads having appeared once can have no influence on the next toss. But this is not the case unless we know for certain that the coin is free from bias. If we do not know whether there is bias, or which way the bias lies, then it is reasonable to put the probability somewhat higher than&nbsp;<span class="math inline">\((\frac{1}{2})^2\)</span>. The <em>fact</em> of heads having appeared at the first toss is not the cause of heads appearing at the second also, but the <em>knowledge</em>, that the coin has fallen heads already, affects our forecast of its falling thus in the future, since heads in the past may have been due to a cause which will favour heads in the future. The possibility of bias in a coin, it may be noticed, <span id="pg170" class="pagenum">170</span> always favours ‘runs’; this possibility increases the probability both of ‘runs’ of heads and of ‘runs’ of tails.</p>
+<p>This point is discussed at some length in <a href="./ch29.html">Chapter&nbsp;XXIX</a>. and further examples will be given there. In this chapter, therefore, I will do no more than refer to an investigation by Laplace and to one real and one supposed fallacy of Independence of a type with which we shall not be concerned in <a href="./ch29.html">Chapter&nbsp;XXIX</a>.</p>
+<p><span id="s8" class="paranum"><strong>8.</strong></span><span id="ref-170"></span> Laplace, in so far as he took account at all of the considerations explained in <a href="#s7">§&nbsp;7</a>, discussed them under the heading of <em>Des inégalités inconnues qui peuvent exister entre les chances que l’on suppose égales</em>.<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a> In the case, that is to say, of the coin with unknown bias, he held that the true probability of heads even at the first toss differed from&nbsp;<span class="math inline">\(\frac{1}{2}\)</span> by an amount unknown. But this is not the correct way of looking at the matter. In the supposed circumstances the <em>initial</em> chances for heads and tails respectively at the first toss really are equal. What is not true is that the initial probability of ‘heads twice’ is equal to the probability of ‘heads once’ squared.</p>
+<p>Let us write ‘heads at first toss’ <span class="math inline">\(= h_1\)</span>; ‘heads at second toss’ <span class="math inline">\(= h_2\)</span>. Then <span class="math inline">\(h_1/h = h_2/h = \frac{1}{2}\)</span>, and <span class="math inline">\(h_1h_2/h = h_2/h_1h \cdot  h_1/h\)</span>. Hence <span class="math inline">\(h_1h_2/h = \{h_1/h\}^2\)</span> only if <span class="math inline">\(h_2/h_1h = h_2/h\)</span>, <em>i.e.</em>&nbsp;if the knowledge that heads has fallen at the first toss does not affect in the least the probability of its falling at the second. In general, it is true that <span class="math inline">\(h_2/h_1h\)</span> will not differ greatly from&nbsp;<span class="math inline">\(h_2/h\)</span> (for relative to most hypotheses heads at the first toss will <em>not much</em> influence our expectation of heads at the second), and <span class="math inline">\(\frac{1}{4}\)</span>&nbsp;will, therefore, give a good approximation to the required probability. Laplace suggests an ingenious method by which the divergence may be diminished. If we throw two coins and define ‘heads’ at any toss as the face thrown by the second coin, he discusses the probability of ‘heads twice running’ with the first coin. The solution of this problem involves, of course, particular assumptions, but they are of a kind more likely to be realised in practice than the complete absence of bias. As Laplace does not state them, and as his proof is incomplete, it may be worth while to give a proof in detail.</p>
+<p>Let <span class="math inline">\(h_1\)</span>,&nbsp;<span class="math inline">\(t_1\)</span>, <span class="math inline">\(h_2\)</span>,&nbsp;<span class="math inline">\(t_2\)</span> denote heads and tails respectively with the first and second coins respectively at the first toss, and <span class="math inline">\(h_1'\)</span>,&nbsp;<span class="math inline">\(t_1'\)</span>, <span class="math inline">\(h_2'\)</span>,&nbsp;<span class="math inline">\(t_2'\)</span> the corresponding events at the second toss, then <span id="pg171" class="pagenum">171</span> the probability (with the above convention) of ‘heads twice running,’ <em>i.e.</em>&nbsp;agreement between the two coins twice running, is <span class="math display">\[(h_2h_2' + t_2t_2')(h_1h_1' + t_1t_1')/h
+  = (h_2h_2' + t_2t_2')/(h_1h_1' + t_1t_1', h) \cdot  (h_1h_1' + t_1t_1')/h.\]</span> Since <span class="math inline">\(h_2h_2'/(h_1h_1' + t_1t_1', h) = t_2t_2'/(h_1h_1' + t_1t_1', h)\)</span> by the Principle of Indifference, and <span class="math inline">\(h_2h_2't_2t_2'/h = 0\)</span>. <span class="math display">\[\therefore (h_2h_2' + t_2t_2')/(h_1h_1' + t_1t_1', h)
+  = 2 \cdot  h_2h_2'/(h_1h_1' + t_1t_1', h)
+  \text{ by~(24.1).}\]</span></p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}c}
+\text{Similarly} &amp; \displaystyle (h_1h_1' + t_1t_1')/h = 2h_1h_1'/h.
+\end{array}\]</span></p>
+<p>We may assume that <span class="math inline">\(h_1/h_1'h = h_1/h\)</span>, <em>i.e.</em>&nbsp;that heads with one coin is irrelevant to the probability of heads with the other; and <span class="math inline">\(h_1/h = h_1'/h = \frac{1}{2}\)</span> by the Principle of Indifference, so that <span class="math display">\[\begin{align*}
+(h_1h_1' + t_1t_1')/h = 2\left(\tfrac{1}{2}\right)^2
+  &amp;= \tfrac{1}{2}.\\
+\therefore (h_2h_2' + t_2t_2')(h_1h_1' + t_1t_1')/h
+  &amp;= 2h_2h_2'/(h_1h_1' + t_1t_1', h) \cdot  \tfrac{1}{2}\\
+  &amp;=  h_2h_2'/(h_1h_1' + t_1t_1', h)\\
+  &amp;= \tfrac{1}{2} h_2/(h_2', h_1h_1' + t_1t_1', h),
+\end{align*}\]</span> since, <span class="math inline">\((h_1h_1' + t_1t_1')\)</span> being irrelevant to <span class="math inline">\(h'_2/h\)</span>, <span class="math inline">\(h'_2/(h_1h_1' + t_1t_1',\,h) =
+h_2'/h = \frac{1}{2}\)</span>.</p>
+<p>Now <span class="math inline">\(h_2/(h_2', h_1h_1' + t_1t_1', h)\)</span> is greater than&nbsp;<span class="math inline">\(\frac{1}{2}\)</span>, since the fact of the coins having agreed once may be <em>some</em> reason for supposing they will agree again. But it is less than&nbsp;<span class="math inline">\(h_2/h_1h\)</span>: for we may assume that <span class="math inline">\(h_2/(h_2', h_1h_1' + t_1t_1', h)\)</span> is less than <span class="math inline">\(h_2/(h_2', h_1h_1', h)\)</span>, and also that <span class="math inline">\(h_2/(h_2', h_1h_1', h) = h_2/h_1h\)</span>, <em>i.e.</em>&nbsp;that heads twice running with one coin does not increase the probability of heads twice running with a different coin. Laplace’s method of tossing, therefore, yields with these assumptions, more or less legitimate according to the content of&nbsp;<span class="math inline">\(h\)</span>, a probability nearer to&nbsp;<span class="math inline">\(\frac{1}{4}\)</span> than is <span class="math inline">\(h_1h_2/h\)</span>. If <span class="math inline">\(h_2/(h_2', h_1h_1' + t_1t_1', h) = \frac{1}{2}\)</span>, then the probability is exactly&nbsp;<span class="math inline">\(\frac{1}{4}\)</span>.</p>
+<p><span id="s9" class="paranum"><strong>9.</strong></span> Two other examples will complete this rather discursive commentary. It has been supposed that by the Principle of Indifference the probability of the existence of iron upon Sirius is&nbsp;<span class="math inline">\(\frac{1}{2}\)</span>, and that similarly the probability of the existence there of any other element is also&nbsp;<span class="math inline">\(\frac{1}{2}\)</span>. The probability, therefore, that not one of the <span class="math inline">\(68\)</span>&nbsp;terrestrial elements will be found on Sirius is&nbsp;<span class="math inline">\((\frac{1}{2})^{68}\)</span>, and that at least one will be found there is <span class="math inline">\(1 - \left(\frac{1}{2}\right)^{68}\)</span> or approximately certain. This argument, or a similar one, has been seriously advanced. It would seem to prove also, amongst <span id="pg172" class="pagenum">172</span> many other things, that at least one college exactly resembling some college at either Oxford or Cambridge will almost certainly be found on Sirius. The fallacy is partly due, as has been pointed out by Von&nbsp;Kries and others, to an illegitimate use of the Principle of Indifference. The probability of iron on Sirius is <em>not</em>&nbsp;<span class="math inline">\(\frac{1}{2}\)</span>. But the result is also due to the fallacy of false independence. It is assumed that the known existence of <span class="math inline">\(67\)</span>&nbsp;terrestrial elements on Sirius would not increase the probability of the sixty-eighth’s being found there also, and that their known absence would not decrease the sixty-eighth’s probability.<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a></p>
+<p><span id="s10" class="paranum"><strong>10.</strong></span> The other example is that of Maxwell’s classic mistake in the theory of gases.<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a> According to this theory molecules of gas move with great velocity in every direction. Both the directions and velocities are unknown, but the probability that a molecule has a given velocity is a function of that velocity and is independent of the direction. The maximum velocity and the mean velocity vary with the temperature. Maxwell seeks to determine, on these conditions alone, the probability that a molecule has a given velocity. His argument is as follows:</p>
+<p>If <span class="math inline">\(\phi(x)\)</span> represents the probability that the component of velocity parallel to the axis of&nbsp;<span class="math inline">\(X\)</span> is&nbsp;<span class="math inline">\(x\)</span>, the probability that the velocity has components <span class="math inline">\(x\)</span>,&nbsp;<span class="math inline">\(y\)</span>,&nbsp;<span class="math inline">\(z\)</span> parallel to the three axes is <span class="math inline">\(\phi(x)\phi(y)\phi(z)\)</span>. Thus if <span class="math inline">\(F(v)\)</span> represents the probability of a total velocity&nbsp;<span class="math inline">\(v\)</span>, we have <span class="math inline">\(\phi(x)\phi(y)\phi(z)=F(v)\)</span>, where <span class="math inline">\(v^2 = x^2 + y^2 + z^2\)</span>. It is not difficult to deduce from this (assuming that the <span id="pg173" class="pagenum">173</span> functions are analytical) that <span class="math inline">\(\phi(x)\)</span>&nbsp;must be of the form <span class="math inline">\(Ge^{-k^2x^2}\)</span>.</p>
+<p>It is generally agreed at the present time that this result is erroneous. But the nature of the error is, I think, quite different from what it is commonly supposed to be.</p>
+<p>Bertrand,<a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a> Poincaré,<a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a> and Von&nbsp;Kries,<a href="#fn16" class="footnote-ref" id="fnref16" role="doc-noteref"><sup>16</sup></a> all cite this argument of Maxwell’s as an illustration of the fallacy of Independence; and argue that <span class="math inline">\(\phi(x)\)</span>,&nbsp;<span class="math inline">\(\phi(y)\)</span>, and&nbsp;<span class="math inline">\(\phi(z)\)</span> cannot, as he assumes, represent independent probabilities, if, as he also assumes, the probability of a velocity is a function of that velocity. But it is not in this way that the error in the result really arises. If we do not know <em>what</em> function of the velocity the probability of that velocity is, a knowledge of the velocity parallel to the axes of <span class="math inline">\(x\)</span>&nbsp;and&nbsp;<span class="math inline">\(y\)</span> tells us nothing about the velocity parallel to the axis of&nbsp;<span class="math inline">\(z\)</span>. Maxwell was, I think, quite right to hold that a mere assumption that the probability of a velocity is <em>some</em> function of that velocity, does <em>not</em> interfere with the mutual independence of statements as to the velocity parallel to each of the three axes. Let us denote the proposition, ‘the velocity parallel to the axis of&nbsp;<span class="math inline">\(X\)</span> is&nbsp;<span class="math inline">\(x\)</span>’ by <span class="math inline">\(X(x)\)</span>, the corresponding propositions relative to the axes of <span class="math inline">\(Y\)</span> and&nbsp;<span class="math inline">\(Z\)</span> by <span class="math inline">\(Y(y)\)</span> and&nbsp;<span class="math inline">\(Z(z)\)</span>, and the proposition ‘the total velocity is&nbsp;<span class="math inline">\(v\)</span>’ by&nbsp;<span class="math inline">\(V(v)\)</span>; and let <span class="math inline">\(h\)</span>&nbsp;represent our <em>à&nbsp;priori</em> data. Then if <span class="math inline">\(X(x)/h = \phi(x)\)</span> it is a justifiable inference from the Principle of Indifference that <span class="math inline">\(Y(y)/h = \phi(y)\)</span> and <span class="math inline">\(Z(z)/h = \phi(z)\)</span>. Maxwell infers from this that <span class="math inline">\(X(x)Y(y)Z(z)/h = \phi(x)\phi(y)\phi(z)\)</span>. That is to say, he assumes that <span class="math inline">\(Y(y)/X(x) \cdot  h = Y(y)/h\)</span> and that <span class="math inline">\(Z(z)/Y(y) \cdot  X(x) \cdot  h = Z(z)/h\)</span>. I do not agree with the authorities cited above that this is illegitimate. So long as we do not know what function of the total velocity the probability of that velocity is, a knowledge of the velocities parallel to the axes of <span class="math inline">\(x\)</span> and&nbsp;<span class="math inline">\(y\)</span> has no bearing on the probability of a given velocity parallel to the axis of&nbsp;<span class="math inline">\(z\)</span>. But Maxwell goes on to infer that <span class="math inline">\(X(x)Y(y)Z(z)/h = V(v)/h\)</span> where <span class="math inline">\(v^2 = x^2 + y^2 + z^2\)</span>. It is here, and in a very elementary way, that the error creeps in. The propositions <span class="math inline">\(X(x)Y(y)Z(z)\)</span> and&nbsp;<span class="math inline">\(V(v)\)</span> are <em>not</em> equivalent. The latter follows from the former, but the former does not follow from the latter. There is more than one set of values <span class="math inline">\(x\)</span>,&nbsp;<span class="math inline">\(y\)</span>,&nbsp;<span class="math inline">\(z\)</span>, <span id="pg174" class="pagenum">174</span> which will yield the same value <span class="math inline">\(v\)</span>. Thus the probability <span class="math inline">\(V(v)/h\)</span> is much greater than the probability <span class="math inline">\(X(x)Y(y)Z(z)/h\)</span>. As we do not know the direction of the total velocity <span class="math inline">\(v\)</span>, there are many ways, not inconsistent with our <em>data</em>, of resolving it into components parallel to the axes. Indeed I think it is a legitimate extension of the preceding argument to put <span class="math inline">\(V(v)/h = \phi(v)\)</span>; for there is no reason for thinking differently about the direction <span class="math inline">\(V\)</span> from what we think about the direction <span class="math inline">\(X\)</span>.</p>
+<p>A difficulty analogous to this occurs in discussing the problem of the dispersion of bullets over a target—a subject round which, on account of a curiosity which it seems to have raised in the minds of many students of probability, a literature has grown up of a bulk disproportionate to its importance.</p>
+<p><span id="s11" class="paranum"><strong>11.</strong></span> I now pass to the Principle of Inverse Probability, a theorem of great importance in the history of the subject. With various arguments which have been based upon it I shall deal in <a href="./ch30.html">Chapter&nbsp;XXX</a>. But it will be convenient to discuss here the history of the Principle itself and of attempts at proving it.</p>
+<p>It first makes its appearance somewhat late in the history of the subject. Not until 1763, when Bayes’s theorem was communicated to the Royal Society,<a href="#fn17" class="footnote-ref" id="fnref17" role="doc-noteref"><sup>17</sup></a> was a rule for the determination of inverse probabilities explicitly enunciated. It is true that solutions to inductive problems requiring an implicit and more or less fallacious use of the inverse principle had already been propounded, notably by Daniel Bernoulli in his investigations into the statistical evidence in favour of inoculation.<a href="#fn18" class="footnote-ref" id="fnref18" role="doc-noteref"><sup>18</sup></a> But the appearance of Bayes’s <em>Memoir</em> marks the beginning of a new stage of development. It was followed in 1767 by a contribution from Michell<a href="#fn19" class="footnote-ref" id="fnref19" role="doc-noteref"><sup>19</sup></a> to the <em>Philosophical Transactions</em> on the distribution <span id="pg175" class="pagenum">175</span> of the stars, to which further reference will be made in <a href="./ch25.html">Chapter&nbsp;XXV</a>. And in 1774 the rule was clearly, though not quite accurately, enunciated by Laplace in his “Mémoire sur la probabilité des causes par les évènemens” (<em>Mémoires présentés à l’Académie des Sciences</em>, vol.&nbsp;vi., 1774). He states the principle as follows (p.&nbsp;623):</p>
+<p>“Si<span id="ref-175"></span> un évènement peut être produit par un nombre&nbsp;<span class="math inline">\(n\)</span> de causes différentes, les probabilités de l’existence de ces causes prises de l’évènement sont entre elles comme les probabilités de l’évènement prises de ces causes; et la probabilité de l’existence de chacune d’elles est égale à la probabilité de l’évènement prise de cette cause, divisée par la somme de toutes les probabilités de l’évènement prises de chacune de ces causes.”</p>
+<p>He speaks as if he intended to prove this principle, but he only gives explanations and instances without proof. The principle is not strictly true in the form in which he enunciates it, as will be seen on reference to theorems&nbsp;(38) of <a href="./ch14.html">Chapter&nbsp;XIV</a>.; and the omission of the necessary qualification has led to a number of fallacious arguments, some of which will be considered in <a href="./ch30.html">Chapter&nbsp;XXX</a>.</p>
+<p><span id="s12" class="paranum"><strong>12.</strong></span> The value and originality of Bayes’s <em>Memoir</em> are considerable, and Laplace’s method probably owes much more to it than is generally recognised or than was acknowledged by Laplace. The principle, often called by Bayes’s name, does not appear in his <em>Memoir</em> in the shape given it by Laplace and usually adopted since; but Bayes’s enunciation is strictly correct and his method of arriving at it shows its true logical connection with more fundamental principles, whereas Laplace’s enunciation gives it the appearance of a <em>new</em> principle specially introduced for the solution of causal problems. The following passage<a href="#fn20" class="footnote-ref" id="fnref20" role="doc-noteref"><sup>20</sup></a> gives, in my opinion, a right method of approaching the problem: “If there be two subsequent events, the probability of the second&nbsp;<span class="math inline">\(\dfrac{b}{N}\)</span> and the probability of both together&nbsp;<span class="math inline">\(\dfrac{P}{N}\)</span>, and, it being first discovered that the second event has happened, from hence I guess that the first event has also happened, the probability I am in the right is&nbsp;<span class="math inline">\(\dfrac{P}{b}\)</span>.” If the occurrence of the first event <span id="pg176" class="pagenum">176</span> is denoted by&nbsp;<span class="math inline">\(a\)</span> and of the second by&nbsp;<span class="math inline">\(b\)</span>, this corresponds to <span class="math inline">\(ab/h = a/bh \cdot  b/h\)</span> and therefore <span class="math inline">\(a/bh = \dfrac{ab/h}{b/h}\)</span>; for <span class="math inline">\(ab/h = \dfrac{P}{N}\)</span>, <span class="math inline">\(b/h = \dfrac{b}{N}\)</span>, <span class="math inline">\(a/bh = \dfrac{P}{b}\)</span>. The direct and indeed fundamental dependence of the inverse principle on the rule for compound probabilities was not appreciated by Laplace.</p>
+<p><span id="s13" class="paranum"><strong>13.</strong></span> A number of proofs of the theorem have been attempted since Laplace’s time, but most of them are not very satisfactory, and are generally couched in such a form that they do no more than recommend the plausibility of their thesis. Mr.&nbsp;McColl<a href="#fn21" class="footnote-ref" id="fnref21" role="doc-noteref"><sup>21</sup></a> gave a symbolic proof, closely resembling theorem&nbsp;(38) when differences of symbolism are allowed for; and a very similar proof has also been given by A.&nbsp;A. Markoff.<a href="#fn22" class="footnote-ref" id="fnref22" role="doc-noteref"><sup>22</sup></a> I am not acquainted with any other rigorous discussion of it.</p>
+<p>Von Kries<a href="#fn23" class="footnote-ref" id="fnref23" role="doc-noteref"><sup>23</sup></a> presents the most interesting and careful example of a type of proof which has been put forward in one shape or another by a number of writers. We have initially, according to this view, a certain number of hypothetical possibilities, all equally probable, some favourable and some unfavourable to our conclusion. Experience, or rather knowledge that the event has happened, rules out a number of these alternatives, and we are left with a field of possibilities narrower than that with which we started. Only part of the original field or <em>Spielraum</em> of possibility is now admissible (<em>zulässig</em>). Causes have <em>à&nbsp;posteriori</em> probabilities which are proportional to the extent of their occurrence in the now restricted field of possibility.</p>
+<p>There is much in this which seems to be true, but it hardly amounts to a proof. The whole discussion is in reality an appeal to intuition. For how do we know that the possibilities admissible <em>à&nbsp;posteriori</em> are still, as they were assumed to be <em>à&nbsp;priori</em>, equal possibilities? Von&nbsp;Kries himself notices that there is a difficulty; and I do not see how he is to avoid it, except by the introduction of an axiom.</p>
+<p>This was in fact the course taken by Professor Donkin in 1851, in an article which aroused some interest in the <em>Philosophical <span id="pg177" class="pagenum">177</span> Magazine</em> at the time, but which has since been forgotten. Donkin’s theory is, however, of considerable interest. He laid down as one of the fundamental principles of probability the following:<a href="#fn24" class="footnote-ref" id="fnref24" role="doc-noteref"><sup>24</sup></a></p>
+<p>“If there be any number of mutually exclusive hypotheses <span class="math inline">\(h_1h_2h_3 \ldots\)</span> of which the probabilities relative to a particular state of information are <span class="math inline">\(p_1p_2p_3 \ldots\)</span>, and if new information be gained which changes the probabilities of some of them, suppose of <span class="math inline">\(h_{m+1}\)</span>&nbsp;and all that follow, without having otherwise any reference to the rest, then the probabilities of these latter have the <em>same ratios</em> to one another, <em>after</em> the new information, that they had before.”<a href="#fn25" class="footnote-ref" id="fnref25" role="doc-noteref"><sup>25</sup></a></p>
+<p>Donkin goes on to say that the most important case is where the new information consists in the knowledge that some of the hypotheses must be rejected, without any further information as to those of the original set which are retained. This is the proposition which Von&nbsp;Kries requires.</p>
+<p>As it stands, the phrase “without having otherwise any reference to the rest” obviously lacks precision. An interpretation, however, <em>can</em> be put upon it, with which the principle is true. If, given the old information and the truth of one of the hypotheses <span class="math inline">\(h_1 \ldots h_m\)</span> to the exclusion of the rest, the probability of what is conveyed by the new information is the <em>same</em> whichever of the hypotheses <span class="math inline">\(h_1 \ldots h_m\)</span> has been taken, then Donkin’s principle is valid. For let <span class="math inline">\(a\)</span>&nbsp;be the old information, <span class="math inline">\(a'\)</span>&nbsp;the new, and let <span class="math inline">\(h_r/a = p_r\)</span>, <span class="math inline">\(h_r/aa' = p_r'\)</span>; then <span class="math display">\[p_r' = h_r/aa' = \frac{h_ra'/a}{a/'a} = \frac{a'/h_ra \cdot  p_r}{a'/a},\]</span> <span class="math inline">\(\therefore \dfrac{p_r'}{p_r} = p_s'/p_s\)</span>, etc., if <span class="math inline">\(a'/h_ra = a'/h_sa\)</span>, which is the condition already explained.</p>
+<p><span id="s14" class="paranum"><strong>14.</strong></span> Difficulties connected with the Inverse Principle have arisen, however, not so much in attempts to <em>prove</em> the principle as in those to <em>enunciate</em> it—though it may have been the lack <span id="pg178" class="pagenum">178</span> of a rigorous proof that has been responsible for the frequent enunciation of an inaccurate principle.</p>
+<p>It will be noticed that in the formula&nbsp;(38.2) the <em>à&nbsp;priori</em> probabilities of the hypotheses <span class="math inline">\(a_1\)</span>&nbsp;and&nbsp;<span class="math inline">\(a_2\)</span> drop out if <span class="math inline">\(p_1 = p_2\)</span>, and the results can then be expressed in a much simpler shape. This is the shape in which the principle is enunciated by Laplace for the <em>general</em> case,<a href="#fn26" class="footnote-ref" id="fnref26" role="doc-noteref"><sup>26</sup></a> and represents the uninstructed view expressed with great clearness by De&nbsp;Morgan:<a href="#fn27" class="footnote-ref" id="fnref27" role="doc-noteref"><sup>27</sup></a> “Causes are likely or unlikely, just in the same proportion that it is likely or unlikely that observed events should follow from them. The most probable cause is that from which the observed event could most easily have arisen.” If this were true the principle of Inverse Probability would certainly be a most powerful weapon of proof, even equal, perhaps, to the heavy burdens which have been laid on it. But the proof given in <a href="./ch14.html">Chapter&nbsp;XIV</a>. makes plain the necessity in general of taking into account the <em>à&nbsp;priori</em> probabilities of the possible causes. Apart from formal proof this necessity commends itself to careful reflection. If a cause is very improbable in itself, the occurrence of an event, which might very easily follow from it, is not necessarily, so long as there are other possible causes, strong evidence in its favour. Amongst the many writers who, forgetting the theoretic qualification, have been led into actual error, are philosophers as diverse as Laplace, De&nbsp;Morgan, Jevons, and Sigwart, Jevons<a href="#fn28" class="footnote-ref" id="fnref28" role="doc-noteref"><sup>28</sup></a> going so far as to maintain that the fallacious principle he enunciates is “that which common sense leads us to adopt almost instinctively.”</p>
+<p><span id="s15" class="paranum"><strong>15.</strong></span> The theory of the combination of premisses dealt with in <a href="./ch14.html#s7">§§&nbsp;7</a>,&nbsp;8 of <a href="./ch14.html">Chapter&nbsp;XIV</a>. has not often been discussed, and the history of it is meagre. Archbishop Whately<a href="#fn29" class="footnote-ref" id="fnref29" role="doc-noteref"><sup>29</sup></a> was led astray <span id="pg179" class="pagenum">179</span> by a superficial error, and De&nbsp;Morgan, adopting the same mistaken rule, pushed it to the point of absurdity.<a href="#fn30" class="footnote-ref" id="fnref30" role="doc-noteref"><sup>30</sup></a> Bishop Terrot<a href="#fn31" class="footnote-ref" id="fnref31" role="doc-noteref"><sup>31</sup></a> approached the question more critically. Boole’s<a href="#fn32" class="footnote-ref" id="fnref32" role="doc-noteref"><sup>32</sup></a> last and most considered contribution to the subject of probability dealt with the same topic. I know of no discussion of it during the past sixty years.</p>
+<p>Boole’s treatment is full and detailed. He states the problem as follows: “Required the probability of an event&nbsp;<span class="math inline">\(z\)</span>, when two circumstances <span class="math inline">\(x\)</span>&nbsp;and&nbsp;<span class="math inline">\(y\)</span> are known to be present,—the probability of the event&nbsp;<span class="math inline">\(z\)</span>, when we know only of the existence of the circumstances&nbsp;<span class="math inline">\(x\)</span>, being&nbsp;<span class="math inline">\(p\)</span>, and the probability, when we only know of the existence of&nbsp;<span class="math inline">\(y\)</span>, being&nbsp;<span class="math inline">\(q\)</span>.”<a href="#fn33" class="footnote-ref" id="fnref33" role="doc-noteref"><sup>33</sup></a> His solution, however, is vitiated by the fundamental error examined in <a href="#s6">§&nbsp;6</a> above. Two of his conclusions may be mentioned for their plausibility, but neither is valid.</p>
+<p>“If the causes in operation, or the testimonies borne,” he <span id="pg180" class="pagenum">180</span> argues, “are, separately, such as to leave the mind in a state of equipoise as respects the event whose probability is sought, united they will but produce the same effect.” If, that is to say, <span class="math inline">\(a/h_1 = \frac{1}{2}\)</span> and <span class="math inline">\(a/h_2 = \frac{1}{2}\)</span>, he concludes that <span class="math inline">\(a/h_1h_2 = \frac{1}{2}\)</span>. The plausibility of this is superficial. Consider, for example, the following instance: <span class="math inline">\(h_1 =\)</span> <span class="math inline">\(A\)</span>&nbsp;is black and <span class="math inline">\(B\)</span>&nbsp;is black or white, <span class="math inline">\(h_2 =\)</span> <span class="math inline">\(B\)</span>&nbsp;is black and <span class="math inline">\(A\)</span>&nbsp;is black or white, <span class="math inline">\(a =\)</span> both <span class="math inline">\(A\)</span>&nbsp;and&nbsp;<span class="math inline">\(B\)</span> are black. Boole also concluded without valid reason that <span class="math inline">\(a/h_1h_2\)</span> increases, the greater the <em>à&nbsp;priori</em> improbability of the combination&nbsp;<span class="math inline">\(h_1h_2\)</span>.</p>
+<p><span id="s16" class="paranum"><strong>16.</strong></span><span id="ref-180"></span> The theory of “Testimony” itself, the theory, that is to say, of the combination of the evidence of witnesses, has occupied so considerable a space in the traditional treatment of Probability that it will be worth while to examine it briefly. It may, however, be safely said that the principal conclusions on the subject set out by Condorcet, Laplace, Poisson, Cournot, and Boole, are demonstrably false. The interest of the discussion is chiefly due to the memory of these distinguished failures.</p>
+<p>It seems to have been generally believed by these and other logicians and mathematicians<a href="#fn34" class="footnote-ref" id="fnref34" role="doc-noteref"><sup>34</sup></a> that the probability of two witnesses speaking the truth, who are independent in the sense that there is no collusion between them, is always the product of the probabilities that each of them separately will speak the truth.<a href="#fn35" class="footnote-ref" id="fnref35" role="doc-noteref"><sup>35</sup></a> On this basis conclusions such as the following, for example, are arrived at:</p>
+<p><span class="math inline">\(X\)</span>&nbsp;and&nbsp;<span class="math inline">\(Y\)</span> are independent witnesses (<em>i.e.</em>&nbsp;there is no collusion between them). The probability that <span class="math inline">\(X\)</span>&nbsp;will speak the truth is&nbsp;<span class="math inline">\(x\)</span>, that <span class="math inline">\(Y\)</span>&nbsp;will speak the truth is&nbsp;<span class="math inline">\(y\)</span>. <span class="math inline">\(X\)</span>&nbsp;and&nbsp;<span class="math inline">\(Y\)</span> agree in a particular statement. The chance that this statement is true is <span class="math display">\[\frac{xy}{xy + (1 - x)(1 - y)}.\]</span> For the chance that they both speak the truth is&nbsp;<span class="math inline">\(xy\)</span>, and the chance that they both speak falsely is&nbsp;<span class="math inline">\((1-x)(1-y)\)</span>. As, in this <span id="pg181" class="pagenum">181</span> case, our hypothesis is that they agree, these two alternatives are exhaustive; whence the above result, which may be found in almost every discussion of the subject.</p>
+<p>The fallacy of such reasoning is easily exposed by a more exact statement of the problem. For let <span class="math inline">\(a_1\)</span> stand for “<span class="math inline">\(X_1\)</span>&nbsp;asserts&nbsp;<span class="math inline">\(a\)</span>,” and let <span class="math inline">\(a/a_1h = x_1\)</span>, where&nbsp;<span class="math inline">\(h\)</span>, our general data, is by itself irrelevant to&nbsp;<span class="math inline">\(a\)</span>, <em>i.e.</em>, <span class="math inline">\(x_1\)</span>&nbsp;is the probability that a statement is true of which we only know that <span class="math inline">\(X_1\)</span> has asserted it. Similarly let us write <span class="math inline">\(b/b_2h = x_2\)</span> where <span class="math inline">\(b_2\)</span>&nbsp;stands for “<span class="math inline">\(X_2\)</span>&nbsp;asserts&nbsp;<span class="math inline">\(b\)</span>.” The above argument then assumes that, if <span class="math inline">\(X_1\)</span> and&nbsp;<span class="math inline">\(X_2\)</span> are witnesses who are causally independent in the sense there is no collusion between them direct or indirect, <span class="math inline">\(ab/a_1b_2h = a/a_1h \cdot  b/b_2h = x_1x_2\)</span>.</p>
+<p>But <span class="math inline">\(ab/a_1b_2h = a/a_1bb_2h \cdot  b/a_1b_2h\)</span>, and this is not equal to <span class="math inline">\(x_1x_2\)</span> unless <span class="math inline">\(a/a_1bb_2h = a/a_1h\)</span> and <span class="math inline">\(b/a_1b_2h = b/b_2h\)</span>. It is not a sufficient condition for this, as seems usually to be supposed, that <span class="math inline">\(X_1\)</span>&nbsp;and&nbsp;<span class="math inline">\(X_2\)</span> should be witnesses causally independent of one another. It is also necessary that <span class="math inline">\(a\)</span> and&nbsp;<span class="math inline">\(b\)</span>, <em>i.e.</em>&nbsp;the propositions asserted by the witnesses, should be irrelevant to one another and also each of them irrelevant to the fact of the assertion of the other by a witness. If a knowledge of&nbsp;<span class="math inline">\(a\)</span> affects the probability either of&nbsp;<span class="math inline">\(b\)</span> or of&nbsp;<span class="math inline">\(b_1\)</span>, it is evident that the formula breaks down. In the one extreme case, where the assertions of the two contradict one another, <span class="math inline">\(ab/a_1b_2h = 0\)</span>. In the other extreme, where the two agree in the same assertion, <em>i.e.</em>&nbsp;where <span class="math inline">\(a \equiv b\)</span>, <span class="math inline">\(a/a_1bb_2h = 1\)</span> and not <span class="math inline">\(= a/a_1h\)</span>.</p>
+<p><span id="s17" class="paranum"><strong>17.</strong></span> The special problem of the agreement of witnesses, who make the same statement, can be best attacked as follows, a certain amount of simplification being introduced. Let the general data&nbsp;<span class="math inline">\(h\)</span> of the problem include the hypothesis that <span class="math inline">\(X_1\)</span> and&nbsp;<span class="math inline">\(X_2\)</span> are each asked and reply to a question to which there is only one correct answer. Let <span class="math inline">\(a_i =\)</span> “<span class="math inline">\(X_i\)</span>&nbsp;asserts&nbsp;<span class="math inline">\(a\)</span> in reply to the question,” and <span class="math inline">\(m_i =\)</span> “<span class="math inline">\(X_i\)</span>&nbsp;gives the correct answer to the question.” Then <span class="math display">\[m_1/a_1h = x_1 \text{ and } m_2/a_2h = x_2,\]</span> <span class="math inline">\(x_1\)</span> and&nbsp;<span class="math inline">\(x_2\)</span> being, in the conventional language of this problem, the “credibilities” of the witnesses. We have, since the witnesses agree and since <span class="math inline">\(a\)</span>&nbsp;follows from&nbsp;<span class="math inline">\(m_ia_i\)</span> and <span class="math inline">\(m_i\)</span>&nbsp;follows from&nbsp;<span class="math inline">\(aa_i\)</span>, <span class="math display">\[\begin{align*}
+m_1/a_1a_2h &amp;= m_1m_2/a_1a_2h = m_2/a_1a_2h;\\
+a/a_ih      &amp;= m_i/a_ih;\\
+a/a_im_ih   &amp;= 1;\quad m_i/aa_ih = 1.
+\end{align*}\]</span> Also, since the witnesses are, in the ordinary sense, “independent” <span id="pg182" class="pagenum">182</span> witnesses, <span class="math inline">\(a_2/a_1ah = a_2/ah\)</span> and <span class="math inline">\(a_2/a_1\bar{a}h = a_2/\bar{a}h\)</span>; that is to say, the probability of <span class="math inline">\(X_2\)</span>’s asserting&nbsp;<span class="math inline">\(a\)</span> is independent of the fact of <span class="math inline">\(X_1\)</span>’s having asserted&nbsp;<span class="math inline">\(a\)</span>, given we know that <span class="math inline">\(a\)</span>&nbsp;is, in fact, true or false, as the case may be.</p>
+<p>The probability that, if the witnesses agree, their assertion is true is <span class="math display">\[\begin{gather*}
+a/a_1a_2h = m_1/a_1a_2h = \frac{m_1a_2/a_1h}{a_2/a_1h} \\
+  = \frac{a_2/a_1m_1h . m_1/a_1 h}{a_2a/a_1h + a_2\bar{a}/a_1 h}
+  = \frac{a_2/a_1ah . x_1}{a_2/a_1ah . x_1 + a_2/a_1\bar{a}h . (1 - x_2)}.
+\end{gather*}\]</span> If this is to be equal to <span class="math inline">\(\dfrac{x_1x_2}{x_1x_2 + (1 - x_1)(1 - x_2)}\)</span>, we must have <span class="math display">\[\frac{a_2/a_1ah}{a_2/a_1\bar{a}h} = \frac{x_2}{1 - x_2}.\]</span></p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}r@{}l}
+\text{Now} &amp; \displaystyle \frac{a_2/a_1ah}{a_2/a_1\bar{a}h} &amp; \displaystyle{}= \frac{a_2/ah}{a_2/\bar{a}h} \text{ by the hypothesis of ``independence''} \\
+&amp;  &amp; \displaystyle{}= \frac{aa_2/h}{\bar{a}a_2/h} . \frac{\bar{a}/h}{a/h}
+   = \frac{a/a_2h}{\bar{a}/a_2 h} . \frac{\bar{a}/h}{a/h} \\
+&amp;  &amp; \displaystyle{}= \frac{x_2}{1 - x_2} . \frac{\bar{a}/h}{a/h}.
+\end{array}\]</span></p>
+<p>This then is the assumption which has tacitly slipped into the conventional formula,—that <span class="math inline">\(a/h =\bar{a}/h = \frac{1}{2}\)</span>. It is assumed, that is to say, that any proposition taken at random is as likely as not to be true, so that <em>any</em> answer to a given question is, <em>à&nbsp;priori</em>, as likely as not to be correct. Thus the conventional formula ought to be employed only in those cases where the answer which the “independent” witnesses agree in giving is, <em>à&nbsp;priori</em> and apart from their agreement, as likely as not.</p>
+<p><span id="s18" class="paranum"><strong>18.</strong></span> A somewhat similar confusion has led to the controversy as to whether and in what manner the <em>à&nbsp;priori</em> improbability of a statement modifies its credibility in the mouth of a witness whose degree of reliability is known. The fallacy of attaching the same weight to a testimony regardless of the character of what is asserted, is pointed out, of course, by Hume in the <em>Essay on Miracles</em>, and his argument, that the great <em>à&nbsp;priori</em> improbability of some assertions outweighs the force of testimony otherwise reliable, depends on the avoidance of it. The correct is also taken by Laplace in his <em>Essai philosophique</em> (pp.&nbsp;98–102), <span id="pg183" class="pagenum">183</span> where he argues that a witness is less to be believed when he asserts an extraordinary fact, declaring the opposite view (taken by Diderot in the article on “Certitude” in the <em>Encyclopédie</em>) to be inconceivable before “le simple bon sens.”</p>
+<p>The manner in which the resultant probability is affected depends upon the precise meaning we attach to “degree of reliability” or “coefficient of credibility.” If a witness’s credibility is represented by&nbsp;<span class="math inline">\(x\)</span>, do we mean that, if <span class="math inline">\(a\)</span>&nbsp;is the true answer, the probability of his giving it is&nbsp;<span class="math inline">\(x\)</span>, or do we mean that if he answers&nbsp;<span class="math inline">\(a\)</span> the probability of <span class="math inline">\(a\)</span>’s being true is&nbsp;<span class="math inline">\(x\)</span>? These two things are not equivalent.</p>
+<p>Let <span class="math inline">\(a_1\)</span> stand for “<span class="math inline">\(a\)</span>&nbsp;is asserted by the witness”; <span class="math inline">\(h_1\)</span>&nbsp;for our evidence bearing on the witness’s veracity; and <span class="math inline">\(h_2\)</span>&nbsp;for other evidence bearing on the truth of&nbsp;<span class="math inline">\(a\)</span>. Let <span class="math inline">\(a/h_1h_2\)</span>, <em>i.e.</em>&nbsp;the <em>à&nbsp;priori</em> probability of&nbsp;<span class="math inline">\(a\)</span> apart from our knowledge of the fact that the witness has asserted it, be represented by&nbsp;<span class="math inline">\(p\)</span>.</p>
+<p>Let <span class="math inline">\(a/a_1h_1 = x_1\)</span> and <span class="math inline">\(a_1/ah_1 = x_2\)</span>; so that <span class="math inline">\(x_1 = \dfrac{a/h_1}{a_1/h_1} \cdot  x_2\)</span>. In general <span class="math inline">\(a/h_1 \ne a_1/h_1\)</span>. Do we mean by the witness’s credibility <span class="math inline">\(x_1\)</span> or&nbsp;<span class="math inline">\(x_2\)</span>?</p>
+<p>We require <span class="math inline">\(a/a_1h_1h_2\)</span>.</p>
+<p>Let <span class="math inline">\(a_1/\bar{a}h_1 = r\)</span>, <em>i.e.</em>&nbsp;the probability, apart from our special knowledge concerning&nbsp;<span class="math inline">\(a\)</span>, that, if <span class="math inline">\(a\)</span>&nbsp;is false, the witness will hit on that particular falsehood. <span class="math display">\[\begin{align*}
+a/a_1h_1h_2
+  &amp;= \frac{a_1/ah_1h_2 \cdot  a/h_1h_2}{a_1/h_1h_2}
+   = \frac{x_2p}{a_1a/h_1h_2 + a_1\bar{a}/h_1h_2}\\
+  &amp;= \frac{x_2p}{x_2p + a_1/\bar{a}h_1h_2 \cdot  (1 - p)}
+   = \frac{x_2p}{x_2p + r(1 - p)};
+\end{align*}\]</span> for <span class="math inline">\(a_1/ah_1h_2 = a_1/ah_1\)</span> and <span class="math inline">\(a_1/\bar{a}h_1h_2 = a_1/\bar{a}h_1\)</span>, since, given <em>certain</em> knowledge concerning&nbsp;<span class="math inline">\(a\)</span>, <span class="math inline">\(h_2\)</span>&nbsp;is irrelevant to the probability of&nbsp;<span class="math inline">\(a_1\)</span>.</p>
+<p><span id="s19" class="paranum"><strong>19.</strong></span> Generally speaking, all problems, in regard to the combination of testimonies or to the combination of evidence derived from testimony with evidence derived from other sources, may be treated as special instances of the general problem of the combination of arguments. Beyond pointing out the above plausible fallacies, there is little to add. Mr.&nbsp;W.&nbsp;E. Johnson, however, has proposed a method of defining credibility, which is sometimes valuable, because it regards the witness’s credibility not absolutely, but with reference to a given type of question, <span id="pg184" class="pagenum">184</span> so that it enables us to measure the force of the witness’s testimony under special circumstances. If <span class="math inline">\(a\)</span>&nbsp;represents the fact of <span class="math inline">\(A\)</span>’s testimony regarding&nbsp;<span class="math inline">\(x\)</span>, then we may define <span class="math inline">\(A\)</span>’s credibility for&nbsp;<span class="math inline">\(x\)</span> as&nbsp;<span class="math inline">\(\alpha\)</span>, where <span class="math inline">\(\alpha\)</span>&nbsp;is given by the equation <span class="math display">\[x/ah = x/h + \alpha\sqrt{x/h \cdot  \bar{x}/h};\]</span> so that <span class="math inline">\(\alpha\sqrt{x/h \cdot  \bar{x}/h}\)</span> measures the amount by which <span class="math inline">\(A\)</span>’s&nbsp;assertion of&nbsp;<span class="math inline">\(x\)</span> increases its probability.</p>
+<p><span id="s20" class="paranum"><strong>20.</strong></span> One of the most ancient problems in probability is concerned with the gradual diminution of the probability of a past event, as the length of the tradition increases by which it is established. Perhaps the most famous solution of it is that propounded by Craig in his <em>Theologiae Christianae Principia Mathematica</em>, published in 1699.<a href="#fn36" class="footnote-ref" id="fnref36" role="doc-noteref"><sup>36</sup></a> He proves that suspicions of any history vary in the duplicate ratio of the times taken from the beginning of the history in a manner which has been described as a kind of parody of Newton’s <em>Principia</em>. “Craig,” says Todhunter, “concluded that faith in the Gospel so far as it depended on oral tradition expired about the year 880, and that so far as it depended on written tradition it would expire in the year 3150. Peterson by adopting a different law of diminution concluded that faith would expire in 1789.”<a href="#fn37" class="footnote-ref" id="fnref37" role="doc-noteref"><sup>37</sup></a> About the same time Locke raised the matter in chap.&nbsp;xvi.&nbsp;bk.&nbsp;iv.&nbsp;of the <em>Essay Concerning Human Understanding</em>: “Traditional testimonies the farther removed, the less their proof…. No Probability can rise higher than its first original.” This is evidently intended to combat the view that the long acceptance by the human race of a reputed fact is an additional argument <span id="pg185" class="pagenum">185</span> in its favour and that a long tradition increases rather than diminishes the strength of an assertion. “This is certain,” says Locke, “that what in one age was affirmed upon slight grounds, can never after come to be more valid in future ages, by being often repeated.” In this connection he calls attention to “a rule observed in the law of England, which is, that though the attested copy of a record be good proof, yet the copy of a copy never so well attested, and by never so credible witnesses, will not be admitted as a proof in Judicature.” If this is still a good rule of law, it seems to indicate an excessive subservience to the principle of the decay of evidence.</p>
+<p>But, although Locke affirms sound maxims, he gives no theory that can afford a basis for calculation. Craig, however, was the more typical professor of probability, and in attempting an algebraic formula he was the first of a considerable family. The last grand discussion of the problem took place in the columns of the <em>Educational Times</em>.<a href="#fn38" class="footnote-ref" id="fnref38" role="doc-noteref"><sup>38</sup></a> Macfarlane<a href="#fn39" class="footnote-ref" id="fnref39" role="doc-noteref"><sup>39</sup></a> mentions that four different solutions have been put forward by mathematicians of the problem: “<span class="math inline">\(A\)</span>&nbsp;says that <span class="math inline">\(B\)</span>&nbsp;says that a certain event took place; required the probability that the event did take place, <span class="math inline">\(p_1\)</span>&nbsp;and&nbsp;<span class="math inline">\(p_2\)</span> being <span class="math inline">\(A\)</span>’s&nbsp;and&nbsp;<span class="math inline">\(B\)</span>’s respective probabilities of speaking the truth.” Of these solutions only Cayley’s is correct.</p>
+
+
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>For some account of Cournot, see Chapter&nbsp;XXIV. <a href="#s3">§&nbsp;3</a>.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>“Notes on the Theory of Association of Attributes in Statistics,” <em>Biometrika</em>, vol.&nbsp;ii.&nbsp;p.&nbsp;125.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>See <a href="./ch08.html">Chapter&nbsp;VIII</a>.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Boole’s mistake was pointed out, accurately though somewhat obscurely, by H.&nbsp;Wilbraham in his review “On the Theory of Chances developed in Professor Boole’s <em>Laws of Thought</em>” (<em>Phil.&nbsp;Mag.</em>&nbsp;4th&nbsp;series, vol.&nbsp;vii., 1854). Boole failed to understand the point of Wilbraham’s criticism, and replied hotly, challenging him to impugn any individual results (“Reply to some Observations published by Mr.&nbsp;Wilbraham,” <em>Phil.&nbsp;Mag.</em>&nbsp;4th&nbsp;series, vol.&nbsp;viii., 1854). He returned to the same question in a paper entitled “On a General Method in the Theory of Probabilities,” <em>Phil.&nbsp;Mag.</em>&nbsp;4th&nbsp;series, vol.&nbsp;viii., 1854, where he endeavours to support his theory by an appeal to the Principle of Indifference. McColl, in his “Sixth Paper on Calculus of Equivalent Statements,” saw that Boole’s fallacy turned on his definition of Independence; but I do not think he understood, at least he does not explain, where precisely Boole’s mistake lay.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p><em>Laws of Thought</em>, p.&nbsp;255. The italics in this quotation are mine.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p><em>Op.&nbsp;cit.</em>&nbsp;p.&nbsp;258.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>There is an excellent instance of this, <em>Laws of Thought</em>, p.&nbsp;286. Boole discusses the problem: Given the probability&nbsp;<span class="math inline">\(p\)</span> of the disjunction ‘either&nbsp;<span class="math inline">\(Y\)</span> is true, or <span class="math inline">\(X\)</span>&nbsp;and&nbsp;<span class="math inline">\(Y\)</span> are false,’ required the probability of the conditional proposition, ‘If <span class="math inline">\(X\)</span>&nbsp;is true, <span class="math inline">\(Y\)</span>&nbsp;is true.’ The two propositions are formally equivalent; but Boole, through the error pointed out above, arrives at the result <span class="math inline">\(\dfrac{cp}{1 - p + cp}\)</span>, where <span class="math inline">\(c\)</span>&nbsp;is the probability of ‘If either <span class="math inline">\(Y\)</span>&nbsp;is true, or <span class="math inline">\(X\)</span>&nbsp;and&nbsp;<span class="math inline">\(Y\)</span> false, <span class="math inline">\(X\)</span>&nbsp;is true.’ His explanation of the paradox amounts to an assertion that, so long as two propositions, which are formally equivalent when true, are only probable, they are not necessarily equivalent.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>In studying and criticising Boole’s work on Probability, it is very important to take into account the various articles which he contributed to the <em>Philosophical Magazine</em> during 1854, in which the methods of <em>The Laws of Thought</em> are considerably improved and modified. His last and most considered contribution to Probability is his paper “On the application of the Theory of Probabilities to the question of the combination of testimonies or judgments,” to be found in the <em>Edin.&nbsp;Phil.&nbsp;Trans.</em>&nbsp;vol.&nbsp;xxi., 1857. This memoir contains a simplification and general summary of the method originally proposed in <em>The Laws of Thought</em>, and should be regarded as superseding the exposition of that book. In spite of the error already alluded to, which vitiates many of his conclusions, the memoir is as full as are his other writings of genius and originality.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>“Essay on Probabilities” in the <em>Cabinet Encyclopaedia</em>, p.&nbsp;26. De&nbsp;Morgan is not very consistent with himself in his various distinct treatises on this subject, and other definitions may be found elsewhere. Boole’s second definition of Independence is also adopted by Macfarlane, <em>Algebra of Logic</em>, p.&nbsp;21.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>“Theory of Probabilities” in the <em>Encyclopaedia Metropolitana</em>.<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p><em>Essai philosophique</em>, p.&nbsp;49. See also “Mémoire sur les Probabilités,” <em>Mém.&nbsp;de l’Acad.</em>&nbsp;p.&nbsp;228, and cp.&nbsp;D’Alembert, “Sur le calcul des probabilités,” <em>Opuscules mathématiques</em> (1780), vol.&nbsp;vii.<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p>See Von Kries, <em>Die Principien der Wahrscheinlichkeitsrechnung</em>, p.&nbsp;10. Stumpf (<em>Über den Begriff der mathem.&nbsp;Wahrscheinlichkeit</em>, pp.&nbsp;71–74) argues that the fallacy results from not taking into account the fact that there might be as many metals as atomic weights, and that therefore the chance of iron is&nbsp;<span class="math inline">\(\dfrac{1}{z}\)</span>, where <span class="math inline">\(z\)</span>&nbsp;is the number of possible atomic weights. A.&nbsp;Nitsche (<em>Vierteljsch.&nbsp;f.&nbsp;wissensch.&nbsp;Philos.</em>, 1892) thinks that the real alternatives are&nbsp;<span class="math inline">\(0\)</span>, or only&nbsp;<span class="math inline">\(1\)</span>, or only&nbsp;<span class="math inline">\(2\ldots\)</span> or <span class="math inline">\(68\)</span>&nbsp;terrestrial elements on Sirius, and that these are equally probable, the chance of each being&nbsp;<span class="math inline">\(\dfrac{1}{69}\)</span>.<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p>I take the statement of this from Bertrand’s <em>Calcul des probabilités</em>, p.&nbsp;30. Let me here quote a precocious passage on Probability regarded as a branch of Logic, from a letter written by Maxwell in his nineteenth year (1850), before he came up to Cambridge: “They say that Understanding ought to work by the rules of right reason. These rules are, or ought to be, contained in Logic; but the actual science of logic is conversant at present only with things either certain, impossible, or entirely doubtful, none of which (fortunately) we have to reason on. Therefore the true logic for this world is the calculus of Probabilities, which takes account of the magnitude of the probability which is, or ought to be, in a reasonable man’s mind” (<em>Life</em>, page&nbsp;143).<a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn14"><p><em>Calcul des probabilités</em>, p.&nbsp;30.<a href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn15"><p><em>Calcul des probabilités</em> (2nd ed.), pp.&nbsp;41–44.<a href="#fnref15" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn16"><p><em>Wahrscheinlichkeitsrechnung</em>, p.&nbsp;199.<a href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn17"><p>Published in the <em>Phil.&nbsp;Trans.</em>&nbsp;vol.&nbsp;liii., 1763, pp.&nbsp;376–398. This Memoir was communicated by Price after Bayes’s death; there was a second Memoir in the following year (vol.&nbsp;liv.&nbsp;pp.&nbsp;298–310), to which Price himself made some contributions. See Todhunter’s <em>History</em>, pp.&nbsp;299 <em>et&nbsp;seq</em>. Thomas Bayes was a dissenting minister of Tunbridge Wells, who was a Fellow of the Royal Society from 1741 until his death in 1761. A German edition of his contributions to Probability has been edited by Timerding.<a href="#fnref17" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn18"><p>“Essai d’une nouvelle analyse de la mortalité causée par la petite vérole, et des avantages de l’inoculation pour la prévenir,” <em>Hist.&nbsp;de&nbsp;l’Acad.</em>, Paris, 1760 (published 1766). Bernoulli argued that the recorded results of inoculation rendered it a probable cause of immunity. This is an inverse argument, though Bayes’s theorem is not used in the course of it. See also D.&nbsp;Bernoulli’s <em>Memoir on the Inclinations of the Planetary Orbits</em>.<a href="#fnref18" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn19"><p>Michell’s argument owes more, perhaps, to Daniel Bernoulli than to Bayes.<a href="#fnref19" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn20"><p>Quoted by Todhunter, <em>op.&nbsp;cit.</em>&nbsp;p.&nbsp;296. Todhunter underrates the importance of this passage, which he finds unoriginal, yet obscure.<a href="#fnref20" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn21"><p>“Sixth Paper on the Calculus of Equivalent Statements,” <em>Proc.&nbsp;Lond.&nbsp;Math.&nbsp;Soc.</em>, 1897, vol.&nbsp;xxviii.&nbsp;p.&nbsp;567. See also p.&nbsp;155 above.<a href="#fnref21" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn22"><p><em>Wahrscheinlichkeitsrechnung</em>, p.&nbsp;178.<a href="#fnref22" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn23"><p><em>Die Principien der Wahrscheinlichkeitsrechnung</em>, pp.&nbsp;117–121. The above account of Von Kries’s argument is much condensed.<a href="#fnref23" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn24"><p>“On certain Questions relating to the Theory of Probabilities,” <em>Phil.&nbsp;Mag.</em>&nbsp;4th&nbsp;series, vol.&nbsp;i., 1851.<a href="#fnref24" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn25"><p>It is interesting to notice that an axiom, practically equivalent to this, has been laid down more lately by A.&nbsp;A. Markoff (<em>Wahrscheinlichkeitsrechnung</em>, p.&nbsp;8) under the title ‘Unabhängigkeitsaxiom.’<a href="#fnref25" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn26"><p>See the passage quoted above, <a href="#ref-175">p.&nbsp;175</a>.<a href="#fnref26" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn27"><p>“Essay on Probabilities,” in the <em>Cabinet Encyclopædia</em>, p.&nbsp;27.<a href="#fnref27" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn28"><p><em>Principles of Science</em>, vol.&nbsp;i.&nbsp;p.&nbsp;280.<a href="#fnref28" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn29"><p><em>Logic</em>, 8th&nbsp;ed.&nbsp;p.&nbsp;211: “As in the case of two probable premisses, the conclusion is not established except upon the supposition of their being <em>both</em> true, so in the case of two distinct and independent indications of the truth of some proposition, unless <em>both</em> of them fail, the proposition must be true: we therefore multiply together the fractions indicating the probability of the failure of each—the chances against it—and, the result being the total chances against the establishment of the conclusion by these arguments, this fraction being deducted from unity, the remainder gives the probability <em>for</em> it. <em>E.g.</em>&nbsp;a certain book is conjectured to be by such and such an author, partly, 1st,&nbsp;from its resemblance in style to his known works; partly, 2nd,&nbsp;from its being attributed to him by some one likely to be pretty well informed. Let the probability of the conclusion, as deduced from one of these arguments by itself, be supposed&nbsp;<span class="math inline">\(\frac{2}{5}\)</span>, and in the other case&nbsp;<span class="math inline">\(\frac{3}{7}\)</span>; then the <em>opposite</em> probabilities will be <span class="math inline">\(\frac{3}{5}\)</span> and&nbsp;<span class="math inline">\(\frac{4}{7}\)</span>, which multiplied together give&nbsp;<span class="math inline">\(\frac{12}{35}\)</span> as the probability against the conclusion….”</p>
+<p>The Archbishop’s error, in that a negative can always be turned into an affirmative by a change of verbal expression, was first pointed out by a mere diocesan, Bishop Terrot, in the <em>Edin.&nbsp;Phil.&nbsp;Trans.</em>&nbsp;vol.&nbsp;xxi. The mistake is well explained by Boole in the same volume of the <em>Edin.&nbsp;Phil.&nbsp;Trans.</em>: “A confusion may here be noted between the probability that a conclusion is proved, and the probability in favour of a conclusion furnished by evidence which does not prove it. In the proof and statement of his rule, Archbishop Whately adopts the former view of the nature of the probabilities concerned in the data. In the exemplification of it, he adopts the latter.”<a href="#fnref29" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn30"><p>“Theory of Probabilities,” <em>Encyclopædia Metropolitana</em>, p.&nbsp;400. He shows by means of it that “if any assertion appear neither likely nor unlikely in itself, then any logical argument in favour of it, however weak the premisses, makes it in some degree more likely than not—a theorem which will be readily admitted on its own evidence.” He then gives an example: “<em>à&nbsp;priori</em> vegetation on the planets is neither likely nor unlikely; suppose argument from analogy makes it&nbsp;<span class="math inline">\(\frac{3}{10}\)</span>; then the total probability is <span class="math inline">\(\frac{1}{2} + \frac{1}{2}\cdot \frac{3}{10}\)</span> or&nbsp;<span class="math inline">\(\frac{13}{20}\)</span>.” De&nbsp;Morgan seems to accept without hesitation the conclusion to be derived from this, that everything which is not impossible is as probable as not.<a href="#fnref30" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn31"><p>“On the Possibility of combining two or more Probabilities of the same Event, so as to form one definite Probability,” <em>Edin.&nbsp;Phil.&nbsp;Trans</em>., 1856, vol.&nbsp;xxi.<a href="#fnref31" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn32"><p>“On the Application of the Theory of Probabilities to the Question of the Combination of Testimonies or Judgments,” <em>Edin.&nbsp;Phil.&nbsp;Trans</em>., 1857, vol.&nbsp;xxi.<a href="#fnref32" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn33"><p><em>Loc.&nbsp;cit.</em>&nbsp;p.&nbsp;631. Boole’s principle (<em>loc.&nbsp;cit.</em>&nbsp;p.&nbsp;620) that “the mean strength of any probabilities of an event which are founded upon different judgments or observations is to be measured by that supposed probability of the event <em>à&nbsp;priori</em> which those judgments or observations following thereupon would not tend to alter,” is not correct if it means more than that the mean strength of <span class="math inline">\(z/x\)</span>&nbsp;and&nbsp;<span class="math inline">\(z/y\)</span> is to be measured by&nbsp;<span class="math inline">\(z/xy\)</span>.<a href="#fnref33" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn34"><p>Perhaps M.&nbsp;Bertrand should be registered as an honourable exception. At least he points out a precisely analogous fallacy in an example where two meteorologists prophesy the weather, <em>Calcul des Probabilités</em>, p.&nbsp;31.<a href="#fnref34" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn35"><p><em>E.g.</em>,</p>
+<div class="minipage">
+<p>Boole, <em>Laws of Thought</em>, p.&nbsp;279.<br>
+De&nbsp;Morgan, <em>Formal Logic</em>, p.&nbsp;195.<br>
+Condorcet, <em>Essai</em>, p.&nbsp;4.<br>
+Lacroix, <em>Traité</em>, p.&nbsp;248.<br>
+Cournot, <em>Exposition</em>, p.&nbsp;354.<br>
+Poisson, <em>Recherches</em>, p.&nbsp;323.</p>
+</div>
+<p><br>
+This list could be greatly extended.<a href="#fnref35" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn36"><p>See Todhunter’s <em>History</em>, p.&nbsp;54. It has been suggested that the anonymous essay in the <em>Phil.&nbsp;Trans.</em>&nbsp;for 1699 entitled “A Calculation of the Credibility of Human Testimony” is due to Craig. In this it is argued that, if the credibilities of a set of witnesses are <span class="math inline">\(p_1 \ldots p_n\)</span>, then if they are successive the resulting probability is the product <span class="math inline">\(p_1p_2 \ldots p_n\)</span>; if they are concurrent, it is: <span class="math display">\[1 - (1 - p_1)(1 - p_2) \ldots (1 - p_n).\]</span> This last result follows from the supposition that the first witness leaves an amount of doubt represented by <span class="math inline">\(1 - p_1\)</span>; of this the second removes the fraction&nbsp;<span class="math inline">\(p_2\)</span>, and so on. See also Lacroix, <em>Traité élémentaire</em>, p.&nbsp;262. The above theory was actually adopted by Bicquilley.<a href="#fnref36" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn37"><p>In the <em>Budget of Paradoxes</em> De&nbsp;Morgan quotes Lee, the Cambridge Orientalist, to the effect that Mahometan writers, in reply to the argument that the Koran has not the evidence derived from Christian miracles, contend that, as evidence of Christian miracles is daily weaker, a time must at last arrive when it will fail of affording assurance that they were miracles at all: whence the necessity of another prophet and other miracles.<a href="#fnref37" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn38"><p>Reprinted in <em>Mathematics from the Educational Times</em>, vol.&nbsp;xxvii.<a href="#fnref38" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn39"><p><em>Algebra of Logic</em>, p.&nbsp;151. Macfarlane attempts a solution of the general problem without success. Its solution is not difficult, if enough unknowns are introduced, but of very little interest.<a href="#fnref39" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch15.html" class="pagination-link" aria-label="Chapter XV: Numerical Measurement and Approximation of Probabilities">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Chapter XV: Numerical Measurement and Approximation of Probabilities</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch17.html" class="pagination-link" aria-label="Chapter XVII: Some Problems in Inverse Probability, including Averages">
+        <span class="nav-page-text">Chapter XVII: Some Problems in Inverse Probability, including Averages</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

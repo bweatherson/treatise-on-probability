@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Chapter III: The Measurement of Probabilities – A Treatise on Probability</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch04.html" rel="next">
+<link href="./ch02.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script>
+  // Let \text{...} inside equations understand text-mode macros (~, \textit, etc.)
+  window.MathJax = {
+    loader: { load: ['[tex]/textmacros'] },
+    tex: { packages: { '[+]': ['textmacros'] } }
+  };
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch01.html">Part I: Fundamental Ideas</a></li><li class="breadcrumb-item"><a href="./ch03.html">Chapter III: The Measurement of Probabilities</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">A Treatise on Probability</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About this edition</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I: Fundamental Ideas</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter I: The Meaning of Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter II: Probability in Relation to the Theory of Knowledge</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Chapter III: The Measurement of Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter IV: The Principle of Indifference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter V: Other Methods of Determining Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VI: The Weight of Arguments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VII: Historical Retrospect</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VIII: The Frequency Theory of Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter IX: The Constructive Theory of Part I. Summarized</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II: Fundamental Theorems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter X: Introductory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XI: The Theory of Groups, with special reference to Logical Consistence, Inference, and Logical Priority</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XII: The Definitions and Axioms of Inference and Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIII: The Fundamental Theorems of Necessary Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIV: The Fundamental Theorems of Probable Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XV: Numerical Measurement and Approximation of Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVI: Observations on the Theorems of Chapter XIV. and their Developments, including Testimony</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVII: Some Problems in Inverse Probability, including Averages</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III: Induction and Analogy</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVIII: Introduction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIX: The Nature of Argument by Analogy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XX: The Value of Multiplication of Instances, or Pure Induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch21.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXI: The Nature of Inductive Argument Continued</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch22.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXII: The Justification of these Methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch23.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIII: Some Historical Notes on Induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notes-part3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes on Part III</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV: Some Philosophical Applications of Probability</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch24.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIV: The Meanings of Objective Chance, and of Randomness</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch25.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXV: Some Problems arising out of the Discussion of Chance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch26.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVI: The Application of Probability to Conduct</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V: The Foundations of Statistical Inference</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch27.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVII: The Nature of Statistical Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch28.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVIII: The Law of Great Numbers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch29.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIX: The Use of <em>à priori</em> Probabilities for the Prediction of Statistical Frequency—the Theorems of Bernoulli, Poisson, and Tchebycheff</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch30.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXX: The Mathematical use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Laplace</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch31.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXI: The Inversion of Bernoulli’s Theorem</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch32.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXII: The Inductive use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Lexis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch33.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXIII: Outline of a Constructive Theory</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bibliography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bibliography</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./subject-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Index</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch01.html">Part I: Fundamental Ideas</a></li><li class="breadcrumb-item"><a href="./ch03.html">Chapter III: The Measurement of Probabilities</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Chapter III: The Measurement of Probabilities</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><span id="pg20" class="pagenum">20</span> <span id="s1" class="paranum"><strong>1.</strong></span> <span class="smallcaps">I have</span> spoken of probability as being concerned with <em>degrees</em> of rational belief. This phrase implies that it is in some sense quantitative and perhaps capable of measurement. The theory of probable arguments must be much occupied, therefore, with <em>comparisons</em> of the respective weights which attach to different arguments. With this question we will now concern ourselves.</p>
+<p>It has been assumed hitherto as a matter of course that probability is, in the full and literal sense of the word, measurable. I shall have to limit, not extend, the popular doctrine. But, keeping my own theories in the background for the moment, I will begin by discussing some existing opinions on the subject.</p>
+<p><span id="s2" class="paranum"><strong>2.</strong></span> It has been sometimes supposed that a numerical comparison between the degrees of any pair of probabilities is not only conceivable but is actually within our power. Bentham, for instance, in his <em>Rationale of Judicial Evidence</em>,<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> proposed a scale on which witnesses might mark the degree of their certainty; and others have suggested seriously a ‘barometer of probability.’<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p>That such comparison is <em>theoretically possible</em>, whether or not we are actually competent in every case to make the comparison, has been the generally accepted opinion. The following quotation<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> puts this point of view very well:</p>
+<p>“I do not see on what ground it can be doubted that every <span id="pg21" class="pagenum">21</span> definite state of belief concerning a proposed hypothesis is in itself capable of being represented by a numerical expression, however difficult or impracticable it may be to ascertain its actual value. It would be very difficult to estimate in numbers the <em>vis viva</em> of all of the particles of a human body at any instant; but no one doubts that it is capable of numerical expression. I mention this because I am not sure that Professor Forbes has distinguished the difficulty of <em>ascertaining numbers</em> in certain cases from a supposed difficulty of <em>expression by means of numbers</em>. The former difficulty is real, but merely relative to our knowledge and skill; the latter, if real, would be absolute and inherent in the subject-matter, which I conceive is not the case.”</p>
+<p>De&nbsp;Morgan held the same opinion on the ground that, wherever we have differences of degree, numerical comparison <em>must</em> be theoretically possible.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> He assumes, that is to say, that all probabilities can be placed in an <em>order</em> of magnitude, and argues from this that they must be measurable. Philosophers, however, who are mathematicians, would no longer agree that, even if the premiss is sound, the conclusion follows from it. Objects can be arranged in an order, which we can reasonably call one of degree or magnitude, without its being possible to conceive a system of measurement of the differences between the individuals.</p>
+<p>This opinion may also have been held by others, if not by De&nbsp;Morgan, in part because of the narrow associations which Probability has had for them. The Calculus of Probability has received far more attention than its logic, and mathematicians, under no compulsion to deal with the whole of the subject, have naturally confined their attention to those special cases, the existence of which will be demonstrated at a later stage, where algebraical representation is possible. Probability has become associated, therefore, in the minds of theorists with those problems in which we are presented with a number of exclusive and exhaustive alternatives of equal probability; and the principles, which are readily applicable in such circumstances, have been supposed, without much further enquiry, to possess general validity.</p>
+<p><span id="s3" class="paranum"><strong>3.</strong></span> It is also the case that theories of probability have been <span id="pg22" class="pagenum">22</span> propounded and widely accepted, according to which its numerical character is necessarily involved in the definition. It is often said, for instance, that probability is the ratio of the number of “favourable cases” to the total number of “cases.” If this definition is accurate, it follows that every probability can be properly represented by a number and in fact <em>is</em> a number; for a ratio is not a quantity at all. In the case also of definitions based upon statistical frequency, there must be by definition a numerical ratio corresponding to every probability. These definitions and the theories based on them will be discussed in <a href="./ch08.html">Chapter&nbsp;VIII</a>.; they are connected with fundamental differences of opinion with which it is not necessary to burden the present argument.</p>
+<p><span id="s4" class="paranum"><strong>4.</strong></span> If we pass from the opinions of theorists to the experience of practical men, it might perhaps be held that a presumption in favour of the numerical valuation of all probabilities can be based on the practice of underwriters and the willingness of Lloyd’s to insure against practically any risk. Underwriters are actually willing, it might be urged, to name a numerical measure in every case, and to back their opinion with money. But this practice shows no more than that many probabilities are greater or less than some numerical measure, not that they themselves are numerically definite. It is sufficient for the underwriter if the premium he names <em>exceeds</em> the probable risk. But, apart from this, I doubt whether in extreme cases the process of thought, through which he goes before naming a premium, is wholly rational and determinate; or that two equally intelligent brokers acting on the same evidence would always arrive at the same result. In the case, for instance, of insurances effected before a Budget, the figures quoted must be partly arbitrary. There is in them an element of caprice, and the broker’s state of mind, when he quotes a figure, is like a bookmaker’s when he names odds. Whilst he may be able to make sure of a profit, on the principles of the bookmaker, yet the individual figures that make up the book are, within certain limits, arbitrary. He may be almost certain, that is to say, that there will not be new taxes on more than one of the articles tea, sugar, and whisky; there may be an opinion abroad, reasonable or unreasonable, that the likelihood is in the order—whisky, tea, sugar; and he may, therefore be able to effect insurances for equal amounts in each <span id="pg23" class="pagenum">23</span> at <span class="math inline">\(30\)</span>&nbsp;per cent, <span class="math inline">\(40\)</span>&nbsp;per cent, and <span class="math inline">\(45\)</span>&nbsp;per cent. He has thus made sure of a profit of <span class="math inline">\(15\)</span>&nbsp;per cent, however absurd and arbitrary his quotations may be. It is not necessary for the success of underwriting on these lines that the probabilities of these new taxes are really measurable by the figures <span class="math inline">\(\frac{3}{10}\)</span>,&nbsp;<span class="math inline">\(\frac{4}{10}\)</span>, and&nbsp;<span class="math inline">\(\frac{45}{100}\)</span>; it is sufficient that there should be merchants willing to insure at these rates. These merchants, moreover, may be wise to insure even if the quotations are partly arbitrary; for they may run the risk of insolvency unless their possible loss is thus limited. That the transaction is in principle one of bookmaking is shown by the fact that, if there is a specially large demand for insurance against one of the possibilities, the rate rises;—the probability has not changed, but the “book” is in danger of being upset. A Presidential election in the United States supplies a more precise example. On August&nbsp;23, 1912, <span class="math inline">\(60\)</span>&nbsp;per cent was quoted at Lloyd’s to pay a total loss should Dr.&nbsp;Woodrow Wilson be elected, <span class="math inline">\(30\)</span>&nbsp;per cent should Mr.&nbsp;Taft be elected, and <span class="math inline">\(20\)</span>&nbsp;per cent should Mr.&nbsp;Roosevelt be elected. A broker, who could effect insurances in equal amounts against the election of each candidate, would be certain at these rates of a profit of 10 per cent. Subsequent modifications of these terms would largely depend upon the number of applicants for each kind of policy. Is it possible to maintain that these figures in any way represent reasoned numerical estimates of probability?</p>
+<p>In some insurances the arbitrary element seems even greater. Consider, for instance, the reinsurance rates for the <em>Waratah</em>, a vessel which disappeared in South African waters. The lapse of time made rates rise; the departure of ships in search of her made them fall; some nameless wreckage is found and they rise; it is remembered that in similar circumstances thirty years ago a vessel floated, helpless but not seriously damaged, for two months, and they fall. Can it be pretended that the figures which were quoted from day to day—<span class="math inline">\(75\)</span>&nbsp;per cent, <span class="math inline">\(83\)</span>&nbsp;per cent, <span class="math inline">\(78\)</span>&nbsp;per cent—were rationally determinate, or that the actual figure was not within wide limits arbitrary and due to the caprice of individuals? In fact underwriters themselves distinguish between risks which are properly insurable, either because their probability can be estimated between comparatively narrow numerical limits or because it is possible to make a “book” which covers all possibilities, and other risks which cannot be <span id="pg24" class="pagenum">24</span> dealt with in this way and which cannot form the basis of a regular business of insurance,—although an occasional gamble may be indulged in. I believe, therefore, that the practice of underwriters weakens rather than supports the contention that all probabilities can be measured and estimated numerically.</p>
+<p><span id="s5" class="paranum"><strong>5.</strong></span> Another set of practical men, the lawyers, have been more subtle in this matter than the philosophers.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> A distinction, interesting for our present purpose, between probabilities, which can be estimated within somewhat narrow limits, and those which cannot, has arisen in a series of judicial decisions respecting damages. The following extract<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> from the <em>Times Law Reports</em> seems to me to deal very clearly in a mixture of popular and legal phraseology, with the logical point at issue:</p>
+<p>This was an action brought by a breeder of racehorses to recover damages for breach of a contract. The contract was that Cyllene, a racehorse owned by the defendant, should in the season of the year&nbsp;1909 serve one of the plaintiff’s brood mares. In the summer of&nbsp;1908 the defendant, without the consent of the plaintiff, sold Cyllene for&nbsp;£30,000 to go to South America. The plaintiff claimed a sum equal to the average profit he had made through having a mare served by Cyllene during the past four years. During those four years he had had four colts which had sold at&nbsp;£3300. Upon that basis his loss came to 700&nbsp;guineas.</p>
+<p>Mr.&nbsp;Justice Jelf said that he was desirous, if he properly could, to find some mode of legally making the defendant compensate the plaintiff; but the question of damages presented formidable and, to his mind, insuperable difficulties. The damages, if any, recoverable here must be either the estimated loss of profit or else nominal damages. The estimate could only be based on a succession of contingencies. Thus it was assumed that (<em>inter alia</em>) Cyllene would be alive and well at the time of the intended service; that the mare sent would be well bred and not barren; that she would not slip her foal; and that the foal would be born alive and healthy. In a case of this kind he could only <span id="pg25" class="pagenum">25</span> rely on the weighing of chances; and the law generally regarded damages which depended on the weighing of chances as too remote, and therefore irrecoverable. It was drawing the line between an estimate of damage based on probabilities, as in “Simpson <em>v.</em>&nbsp;L.&nbsp;and&nbsp;N.W. Railway Co.”&nbsp;(1,&nbsp;Q.B.D.,&nbsp;274), where Cockburn,&nbsp;C.J., said: “To some extent, no doubt, the damage must be a matter of speculation, but that is no reason for not awarding any damages at all,” and a claim for damages of a totally problematical character. He (Mr.&nbsp;Justice Jelf) thought the present case was well over the line. Having referred to “Mayne on Damages” (8th&nbsp;ed., p.&nbsp;70), he pointed out that in “Watson <em>v.</em>&nbsp;Ambergah Railway Co.”&nbsp;(15,&nbsp;Jur.,&nbsp;448) Patteson,&nbsp;J., seemed to think that the chance of a prize might be taken into account in estimating the damages for breach of a contract to send a machine for loading barges by railway too late for a show; but Erle,&nbsp;J., appeared to think such damage was too remote. In his Lordship’s view the chance of winning a prize was not of sufficiently ascertainable value at the time the contract was made to be within the contemplation of the parties. Further, in the present case, the contingencies were far more numerous and uncertain. He would enter judgment for the plaintiff for nominal damages, which were all he was entitled to. They would be assessed at&nbsp;1s.</p>
+<p>One other similar case may be quoted in further elucidation of the same point, and because it also illustrates another point—the importance of making clear the assumptions relative to which the probability is calculated. This case<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> arose out of an offer of a Beauty Prize<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a> by the <em>Daily Express</em>. Out of <span class="math inline">\(6000\)</span> photographs submitted, a number were to be selected and published in the newspaper in the following manner:</p>
+<p>The United Kingdom was to be divided into districts and the photographs of the selected candidates living in each district were to be submitted to the readers of the paper in the district, who were to select by their votes those whom they considered the most beautiful, and a Mr.&nbsp;Seymour Hicks was then to make an appointment with the <span class="math inline">\(50\)</span>&nbsp;ladies obtaining the greatest number of votes and himself select <span class="math inline">\(12\)</span> of them. The plaintiff, who came <span id="pg26" class="pagenum">26</span> out head of one of the districts, submitted that she had not been given a reasonable opportunity of keeping an appointment, that she had thereby lost the value of her chance of one of the <span class="math inline">\(12\)</span>&nbsp;prizes, and claimed damages accordingly. The jury found that the defendant had not taken reasonable means to give the plaintiff an opportunity of presenting herself for selection, and assessed the damages, provided they were capable of assessment, at&nbsp;£100, the question of the possibility of assessment being postponed. This was argued before Mr.&nbsp;Justice Pickford, and subsequently in the Court of Appeal before Lord Justices Vaughan Williams, Fletcher Moulton, and Harwell. Two questions arose—relative to what evidence ought the probability to be calculated, and was it numerically measurable? Counsel for the defendant contended that, “if the value of the plaintiff’s chance was to be considered, it must be the value as it stood at the beginning of the competition, not as it stood after she had been selected as one of the&nbsp;<span class="math inline">\(50\)</span>. As <span class="math inline">\(6000\)</span> photographs had been sent in, and there was also the personal taste of the defendant as final arbiter to be considered, the value of the chance of success was really incalculable.” The first contention that she ought to be considered as one of&nbsp;<span class="math inline">\(6000\)</span> not as one of&nbsp;<span class="math inline">\(50\)</span> was plainly preposterous and did not hoodwink the court. But the other point, the personal taste of the arbiter, presented more difficulty. In estimating the chance, ought the Court to receive and take account of evidence respecting the arbiter’s preferences in types of beauty? Mr.&nbsp;Justice Pickford, without illuminating the question, held that the damages were capable of estimation. Lord Justice Vaughan Williams in giving judgment in the Court of Appeal argued as follows:</p>
+<p>As he understood it, there were some <span class="math inline">\(50\)</span>&nbsp;competitors, and there were <span class="math inline">\(12\)</span>&nbsp;prizes of equal value, so that the average chance of success was about one in four. It was then said that the questions which might arise in the minds of the persons who had to give the decisions were so numerous that it was impossible to apply the doctrine of averages. He did not agree. Then it was said that if precision and certainty were impossible in any case it would be right to describe the damages as unassessable. He agreed that there might be damages so unassessable that the doctrine of averages was not possible of application because the figures necessary to be applied were not forthcoming. Several <span id="pg27" class="pagenum">27</span> cases were to be found in the reports where it had been so held, but he denied the proposition that because precision and certainty had not been arrived at, the jury had no function or duty to determine the damages…. He (the Lord Justice) denied that the mere fact that you could not assess with precision and certainty relieved a wrongdoer from paying damages for his breach of duty. He would not lay down that in every case it could be left to the jury to assess the damages; there were cases where the loss was so dependent on the mere unrestricted volition of another person that it was impossible to arrive at any assessable loss from the breach. It was true that there was no market here; the right to compete was personal and could not be transferred. He could not admit that a competitor who found herself one of 50 could have gone into the market and sold her right to compete. At the same time the jury might reasonably have asked themselves the question whether, if there was a right to compete, it could have been transferred, and at what price. Under these circumstances he thought the matter was one for the jury.</p>
+<p>The attitude of the Lord Justice is clear. The plaintiff had evidently suffered damage, and justice required that she should be compensated. But it was equally evident, that, relative to the completest information available and account being taken of the arbiter’s personal taste, the probability could be by no means estimated with numerical precision. Further, it was impossible to say how much weight ought to be attached to the fact that the plaintiff had been <em>head</em> of her district (there were <em>fewer</em> than <span class="math inline">\(50\)</span>&nbsp;districts); yet it was plain that it made her chance <em>better</em> than the chances of those of the <span class="math inline">\(50\)</span> left in, who were not head of their districts. Let rough justice be done, therefore. Let the case be simplified by ignoring some part of the evidence. The “doctrine of averages” is then applicable, or, in other words, the plaintiff’s loss may be assessed at twelve-fiftieths of the value of the prize.<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a></p>
+<p><span id="s6" class="paranum"><strong>6.</strong></span> How does the matter stand, then? Whether or not such a thing is theoretically conceivable, no exercise of the practical judgment is possible, by which a numerical value can actually be given to the probability of every argument. So far from <span id="pg28" class="pagenum">28</span> our being able to measure them, it is not even clear that we are always able to place them in an order of magnitude. Nor has any theoretical rule for their evaluation ever been suggested.</p>
+<p>The doubt, in view of these facts, whether any two probabilities are in every case even theoretically capable of comparison in terms of numbers, has not, however, received serious consideration. There seems to me to be exceedingly strong reasons for entertaining the doubt. Let us examine a few more instances.</p>
+<p><span id="s7" class="paranum"><strong>7.</strong></span> Consider an induction or a generalisation. It is usually held that each additional instance increases the generalisation’s probability. A conclusion, which is based on three experiments in which the unessential conditions are varied, is more trustworthy than if it were based on two. But what reason or principle can be adduced for attributing a numerical measure to the increase?<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a></p>
+<p>Or, to take another class of instances, we may sometimes have some reason for supposing that one object belongs to a certain category if it has points of similarity to other known members of the category (<em>e.g.</em>&nbsp;if we are considering whether a certain picture should be ascribed to a certain painter), and the greater the similarity the greater the probability of our conclusion. But we cannot in these cases <em>measure</em> the increase; we can say that the presence of certain peculiar marks in a picture increases the probability that the artist of whom those marks are known to be characteristic painted it, but we cannot say that the presence of these marks makes it two or three or any other number of times more probable than it would have been without them. We can say that one thing is more like a second object than it is like a third; but there will very seldom be any meaning in saying that it is twice as like. Probability is, so far as measurement is concerned, closely analogous to similarity.<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a></p>
+<p><span id="pg29" class="pagenum">29</span> Or consider the ordinary circumstances of life. We are out for a walk—what is the probability that we shall reach home alive? Has this always a numerical measure? If a thunderstorm bursts upon us, the probability is less than it was before; but is it changed by some definite numerical amount? There might, of course, be data which would make these probabilities numerically comparable; it might be argued that a knowledge of the statistics of death by lightning would make such a comparison possible. But if such information is not included within the knowledge to which the probability is referred, this fact is not relevant to the probability actually in question and cannot affect its value. In some cases, moreover, where general statistics are available, the numerical probability which might be derived from them is inapplicable because of the presence of additional knowledge with regard to the particular case. Gibbon calculated his prospects of life from the volumes of vital statistics and the calculations of actuaries. But if a doctor had been called to his assistance the nice precision of these calculations would have become useless; Gibbon’s prospects would have been better or worse than before, but he would no longer have been able to calculate to within a day or week the period for which he then possessed an even chance of survival.</p>
+<p>In these instances we can, perhaps, arrange the probabilities in an order of magnitude and assert that the new datum strengthens or weakens the argument, although there is no basis for an estimate <em>how much</em> stronger or weaker the new argument is than the old. But in another class of instances is it even possible to arrange the probabilities in an <em>order</em> of magnitude, or to say that one is the greater and the other less?</p>
+<p><span id="s8" class="paranum"><strong>8.</strong></span> Consider three sets of experiments, each directed towards establishing a generalisation. The first set is more numerous; <span id="pg30" class="pagenum">30</span> in the second set the irrelevant conditions have been more carefully varied; in the third case the generalisation in view is wider in scope than in the others. Which of these generalisations is on such evidence the most probable? There is, surely, no answer; there is neither equality nor inequality between them. We cannot always weigh the analogy against the induction, or the scope of the generalisation against the bulk of the evidence in support of it. If we have <em>more</em> grounds than before, comparison is possible; but, if the grounds in the two cases are quite different, even a comparison of more and less, let alone numerical measurement, may be impossible.</p>
+<p>This leads up to a contention, which I have heard supported, that, although not all measurements and not all comparisons of probability are within our power, yet we can say in the case of every argument whether it is <em>more</em> or <em>less</em> likely than not. Is our expectation of rain, when we start out for a walk, always <em>more</em> likely than not, or <em>less</em> likely than not, or <em>as</em> likely as not? I am prepared to argue that on some occasions <em>none</em> of these alternatives hold, and that it will be an arbitrary matter to decide for or against the umbrella. If the barometer is high, but the clouds are black, it is not always rational that one should prevail over the other in our minds, or even that we should balance them,—though it will be rational to allow caprice to determine us and to waste no time on the debate.</p>
+<p><span id="s9" class="paranum"><strong>9.</strong></span> Some cases, therefore, there certainly are in which no rational basis has been discovered for numerical comparison. It is not the case here that the method of calculation, prescribed by theory, is beyond our powers or too laborious for actual application. <em>No</em> method of calculation, however impracticable, has been suggested. Nor have we any <em>prima facie</em> indications of the existence of a common unit to which the magnitudes of all probabilities are naturally referrible. A degree of probability is not composed of some homogeneous material, and is not apparently divisible into parts of like character with one another. An assertion, that the magnitude of a given probability is in a numerical ratio to the magnitude of every other, seems, therefore, unless it is based on one of the current <em>definitions</em> of probability, with which I shall deal separately in later chapters, to be altogether devoid of the kind of support, which can usually be supplied in the case of quantities of which <span id="pg31" class="pagenum">31</span> the mensurability is not open to denial. It will be worth while, however, to pursue the argument a little further.</p>
+<p><span id="s10" class="paranum"><strong>10.</strong></span> There appear to be four alternatives. Either in some cases there is no probability at all; or probabilities do not all belong to a single set of magnitudes measurable in terms of a common unit; or these measures always exist, but in many cases are, and <em>must remain</em>, unknown; or probabilities do belong to such a set and their measures are <em>capable</em> of being determined by us, although we are not always able so to determine them in practice.</p>
+<p><span id="s11" class="paranum"><strong>11.</strong></span> Laplace and his followers excluded the first two alternatives. They argued that every conclusion has its place in the numerical range of probabilities from <span class="math inline">\(0\)</span>&nbsp;to&nbsp;<span class="math inline">\(1\)</span>, <em>if only we knew it</em>, and they developed their theory of <em>unknown</em> probabilities.</p>
+<p>In dealing with this contention, we must be clear as to what we mean by saying that a probability is <em>unknown</em>. Do we mean unknown through lack of skill in arguing from given evidence, or unknown through lack of evidence? The first is alone admissible, for new evidence would give us a new probability, not a fuller knowledge of the old one; we have not discovered the probability of a statement on given evidence, by determining its probability in relation to quite different evidence. We must not allow the theory of unknown probabilities to gain plausibility from the second sense. A relation of probability does not yield us, as a rule, information of much value, unless it invests the conclusion with a probability which lies between narrow numerical limits. In ordinary practice, therefore, we do not always regard ourselves as <em>knowing</em> the probability of a conclusion, unless we can estimate it numerically. We are apt, that is to say, to restrict the use of the expression <em>probable</em> to these numerical examples, and to allege in other cases that the probability is unknown. We might say, for example, that we do not know, when we go on a railway journey, the probability of death in a railway accident, unless we are told the statistics of accidents in former years; or that we do not know our chances in a lottery, unless we are told the number of the tickets. But it must be clear upon reflection that if we use the term in this sense,—which is no doubt a perfectly legitimate sense,—we ought to say that in the case of some arguments a relation of probability does not exist, and not that it is unknown. For it is not <em>this</em> probability <span id="pg32" class="pagenum">32</span> that we have discovered, when the accession of new evidence makes it possible to frame a numerical estimate.</p>
+<p>Possibly this theory of unknown probabilities may also gain strength from our practice of estimating arguments, which, as I maintain, have <em>no</em> numerical value, by reference to those that have. We frame two ideal arguments, that is to say, in which the general character of the evidence largely resembles what is actually within our knowledge, but which is so constituted as to yield a numerical value, and we judge that the probability of the actual argument lies between these two. Since our standards, therefore, are referred to numerical measures in many cases where actual measurement is impossible, and since the probability lies <em>between</em> two numerical measures, we come to believe that it must also, if only we knew it, possess such a measure itself.</p>
+<p><span id="s12" class="paranum"><strong>12.</strong></span> To say, then, that a probability is unknown ought to mean that it is unknown to us through our lack of skill in arguing from given evidence. The evidence justifies a certain degree of knowledge, but the weakness of our reasoning power prevents our knowing what this degree is. At the best, in such cases, we only know <em>vaguely</em> with what degree of probability the premisses invest the conclusion. That probabilities can be unknown in this sense or known with less distinctness than the argument justifies, is clearly the case. We can through stupidity fail to make any estimate of a probability at all, just as we may through the same cause estimate a probability wrongly. As soon as we distinguish between the degree of belief which it is rational to entertain and the degree of belief actually entertained, we have in effect admitted that the true probability is <em>not</em> known to everybody.</p>
+<p>But this admission must not be allowed to carry us too far. Probability is, <em>vide</em> <a href="./ch02.html">Chapter&nbsp;II</a>. (§&nbsp;12), relative in a sense to the principles of <em>human</em> reason. The degree of probability, which it is rational for <em>us</em> to entertain, does not presume perfect logical insight, and is relative in part to the secondary propositions which we in fact know; and it is not dependent upon whether more perfect logical insight is or is not conceivable. It is the degree of probability to which those logical processes lead, of which our minds are capable; or, in the language of <a href="./ch02.html">Chapter&nbsp;II</a>., which those secondary propositions justify, which we in fact know. If we do not take this view of probability, if we do not limit it <span id="pg33" class="pagenum">33</span> in this way and make it, to this extent, relative to human powers, we are altogether adrift in the unknown; for we cannot ever know what degree of probability would be justified by the perception of logical relations which we are, and must always be, incapable of comprehending.</p>
+<p><span id="s13" class="paranum"><strong>13.</strong></span> Those who have maintained that, where we cannot assign a numerical probability, this is not because there is none, but simply because we do not know it, have really meant, I feel sure, that with some addition to our knowledge a numerical value would be assignable, that is to say that our conclusions would have a numerical probability relative to <em>slightly different</em> premisses. Unless, therefore, the reader clings to the opinion that, in every one of the instances I have cited in the earlier paragraphs of this chapter, it is theoretically possible on <em>that</em> evidence to assign a numerical value to the probability, we are left with the first two of the alternatives of <a href="#s10">§&nbsp;10</a>, which were as follows: either in some cases there is no probability at all; or probabilities do not all belong to a single set of magnitudes measurable in terms of a common unit. It would be difficult to maintain that there is <em>no</em> logical relation whatever between our premiss and our conclusion in those cases where we cannot assign a numerical value to the probability; and if this is so, it is really a question of whether the logical relation has characteristics, other than mensurability, of a kind to justify us in calling it a probability-relation. Which of the two we favour is, therefore, partly a matter of definition. We might, that is to say, pick out from probabilities (in the widest sense) a set, if there is one, all of which are measurable in terms of a common unit, and call the members of this set, and them only, probabilities (in the narrow sense). To restrict the term ‘probability’ in this way would be, I think, very inconvenient. For it is possible, as I shall show, to find <em>several</em> sets, the members of each of which are measurable in terms of a unit common to all the members of that set; so that it would be in some degree arbitrary<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a> which we chose. Further, the distinction between probabilities, which would be thus measurable and those which would not, is not fundamental.</p>
+<p>At any rate I aim here at dealing with probability in its <span id="pg34" class="pagenum">34</span> widest sense, and am averse to confining its scope to a limited type of argument. If the opinion that not all probabilities can be measured seems paradoxical, it may be due to this divergence from a usage which the reader may expect. Common usage, even if it involves, as a rule, a flavour of numerical measurement, does not <em>consistently</em> exclude those probabilities which are incapable of it. The confused attempts, which have been made, to deal with numerically indeterminate probabilities under the title of unknown probabilities, show how difficult it is to confine the discussion within the intended limits, if the original definition is too narrow.</p>
+<p><span id="s14" class="paranum"><strong>14.</strong></span> I maintain, then, in what follows, that there are some pairs of probabilities between the members of which <em>no</em> comparison of magnitude is possible; that we can say, nevertheless, of some pairs of relations of probability that the one is greater and the other less, although it is not possible to measure the difference between them; and that in a very special type of case, to be dealt with later, a meaning can be given to a <em>numerical</em> comparison of magnitude. I think that the results of observation, of which examples have been given earlier in this chapter, are consistent with this account.</p>
+<p>By saying that not all probabilities are measurable, I mean that it is not possible to say of every pair of conclusions, about which we have some knowledge, that the degree of our rational belief in one bears any numerical relation to the degree of our rational belief in the other; and by saying that not all probabilities are comparable in respect of more and less, I mean that it is not always possible to say that the degree of our rational belief in one conclusion is either equal to, greater than, or less than the degree of our belief in another.</p>
+<p>We must now examine a philosophical theory of the quantitative properties of probability, which would explain and justify the conclusions, which reflection discovers, if the preceding discussion is correct, in the practice of ordinary argument. We must bear in mind that our theory must apply to all probabilities and not to a limited class only, and that, as we do not adopt a definition of probability which presupposes its numerical mensurability, we cannot directly argue from differences in degree to a numerical measurement of these differences. The problem is subtle and difficult, and the following solution is, therefore, <span id="pg35" class="pagenum">35</span> proposed with hesitation; but I am strongly convinced that something resembling the conclusion here set forth is true.</p>
+<p><span id="s15" class="paranum"><strong>15.</strong></span> The so-called magnitudes or degrees of knowledge or probability, in virtue of which one is greater and another less, really arise out of an <em>order</em> in which it is possible to place them. Certainty, impossibility, and a probability, which has an intermediate value, for example, constitute an ordered series in which the probability lies <em>between</em> certainty and impossibility. In the same way there may exist a second probability which lies <em>between</em> certainty and the first probability. When, therefore, we say that one probability is greater than another, this precisely means that the degree of our rational belief in the first case lies <em>between</em> certainty and the degree of our rational belief in the second case.</p>
+<p>On this theory it is easy to see why comparisons of more and less are not always possible. They exist between two probabilities, only when they and certainty all lie on the same ordered series. But if more than one distinct series of probabilities exist, then it is clear that only those, which belong to the <em>same</em> series, can be compared. If the attribute ‘greater’ as applied to one of two terms arises solely out of the relative order of the terms in a series, then comparisons of greater and less must always be possible between terms which are members of the same series, and can never be possible between two terms which are not members of the same series. Some probabilities are not comparable in respect of more and less, because there exists more than one path, so to speak, between proof and disproof, between certainty and impossibility; and neither of two probabilities, which lie on independent paths, bears to the other and to certainty the relation of ‘between’ which is necessary for quantitative comparison.</p>
+<p>If we are comparing the probabilities of two arguments, where the conclusion is the same in both and the evidence of one exceeds the evidence of the other by the inclusion of some fact which is favourably relevant, in such a case a relation seems clearly to exist between the two in virtue of which one lies <em>nearer</em> to certainty than the other. Several types of argument can be instanced in which the existence of such a relation is equally apparent. But we cannot assume its presence in every case or in comparing in respect of more and less the probabilities of every pair of arguments.</p>
+<p><span id="pg36" class="pagenum">36</span> <span id="s16" class="paranum"><strong>16.</strong></span> Analogous instances are by no means rare, in which, by a convenient looseness, the phraseology of quantity is misapplied in the same manner as in the case of probability. The simplest example is that of colour. When we describe the colour of one object as bluer than that of another, or say that it has more green in it, we do not mean that there are quantities blue and green of which the object’s colour possesses more or less; we mean that the colour has a certain position in an order of colours and that it is nearer some standard colour than is the colour with which we compare it.</p>
+<p>Another example is afforded by the cardinal numbers. We say that the number three is greater than the number two, but we do not mean that these numbers are quantities one of which possesses a greater magnitude than the other. The one is greater than the other by reason of its position in the order of numbers; it is further distant from the origin zero. One number is greater than another if the second number lies <em>between</em> zero and the first.</p>
+<p>But the closest analogy is that of similarity. When we say of three objects <span class="math inline">\(A\)</span>,&nbsp;<span class="math inline">\(B\)</span>, and&nbsp;<span class="math inline">\(C\)</span> that <span class="math inline">\(B\)</span>&nbsp;is more like&nbsp;<span class="math inline">\(A\)</span> than <span class="math inline">\(C\)</span>&nbsp;is, we mean, not that there is any respect in which <span class="math inline">\(B\)</span>&nbsp;is in itself quantitatively greater than&nbsp;<span class="math inline">\(C\)</span>, but that, if the three objects are placed in an order of similarity, <span class="math inline">\(B\)</span>&nbsp;is nearer to&nbsp;<span class="math inline">\(A\)</span> than <span class="math inline">\(C\)</span>&nbsp;is. There are also, as in the case of probability, <em>different</em> orders of similarity. For instance, a book bound in blue morocco is more like a book bound in red morocco than if it were bound in blue calf; and a book bound in red calf is more like the book in red morocco than if it were in blue calf. But there may be no comparison between the degree of similarity which exists between books bound in red morocco and blue morocco, and that which exists between books bound in red morocco and red calf. This illustration deserves special attention, as the analogy between orders of similarity and probability is so great that its apprehension will greatly assist that of the ideas I wish to convey. We say that one argument is more probable than another (<em>i.e.</em>&nbsp;nearer to certainty) in the same kind of way as we can describe one object as more like than another to a standard object of comparison.</p>
+<p><span id="s17" class="paranum"><strong>17.</strong></span> Nothing has been said up to this point which bears on the question whether probabilities are ever capable of <em>numerical</em> comparison. It is true of some types of ordered series that <span id="pg37" class="pagenum">37</span> there are measurable relations of distance between their members as well as order, and that the relation of one of its members to an ‘origin’ can be numerically compared with the relation of another member to the same origin. But the legitimacy of such comparisons must be matter for special enquiry in each case.</p>
+<p>It will not be possible to explain in detail how and in what sense a meaning can sometimes be given to the numerical measurement of probabilities until Part&nbsp;II. is reached. But this chapter will be more complete if I indicate briefly the conclusions at which we shall arrive later. It will be shown that a process of compounding probabilities can be defined with such properties that it can be conveniently called a process of <em>addition</em>. It will sometimes be the case, therefore, that we can say that one probability&nbsp;<span class="math inline">\(C\)</span> is equal to the <em>sum</em> of two other probabilities <span class="math inline">\(A\)</span>&nbsp;and&nbsp;<span class="math inline">\(B\)</span>, <em>i.e.</em>&nbsp;<span class="math inline">\(C=A+B\)</span>. If in such a case <span class="math inline">\(A\)</span>&nbsp;and&nbsp;<span class="math inline">\(B\)</span> are equal, then we may write this <span class="math inline">\(C=2A\)</span> and say that <span class="math inline">\(C\)</span>&nbsp;is double&nbsp;<span class="math inline">\(A\)</span>. Similarly if <span class="math inline">\(D=C+A\)</span>, we may write <span class="math inline">\(D=3A\)</span>, and so on. We can attach a meaning, therefore, to the equation <span class="math inline">\(P=n\cdot  A\)</span>, where <span class="math inline">\(P\)</span>&nbsp;and&nbsp;<span class="math inline">\(A\)</span> are relations of probability, and <span class="math inline">\(n\)</span>&nbsp;is a number. The relation of certainty has been commonly taken as the unit of such conventional measurements. Hence if <span class="math inline">\(P\)</span>&nbsp;represents certainty, we should say, in ordinary language, that the magnitude of the probability&nbsp;<span class="math inline">\(A\)</span> is&nbsp;<span class="math inline">\(\frac{1}{n}\)</span>. It will be shown also that we can define a process, applicable to probabilities, which has the properties of arithmetical multiplication. Where numerical measurement is possible, we can in consequence perform algebraical operations of considerable complexity. The attention, out of proportion to their real importance, which has been paid, on account of the opportunities of mathematical manipulation which they afford, to the limited class of numerical probabilities, seems to be a part explanation of the belief, which it is the principal object of this chapter to prove erroneous, that <em>all</em> probabilities must belong to it.</p>
+<p><span id="s18" class="paranum"><strong>18.</strong></span> We must look, then, at the quantitative characteristics of probability in the following way. Some sets of probabilities we can place in an ordered series, in which we can say of any pair that one is nearer than the other to certainty,—that the argument in one case is nearer proof than in the other, and that there is more reason for one conclusion than for the other. But <span id="pg38" class="pagenum">38</span> we can only build up these ordered series in special cases. If we are given two distinct arguments, there is no general presumption that their two probabilities and certainty can be placed in an order. The burden of establishing the existence of such an order lies on us in each separate case. An endeavour will be made later to explain in a systematic way how and in what circumstances such orders can be established. The argument for the theory here proposed will then be strengthened. For the present it has been shown to be agreeable to common sense to suppose that an order exists in some cases and not in others.</p>
+<p><span id="s19" class="paranum"><strong>19.</strong></span> Some of the principal properties of ordered series of probabilities are as follows:</p>
+<div class="subpars">
+<p>(i.)&nbsp; Every probability lies on a path between impossibility and certainty; it is always true to say of a degree of probability, which is not identical either with impossibility or with certainty, that it lies <em>between</em> them. Thus certainty, impossibility and <em>any</em> other degree of probability form an ordered series. This is the same thing as to say that every argument amounts to proof, or disproof, or occupies an intermediate position.</p>
+<p>(ii.)&nbsp; A path or series, composed of degrees of probability, is not in general compact. It is not necessarily true, that is to say, that any pair of probabilities in the same series have a probability between them.</p>
+<p>(iii.)&nbsp; The same degree of probability can lie on more than one path (<em>i.e.</em>&nbsp;can belong to more than one series). Hence, if <span class="math inline">\(B\)</span>&nbsp;lies between <span class="math inline">\(A\)</span>&nbsp;and&nbsp;<span class="math inline">\(C\)</span>, and also lies between <span class="math inline">\(A'\)</span>&nbsp;and&nbsp;<span class="math inline">\(C'\)</span> it does not follow that of <span class="math inline">\(A\)</span>&nbsp;and&nbsp;<span class="math inline">\(A'\)</span> either lies between the other and certainty. The fact, that the same probability can belong to more than one distinct series, has its analogy in the case of similarity.</p>
+<p>(iv.)&nbsp; If <span class="math inline">\(ABC\)</span> forms an ordered series, <span class="math inline">\(B\)</span>&nbsp;lying between <span class="math inline">\(A\)</span>&nbsp;and&nbsp;<span class="math inline">\(C\)</span>, and <span class="math inline">\(BCD\)</span>&nbsp;forms an ordered series, <span class="math inline">\(C\)</span>&nbsp;lying between <span class="math inline">\(B\)</span>&nbsp;and&nbsp;<span class="math inline">\(D\)</span>, then <span class="math inline">\(ABCD\)</span> forms an ordered series, <span class="math inline">\(B\)</span>&nbsp;lying between <span class="math inline">\(A\)</span>&nbsp;and&nbsp;<span class="math inline">\(D\)</span>.</p>
+</div>
+<p><span id="s20" class="paranum"><strong>20.</strong></span> The different series of probabilities and their mutual relations can be most easily pictured by means of a diagram. Let us represent an ordered series by points lying upon a path, all the <span id="pg39" class="pagenum">39</span> points on a given path belonging to the same series. It follows from&nbsp;(i.)&nbsp;that the points <span class="math inline">\(O\)</span>&nbsp;and&nbsp;<span class="math inline">\(I\)</span>, representing the relations of impossibility and certainty, lie on every path, and that all paths lie wholly between these points. It follows from&nbsp;(iii.)&nbsp;that the same point can lie on more than one path. It is possible, therefore, for paths to intersect and cross. It follows from&nbsp;(iv.)&nbsp;that the probability represented by a given point is greater than that represented by any other point which can be reached by passing along a path with a motion constantly towards the point of impossibility, and less than that represented by any point which can be reached by moving along a path towards the point of certainty. As there are independent paths there will be some pairs of points representing relations of probability such that we cannot reach one by moving from the other along a path always in the same direction.</p>
+<p>These properties are illustrated in the annexed diagram, <span class="math inline">\(O\)</span>&nbsp;represents impossibility, <span class="math inline">\(I\)</span>&nbsp;certainty, and <span class="math inline">\(A\)</span>&nbsp;a numerically measurable probability intermediate between <span class="math inline">\(O\)</span>&nbsp;and&nbsp;<span class="math inline">\(I\)</span>; <span class="math inline">\(U\)</span>,&nbsp;<span class="math inline">\(V\)</span>,&nbsp;<span class="math inline">\(W\)</span>, <span class="math inline">\(X\)</span>,&nbsp;<span class="math inline">\(Y\)</span>,&nbsp;<span class="math inline">\(Z\)</span> are non-numerical probabilities, of which, however, <span class="math inline">\(V\)</span>&nbsp;is less than the numerical probability&nbsp;<span class="math inline">\(A\)</span>, and is also less than <span class="math inline">\(W\)</span>,&nbsp;<span class="math inline">\(X\)</span>, and&nbsp;<span class="math inline">\(Y\)</span>. <span class="math inline">\(X\)</span>&nbsp;and&nbsp;<span class="math inline">\(Y\)</span> are both greater than&nbsp;<span class="math inline">\(W\)</span>, and greater than&nbsp;<span class="math inline">\(V\)</span>, but are not comparable with one another, or with&nbsp;<span class="math inline">\(A\)</span>. <span class="math inline">\(V\)</span>&nbsp;and&nbsp;<span class="math inline">\(Z\)</span> are both less than <span class="math inline">\(W\)</span>,&nbsp;<span class="math inline">\(X\)</span>, and&nbsp;<span class="math inline">\(Y\)</span>, but are not comparable with one another; <span class="math inline">\(U\)</span>&nbsp;is not quantitatively comparable with any of the probabilities <span class="math inline">\(V\)</span>,&nbsp;<span class="math inline">\(W\)</span>, <span class="math inline">\(X\)</span>,&nbsp;<span class="math inline">\(Y\)</span>,&nbsp;<span class="math inline">\(Z\)</span>. Probabilities which are numerically comparable will all belong to one series, and the path of this series, which we may call the numerical path or strand, will be represented by&nbsp;<span class="math inline">\(OAI\)</span>.</p>
+<div class="center">
+<p><img src="images/diagram-p39.svg" class="img-fluid" style="width:2.5in" alt="Diagram: paths of probabilities running from O (impossibility) to I (certainty), through points A, U, V, W, X, Y, Z"></p>
+</div>
+<p><span id="s21" class="paranum"><strong>21.</strong></span> The chief results which have been reached so far are collected together below, and expressed with precision:—</p>
+<div class="subpars">
+<p>(i.)&nbsp; There are amongst degrees of probability or rational belief various sets, each set composing an ordered series. These series are ordered by virtue of a relation of ‘between.’ If <span class="math inline">\(B\)</span>&nbsp;is ‘between’ <span class="math inline">\(A\)</span>&nbsp;and&nbsp;<span class="math inline">\(C\)</span>, <span class="math inline">\(ABC\)</span>&nbsp;form a series.</p>
+<p>(ii.)&nbsp; There are two degrees of probability <span class="math inline">\(O\)</span> and <span class="math inline">\(I\)</span> <em>between</em> <span id="pg40" class="pagenum">40</span> which <em>all</em> other probabilities lie. If, that is to say, <span class="math inline">\(A\)</span>&nbsp;is a probability, <span class="math inline">\(OAI\)</span>&nbsp;form a series. <span class="math inline">\(O\)</span>&nbsp;represents impossibility and <span class="math inline">\(I\)</span>&nbsp;certainty.</p>
+<p>(iii.)&nbsp; If <span class="math inline">\(A\)</span>&nbsp;lies between <span class="math inline">\(O\)</span>&nbsp;and&nbsp;<span class="math inline">\(B\)</span>, we may write this&nbsp;<span class="math inline">\(\widehat{AB}\)</span>, so that <span class="math inline">\(\widehat{OA}\)</span>&nbsp;and&nbsp;<span class="math inline">\(\widehat{AI}\)</span> are true for all probabilities.</p>
+<p>(iv.)&nbsp; If&nbsp;<span class="math inline">\(\widehat{AB}\)</span>, the probability&nbsp;<span class="math inline">\(B\)</span> is said to be greater than the probability&nbsp;<span class="math inline">\(A\)</span>, and this can be expressed by&nbsp;<span class="math inline">\(B&gt;A\)</span>.</p>
+<p>(v.)&nbsp; If the conclusion&nbsp;<span class="math inline">\(a\)</span> bears the relation of probability&nbsp;<span class="math inline">\(P\)</span> to the premiss&nbsp;<span class="math inline">\(h\)</span>, or if, in other words, the hypothesis&nbsp;<span class="math inline">\(h\)</span> invests the conclusion&nbsp;<span class="math inline">\(a\)</span> with probability&nbsp;<span class="math inline">\(P\)</span>, this may be written&nbsp;<span class="math inline">\(aPh\)</span>. It may also be written&nbsp;<span class="math inline">\(a/h=P\)</span>.</p>
+</div>
+<p>This latter expression, which proves to be the more useful of the two for most purposes, is of fundamental importance. If <span class="math inline">\(aPh\)</span> and&nbsp;<span class="math inline">\(a'Ph'\)</span>, <em>i.e.</em>&nbsp;if the probability of <span class="math inline">\(a\)</span>&nbsp;relative to&nbsp;<span class="math inline">\(h\)</span> is the same as the probability of <span class="math inline">\(a'\)</span>&nbsp;relative to&nbsp;<span class="math inline">\(h'\)</span>, this may be written <span class="math inline">\(a/h=a'/h'\)</span>. The value of the symbol&nbsp;<span class="math inline">\(a/h\)</span>, which represents what is called by other writers ‘the probability of&nbsp;<span class="math inline">\(a\)</span>,’ lies in the fact that it contains explicit reference to the <em>data</em> to which the probability relates the conclusion, and avoids the numerous errors which have arisen out of the omission of this reference.</p>
+
+
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>Book&nbsp;i.&nbsp;chap&nbsp;vi.&nbsp;(referred to by Venn).<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>The reader may be reminded of Gibbon’s proposal that:—“A Theological Barometer might be formed, of which the Cardinal (Baronius) and our countryman, Dr.&nbsp;Middleton, should constitute the opposite and remote extremities, as the former sunk to the lowest degree of credulity, which was compatible with learning, and the latter rose to the highest pitch of scepticism, in any wise consistent with Religion.”<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>W.&nbsp;F. Donkin, <em>Phil.&nbsp;Mag.</em>, 1851. He is replying to an article by J.&nbsp;D. Forbes (<em>Phil.&nbsp;Mag.</em>, Aug.&nbsp;1849) which had cast doubt upon this opinion.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>“Whenever the terms greater and less can be applied, there twice, thrice, etc., can be conceived, though not perhaps measured by us.”—“Theory of Probabilities,” <em>Encyclopaedia Metropolitana</em>, p.&nbsp;395. He is a little more guarded in his <em>Formal Logic</em>, pp.&nbsp;174,&nbsp;175; but arrives at the same conclusion so far as probability is concerned.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>Leibniz notes the subtle distinctions made by Jurisconsults between degrees of probability; and in the preface to a work, projected but unfinished, which was to have been entitled <em>Ad stateram juris de gradibus probationum et probabilitatum</em> he recommends them as models of logic in contingent questions (Couturat, <em>Logique de&nbsp;Leibniz</em>, p.&nbsp;240).<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>I have considerably compressed the original report (Sapwell <em>v.</em>&nbsp;Bass).<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>Chaplin <em>v.</em>&nbsp;Hicks (1911).<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>The prize was to be a theatrical engagement and, according to the article, the probability of subsequent marriage into the peerage.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>The jury in assessing the damages at&nbsp;£100, however, cannot have argued so subtly as this; for the average value of a prize (I have omitted the details bearing on their value) could not have been fairly estimated so high as&nbsp;£400.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>It is true that Laplace and others (even amongst contemporary writers) have believed that the probability of an induction is measurable by means of a formula known as the <em>rule of succession</em>, according to which the probability of an induction based on <span class="math inline">\(n\)</span>&nbsp;instances is&nbsp;<span class="math inline">\(\dfrac{n+1}{n+2}\)</span>. Those who have been convinced by the reasoning employed to establish this rule must be asked to postpone judgment until it has been examined in <a href="./ch30.html">Chapter&nbsp;XXX</a>. But we may point out here the absurdity of supposing that the odds are <span class="math inline">\(2\)</span>&nbsp;to&nbsp;<span class="math inline">\(1\)</span> in favour of a generalisation based on a single instance—a conclusion which this formula would seem to justify.<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p>There are very few writers on probability who have explicitly admitted that probabilities, though in some sense quantitative, may be incapable of numerical comparison. Edgeworth, “Philosophy of Chance” (<em>Mind</em>, 1884, p.&nbsp;225), admitted that “there may well be important quantitative, although not numerical, estimates” of probabilities. Goldschmidt (<em>Wahrscheinlichkeitsrechnung</em>, p.&nbsp;43) may also be cited as holding a somewhat similar opinion. He maintains that a lack of comparability in the grounds often stands in the way of the measurability of the probable in ordinary usage, and that there are not necessarily good reasons for measuring the value of one argument against that of another. On the other hand, a numerical statement for the degree of the probable, although generally impossible, is not in itself contradictory to the notion; and of three statements, relating to the same circumstances, we can well say that one is more probable than another, and that one is the most probable of the three.<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p>Not altogether; for it would be natural to select the set to which the relation of certainty belongs.<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch02.html" class="pagination-link" aria-label="Chapter II: Probability in Relation to the Theory of Knowledge">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Chapter II: Probability in Relation to the Theory of Knowledge</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch04.html" class="pagination-link" aria-label="Chapter IV: The Principle of Indifference">
+        <span class="nav-page-text">Chapter IV: The Principle of Indifference</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

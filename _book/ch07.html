@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Chapter VII: Historical Retrospect – A Treatise on Probability</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch08.html" rel="next">
+<link href="./ch06.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script>
+  // Let \text{...} inside equations understand text-mode macros (~, \textit, etc.)
+  window.MathJax = {
+    loader: { load: ['[tex]/textmacros'] },
+    tex: { packages: { '[+]': ['textmacros'] } }
+  };
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch01.html">Part I: Fundamental Ideas</a></li><li class="breadcrumb-item"><a href="./ch07.html">Chapter VII: Historical Retrospect</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">A Treatise on Probability</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About this edition</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I: Fundamental Ideas</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter I: The Meaning of Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter II: Probability in Relation to the Theory of Knowledge</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter III: The Measurement of Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter IV: The Principle of Indifference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter V: Other Methods of Determining Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VI: The Weight of Arguments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Chapter VII: Historical Retrospect</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VIII: The Frequency Theory of Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter IX: The Constructive Theory of Part I. Summarized</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II: Fundamental Theorems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter X: Introductory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XI: The Theory of Groups, with special reference to Logical Consistence, Inference, and Logical Priority</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XII: The Definitions and Axioms of Inference and Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIII: The Fundamental Theorems of Necessary Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIV: The Fundamental Theorems of Probable Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XV: Numerical Measurement and Approximation of Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVI: Observations on the Theorems of Chapter XIV. and their Developments, including Testimony</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVII: Some Problems in Inverse Probability, including Averages</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III: Induction and Analogy</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVIII: Introduction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIX: The Nature of Argument by Analogy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XX: The Value of Multiplication of Instances, or Pure Induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch21.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXI: The Nature of Inductive Argument Continued</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch22.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXII: The Justification of these Methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch23.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIII: Some Historical Notes on Induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notes-part3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes on Part III</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV: Some Philosophical Applications of Probability</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch24.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIV: The Meanings of Objective Chance, and of Randomness</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch25.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXV: Some Problems arising out of the Discussion of Chance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch26.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVI: The Application of Probability to Conduct</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V: The Foundations of Statistical Inference</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch27.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVII: The Nature of Statistical Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch28.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVIII: The Law of Great Numbers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch29.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIX: The Use of <em>à priori</em> Probabilities for the Prediction of Statistical Frequency—the Theorems of Bernoulli, Poisson, and Tchebycheff</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch30.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXX: The Mathematical use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Laplace</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch31.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXI: The Inversion of Bernoulli’s Theorem</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch32.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXII: The Inductive use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Lexis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch33.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXIII: Outline of a Constructive Theory</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bibliography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bibliography</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./subject-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Index</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch01.html">Part I: Fundamental Ideas</a></li><li class="breadcrumb-item"><a href="./ch07.html">Chapter VII: Historical Retrospect</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Chapter VII: Historical Retrospect</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><span id="pg79" class="pagenum">79</span> <span id="s1" class="paranum"><strong>1.</strong></span> The characteristic features of our Philosophy of Probability must be determined by the solutions which we offer to the problems attacked in Chapters <a href="./ch03.html">III</a>&nbsp;and&nbsp;<a href="./ch04.html">IV</a>. Whilst a great part of the logical calculus, which will be developed in Part&nbsp;II., would be applicable with slight modification to several distinct theories of the subject, the ultimate problems of establishing the premisses of the calculus bring into the light every fundamental difference of opinion.</p>
+<p>These problems are often, for this reason perhaps, left on one side by writers whose interest chiefly lies in the more formal parts of the subject. But Probability is not yet on so sound a basis that the formal or mathematical side of it can be safely developed in isolation, and some attempts have naturally been made to solve the problem which Bishop Butler sets to the logician in the concluding words of the brief discussion on probability with which he prefaces the <em>Analogy</em>.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>In this chapter, therefore, we will review in their historical order the answers of Philosophy to the questions, how we know relations of probability, what ground we have for our judgments, and by what method we can advance our knowledge.</p>
+<p><span id="s2" class="paranum"><strong>2.</strong></span> The natural man is disposed to the opinion that probability is essentially connected with the inductions of experience and, if he is a little more sophisticated, with the Laws of Causation <span id="pg80" class="pagenum">80</span> and of the Uniformity of Nature. As Aristotle says, “the probable is that which usually happens.” Events do not always occur in accordance with the expectations of experience; but the laws of experience afford us a good ground for supposing that they usually will. The occasional disappointment of these expectations prevents our predictions from being more than probable; but the ground of their probability must be sought in this experience, and in this experience only.</p>
+<p>This is, in substance, the argument of the authors of the Port Royal Logic (1662), who were the first to deal with the logic of probability in the modern manner: “In order for me to judge of the truth of an event, and to be determined to believe it or not believe it, it is not necessary to consider it abstractly, and in itself, as we should consider a proposition in geometry; but it is necessary to pay attention to all the circumstances which accompany it, internal as well as external. I call internal circumstances those which belong to the fact itself, and external those which belong to the persons by whose testimony we are led to believe it. This being done, if all the circumstances are such that it never or rarely happens that the like circumstances are the concomitants of falsehood, our mind is led, naturally, to believe that it is true.”<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> Locke follows the Port Royal Logicians very closely: “Probability is likeliness to be true…. The <em>grounds of it</em> are, in short, these two following. <em>First</em>, the conformity of anything with our own knowledge, observation, and experience. <em>Secondly</em>, the testimony of others, vouching their observation and experience”;<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> and essentially the same opinion is maintained by Bishop Butler: “When we determine a thing to be probably true, suppose that an event has or will come to pass, it is from the mind’s remarking in it a likeness to some other event, which we have observed has come to pass. And this observation forms, in numberless instances, a presumption, opinion, or full conviction that such event has or will come to pass.”<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+<p>Against this view of the subject the criticisms of Hume were directed: “The idea of cause and effect is derived from <em>experience</em>, which informs us, that such particular objects, in all past <span id="pg81" class="pagenum">81</span> instances, have been constantly conjoined with each other…. According to this account of things&nbsp;…&nbsp;probability is founded on the presumption of a resemblance betwixt those objects, of which we have had experience, and those, of which we have had none; and therefore ’tis impossible this presumption can arise from probability.”<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> “When we are accustomed to see two impressions conjoined together, the appearance or idea of the one immediately carries us to the idea of the other…. Thus all probable reasoning is nothing but a species of sensation. ’Tis not solely in poetry and music, we must follow our taste and sentiment, but likewise in philosophy. When I am convinced of any principle, ’tis only an idea, which strikes more strongly upon me. When I give the preference to one set of arguments above another, I do nothing but decide from my feeling concerning the superiority of their influence.”<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> Hume, in fact, points out that, while it is true that past experience gives rise to a psychological anticipation of some events rather than of others, no ground has been given for the validity of this superior anticipation.</p>
+<p><span id="s3" class="paranum"><strong>3.</strong></span> But in the meantime the subject had fallen into the hands of the mathematicians, and an entirely new method of approach was in course of development. It had become obvious that many of the judgments of probability which we in fact make do not depend upon past experience in a way which satisfies the canons laid down by the Port Royal Logicians or by Locke. In particular, alternatives are judged equally probable, without there being necessarily any actual experience of their approximately equal frequency of occurrence in the past. And, apart from this, it is evident that judgments based on a somewhat indefinite experience of the past do not easily lend themselves to precise numerical appraisement. Accordingly James Bernoulli,<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> the real founder of the classical school of mathematical probability, while not repudiating the old test of experience, had based many of his conclusions on a quite different criterion—the rule which I have named the Principle of Indifference. The traditional method of the mathematical school essentially depends upon reducing all the possible conclusions to a number of ‘equiprobable cases.’ And, according to the Principle of <span id="pg82" class="pagenum">82</span> Indifference, ‘cases’ are held to be equiprobable when there is no reason for preferring any one to any other, when there is nothing, as with Buridan’s ass, to determine the mind in any one of the several possible directions. To take Czuber’s example of dice,<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a> this principle permits us to assume that each face is equally likely to fall, if there is no reason to suppose any particular irregularity, and it does not require that we should <em>know</em> that the construction is regular, or that each face has, as a matter of fact, fallen equally often in the past.</p>
+<p>On this Principle, extended by Bernoulli beyond those problems of gaming in which by its tacit assumption Pascal and Huyghens had worked out a few simple exercises, the whole fabric of mathematical probability was soon allowed to rest. The older criterion of experience, never repudiated, was soon subsumed under the new doctrine. First, in virtue of Bernoulli’s famous Law of Great Numbers, the fractions representing the probabilities of events were thought to represent also the actual proportion of their occurrences, so that experience, if it were considerable, could be translated into the cyphers of arithmetic. And next, by the aid of the Principle of Indifference, Laplace established his Law of Succession by which the influence of any experience, <em>however limited</em>, could be numerically measured, and which purported to prove that, if <span class="math inline">\(B\)</span>&nbsp;has been seen to accompany&nbsp;<span class="math inline">\(A\)</span> twice, it is two to one that&nbsp;<span class="math inline">\(B\)</span> will again accompany&nbsp;<span class="math inline">\(A\)</span> on <span class="math inline">\(A\)</span>’s&nbsp;next appearance. No other formula in the alchemy of logic has exerted more astonishing powers, For it has established the existence of God from the premiss of total ignorance; and it has measured with numerical precision the probability that the sun will rise to-morrow.</p>
+<p>Yet the new principles did not win acceptance without opposition. D’Alembert,<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a> Hume, and Ancillon<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a> stand out as the sceptical critics of probability, against the credulity of <span id="pg83" class="pagenum">83</span> eighteenth-century philosophers who were ready to swallow without too many questions the conclusions of a science which claimed and seemed to bring an entire new field within the dominion of Reason.<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a></p>
+<p>The first effective criticism came from Hume, who was also the first to distinguish the method of Locke and the philosophers from the method of Bernoulli and the mathematicians. “Probability,” he says, “or reasoning from conjecture, may be divided into two kinds, viz.&nbsp;that which is founded on <em>chance</em> and that which arises from causes.”<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a> By these two kinds he evidently means the mathematical method of counting the equal chances based on Indifference, and the inductive method based on the experience of uniformity. He argues that ‘chance’ alone can be the foundation of nothing, and “that there must always be a mixture of causes among the chances, in order to be the foundation of any reasoning.”<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a> His previous argument against probabilities, which were based on an assumption of cause, is thus extended to the mathematical method also.</p>
+<p>But the great prestige of Laplace and the ‘verifications’ of his principles which his more famous results were supposed to supply had, by the beginning of the nineteenth century, established the science on the Principle of Indifference in an almost unquestioned position. It may be noted, however, that De&nbsp;Morgan, the principal student of the subject in England, seems to have regarded the method of actual experiment and the method of counting cases, which were equally probable on grounds of Indifference, as alternative methods of equal validity.</p>
+<p><span id="s4" class="paranum"><strong>4.</strong></span> The reaction against the traditional teaching during the past hundred years has not possessed sufficient force to displace <span id="pg84" class="pagenum">84</span> the established doctrine, and the Principle of Indifference is still very widely accepted in an unqualified form. Criticism has proceeded along two distinct lines; the one, originated by Leslie Ellis, and developed by Dr.&nbsp;Venn, Professor Edgeworth, and Professor Karl Pearson, has been almost entirely confined in its influence to England; the other, of which the beginnings are to be seen in Boole’s <em>Laws of Thought</em>, has been developed in Germany, where its ablest exponent has been Von Kries. France has remained uninfluenced by either, and faithful, on the whole, to the tradition of Laplace. Even Henri Poincaré, who had his doubts, and described the Principle of Indifference as “very vague and very elastic,” regarded it as our only guide in the choice of that convention, “which has always something arbitrary about it,” but upon which calculation in probability invariably rests.<a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a></p>
+<p><span id="s5" class="paranum"><strong>5.</strong></span> Before following up in detail these two lines of development, I will summarise again the earlier doctrine with which the leaders of the new schools found themselves confronted.</p>
+<p>The earlier philosophers had in mind in dealing with probability the application to the future of the inductions of experience, to the almost complete exclusion of other problems. For the <em>data</em> of probability, therefore, they looked only to their own experience and to the recorded experiences of others; their principal refinement was to distinguish these two grounds, and they did not attempt to make a numerical estimate of the chances. The mathematicians, on the other hand, setting out from the simple problems presented by dice and playing cards, and <span id="pg85" class="pagenum">85</span> requiring for the application of their methods a basis of numerical measurement, dwelt on the negative rather than the positive side of their evidence, and found it easier to measure equal degrees of ignorance than equivalent quantities of experience. This led to the explicit introduction of the Principle of Indifference, or, as it was then termed, the Principle of Non-Sufficient Reason. The great achievement of the eighteenth century was, in the eyes of the early nineteenth, the reconciliation of the two points of view and the measurement of probabilities, which were grounded on experience, by a method whose logical basis was the Principle of Non-Sufficient Reason. This would indeed have been a very astonishing discovery, and would, as its authors declared, have gradually brought almost every phase of human activity within the power of the most refined mathematical analysis.</p>
+<p>But it was not long before more sceptical persons began to suspect that this theory proved too much. Its calculations, it is true, were constructed from the <em>data</em> of experience, but the more simple and the less complex the experience the better satisfied was the theory. What was required was not a wide experience or detailed information, but a completeness of symmetry in the little information there might be. It seemed to follow from the Laplacian doctrine that the primary qualification for one who would be well informed was an equally balanced ignorance.</p>
+<p><span id="s6" class="paranum"><strong>6.</strong></span> The obvious reaction from a teaching, which seemed to derive from abstractions results relevant to experience, was into the arms of empiricism; and in the state of philosophy at that time England was the natural home of this reaction. The first protest, of which I am aware, came from Leslie Ellis in&nbsp;1842.<a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a> At the conclusion of his <em>Remarks on an alleged proof of the Method of least squares</em>,<a href="#fn16" class="footnote-ref" id="fnref16" role="doc-noteref"><sup>16</sup></a> “Mere ignorance,” he says, “is no ground for any inference whatever. <em>Ex nihilo nihil</em>.” In Venn’s <em>Logic of Chance</em> Ellis’s suggestions are developed into a complete theory:<a href="#fn17" class="footnote-ref" id="fnref17" role="doc-noteref"><sup>17</sup></a> “Experience is our sole guide. If we want to discover what is in reality a series of <em>things</em>, not a series of our own conceptions, we must appeal to the things themselves to obtain it, for we cannot find much help elsewhere.” Professor Edgeworth<a href="#fn18" class="footnote-ref" id="fnref18" role="doc-noteref"><sup>18</sup></a> was an early disciple of the same school: “The probability,” he <span id="pg86" class="pagenum">86</span> says, “of head occurring <span class="math inline">\(n\)</span>&nbsp;times if the coin is of the ordinary make is approximately at least&nbsp;<span class="math inline">\((\frac{1}{2})^n\)</span>. This value is rigidly deducible from positive experience, the observations made by gamesters, the experiments recorded by Jevons and De&nbsp;Morgan.”</p>
+<p>The doctrines of the empirical school will be examined in <a href="./ch08.html">Chapter&nbsp;VIII</a>., and I postpone my detailed criticism to that chapter. Venn rejects the applications of Bernoulli’s theorem, which he describes as “one of the last remaining relics of Realism,” as well as the later Laplacian Law of Succession, thus destroying the link between the empirical and the <em>à&nbsp;priori</em> methods. But, apart from this, his view that statements of probability are simply a particular class of statements about the actual world of phenomena, would have led him to a closer dependence on actual experience. He holds that the probability of an event’s having a certain attribute is simply the fraction expressing the proportion of cases in which, as a matter of actual fact, this attribute is present. Our knowledge, however, of this proportion is often reached inductively, and shares the uncertainty to which all inductions are liable. And, besides, in referring an event to a series we do not postulate that all the members of the series should be identical, but only that they should not be <em>known</em> to differ in a relevant manner. Even on this theory, therefore, we are not solely determined by positive knowledge and the direct <em>data</em> of experience.</p>
+<p><span id="s7" class="paranum"><strong>7.</strong></span> The Empirical School in their reaction against the pretentious results, which the Laplacian theory affected to develop out of nothing, have gone too far in the opposite direction. If our experience and our knowledge were complete, we should be beyond the need of the Calculus of Probability. And where our experience is incomplete, we cannot hope to derive from it judgments of probability without the aid either of intuition or of some further <em>à&nbsp;priori</em> principle. Experience, as opposed to intuition, cannot possibly afford us a criterion by which to judge whether on given evidence the probabilities of two propositions are or are not equal.</p>
+<p>However essential the data of experience may be, they cannot by themselves, it seems, supply us with what we want. Czuber,<a href="#fn19" class="footnote-ref" id="fnref19" role="doc-noteref"><sup>19</sup></a> who prefers what he calls the Principle of Compelling Reason (das Prinzip des zwingenden Grundes), and holds that Probability <span id="pg87" class="pagenum">87</span> has an objective and not merely formal interpretation only when it is grounded on definite knowledge, is rightly compelled to admit that we cannot get on altogether without the Principle of Non-Sufficient Reason. On the grounds both of its own intuitive plausibility and of that of some of the conclusions for which it is necessary, we are inevitably led towards this principle as a necessary basis for judgments of probability. In <em>some</em> sense, judgments of probability do seem to be based on equally balanced degrees of ignorance.</p>
+<p><span id="s8" class="paranum"><strong>8.</strong></span> It is from this starting-point that the German logicians have set out. They have perceived that there are few judgments of probability which are altogether independent of some principle resembling that of Non-Sufficient Reason. But they also apprehend, with Boole, that this may be a very arbitrary method of procedure.</p>
+<p>It was pointed out in <a href="./ch04.html#s18">§&nbsp;18</a> of <a href="./ch04.html">Chapter&nbsp;IV</a>. that the cases, in which the Principle of Indifference (or Non-Sufficient Reason) breaks down, have a great deal in common, and that we break up the field of possibility into a number of areas, actually unequal, but indistinguishable on the evidence. Several German logicians, therefore, have endeavoured to determine some rule by which it might be possible to postulate actual equality of area for the fields of the various possibilities.</p>
+<p>By far the most complete and closely reasoned solution on these lines is that of Von Kries.<span id="ref-87"></span><a href="#fn20" class="footnote-ref" id="fnref20" role="doc-noteref"><sup>20</sup></a> He is primarily anxious to discover a proper basis for the numerical measurement of probabilities, and he is thus led to examine with care the grounds of valid judgments of equiprobability. His criticisms of the Principle of Non-Sufficient Reason are searching, and, to meet them, he elaborates a number of qualifying conditions which are, he argues, necessary and sufficient. The value of his book, however, lies, in the opinion of the present writer, in the critical rather than in the constructive parts. The manner in which his qualifying conditions are expressed is often, to an English reader at any rate, somewhat obscure, and he seems sometimes to cover up difficulties, rather than solve them, by the invention of new technical terms. These characteristics render it difficult to expound him adequately in a summary, and the reader must be <span id="pg88" class="pagenum">88</span> referred to the original for a proper exposition of the Doctrine of <em>Spielräume</em>. Briefly, but not very intelligibly perhaps, he may be said to hold that the hypotheses for the probabilities of which we wish to obtain a numerical comparison, must refer to ‘fields’ (<em>Spielräume</em>) which are ‘indifferent,’ ‘comparable’ in magnitude, and ‘original’ (<em>ursprünglich</em>). Two fields are ‘indifferent’ if they are equal before the Principle of Non-Sufficient Reason; they are ‘comparable’ if it is true that the fields are actually of equal extent; and they are ‘original’ or ultimate if they are not derived from some other field. The last condition is exceedingly obscure, but it seems to mean that the objects with which we are ultimately dealing must be directly represented by the ‘fields’ of our hypotheses, and there must not be merely correlation between these objects and the objects of the fields. The qualification of comparability is intended to deal with difficulties such as that connected with the population of different areas of unknown extent; and the qualification of originality with those arising from indirect measurement, as in the case of specific density.</p>
+<p>Von&nbsp;Kries’s solution is highly suggestive, but it does not seem, so far as I understand it, to supply an unambiguous criterion for all cases. His discussion of the philosophical character of probability is brief and inadequate, and the fundamental error in his treatment of the subject is the <em>physical</em>, rather than logical, bias which seems to direct the formulation of his conditions. The condition of <em>Ursprünglichkeit</em>, for instance, seems to depend upon physical rather than logical criteria, and is, as a result, much more restricted in its applicability than a condition, which will really meet the difficulties of the case, ought to be. But, although I differ from him in his philosophical conception of probability, the treatment of the Principle of Indifference, which fills the greater part of his book, is, I think, along fruitful lines, and I have been deeply indebted to it in formulating my own conditions in <a href="./ch04.html">Chapter&nbsp;IV</a>.</p>
+<p>Of less closely reasoned and less detailed treatments, which aim at the same kind of result, those of Sigwart and Lotze are worth noticing. Sigwart’s<a href="#fn21" class="footnote-ref" id="fnref21" role="doc-noteref"><sup>21</sup></a> position is sufficiently explained by the following extract: “The possibility of a mathematical treatment lies primarily in the fact that in the disjunctive judgment <span id="pg89" class="pagenum">89</span> the number of terms in the disjunction plays a decisive part. Inasmuch as a limited number of mutually exclusive possibilities is presented, of which one alone is actual, the element of number forms an essential part of our knowledge…. Our knowledge must enable us to assume that the particular terms of the disjunction are so far equivalent that they express an equal degree of specialisation of a general concept, or that they cover equal parts of the whole extension of the concept…. This equivalence is most intuitable where we are dealing with equal parts of a spatial area, or equal parts of a period of time…. But even where this obvious quality is not forthcoming, we may ground our expectations upon a hypothetical equivalence, where we see no reason for considering the extent of one possibility to be greater than that of the others….”</p>
+<p>In the beginning of this passage Sigwart seems to be aware of the fundamental difficulty, although exception may be taken to the vagueness of the phrase “equal degree of specialisation of a general concept.” But in the last sentence quoted he surrenders the advantages he has gained in the earlier part of his explanation, and, instead of insisting on a knowledge of an equal degree of specialisation, he is satisfied with an absence of any knowledge to the contrary. Hence, in spite of his initial qualifications, he ends unrestrainedly in the arms of Non-Sufficient Reason.<a href="#fn22" class="footnote-ref" id="fnref22" role="doc-noteref"><sup>22</sup></a></p>
+<p>Lotze,<a href="#fn23" class="footnote-ref" id="fnref23" role="doc-noteref"><sup>23</sup></a> in a brief discussion of the subject, throws out some remarks well worth quoting: “We disclaim all knowledge of the circumstances which condition the real issue, so that when we talk of equally possible cases we can only mean <em>coördinated as equivalent species in the compass of an universal case</em>; that is to say, if we enumerate the special forms, which the genus can assume, we get a disjunctive judgment of the form: if the condition&nbsp;<span class="math inline">\(B\)</span> is fulfilled, one of the kinds <span class="math inline">\(f_{1}f_{2}f_{3}~\ldots\)</span> of the universal consequent&nbsp;<span class="math inline">\(F\)</span> will occur to the exclusion of the rest. Which of all those different consequents will, in fact, occur, depends in all cases on the special form <span class="math inline">\(b_{1}b_{2}b_{3}~\ldots\)</span> in which that universal condition is fulfilled…. A&nbsp;<em>coördinated</em> case is a case which answers to one and only one of the mutually exclusive values <span class="math inline">\(b_{1}b_{2}~\ldots\)</span> of the condition&nbsp;<span class="math inline">\(B\)</span>, and these rival values may occur in <span id="pg90" class="pagenum">90</span> reality; it does not answer to a more general form B, of this condition, which can never exist in reality, because it embraces several of the particular values&nbsp;<span class="math inline">\(b_{1}b_{2}\)</span>….”</p>
+<p>This certainly meets some of the difficulties, and its resemblance to the conditions formulated in <a href="./ch04.html">Chapter&nbsp;IV</a>. will be evident to the careful reader. But it is not very precise, and not easily applicable to all cases, to those, for instance, of the measurement of continuous quantity. By combining the suggestions of Von&nbsp;Kries, Sigwart, and Lotze, we might, perhaps, patch up a fairly comprehensive rule. We might say, for instance, that if <span class="math inline">\(b_{1}\)</span>&nbsp;and&nbsp;<span class="math inline">\(b_{2}\)</span> are classes, their members must be finite in number and enumerable or they must compose stretches; that, if they are finite in number, they must be equal in number; and that, if their members compose stretches, the stretches must be equal stretches; and that if <span class="math inline">\(b_{1}\)</span>&nbsp;and&nbsp;<span class="math inline">\(b_{2}\)</span> are concepts, they must represent concepts of an equal degree of specialisation. But qualifications so worded would raise almost as many difficulties as they solved. How, for instance, are we to know when concepts are of an equal degree of specialisation?</p>
+<p><span id="s9" class="paranum"><strong>9.</strong></span> That probability is a <em>relation</em> has often received incidental recognition from logicians, in spite of the general failure to place proper emphasis on it. The earliest writer, with whom I am acquainted, explicitly to notice this, is Kahle in his <em>Elementa logicae Probabilium methodo mathematica in usum Scientiarum et Vitae adornata</em> published at Halle in&nbsp;1735.<a href="#fn24" class="footnote-ref" id="fnref24" role="doc-noteref"><sup>24</sup></a> Amongst more recent writers casual statements are common to the effect that the probability of a conclusion is relative to the grounds upon which it is based. Take Boole<a href="#fn25" class="footnote-ref" id="fnref25" role="doc-noteref"><sup>25</sup></a> for instance: “It is implied in the definition that probability is always relative to our actual <span id="pg91" class="pagenum">91</span> state of information and varies with that state of information.” Or Bradley:<a href="#fn26" class="footnote-ref" id="fnref26" role="doc-noteref"><sup>26</sup></a> “Probability tells us what we ought to believe, what we ought to believe <em>on certain data</em>&nbsp;…. Probability is no more ‘relative’ and ‘subjective’ than is any other act of logical inference from hypothetical premises. It is relative to the <em>data</em> with which it has to deal, and is not relative in any other sense.” Or even Laplace, when he is explaining the diversity of human opinions: “Dans les choses qui ne sont que vraisemblables, la différence des données que chaque homme a sur elles, est une des causes principales de la diversité des opinions que l’on voit régner sur les mêmes objets&nbsp;…&nbsp;c’est ainsi que le même fait, récité devant une nombreuse assemblée, obtient divers degrés de croyance, suivant l’étendue des connaissances des auditeurs.”<a href="#fn27" class="footnote-ref" id="fnref27" role="doc-noteref"><sup>27</sup></a></p>
+<p><span id="s10" class="paranum"><strong>10.</strong></span> Here we may leave this account of the various directions in which progress has seemed possible, with the hope that it may assist the reader, who is dissatisfied with the solution proposed in <a href="./ch04.html">Chapter&nbsp;IV</a>., to determine the line of argument along which he is likeliest to discover the solution of a difficult problem.</p>
+
+
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>“It is not my design to inquire further into the nature, the foundation and measure of probability; or whence it proceeds that <em>likeness</em> should beget that presumption, opinion and full conviction, which the human mind is formed to receive from it, and which it does necessarily produce in every one; or to guard against the errors to which reasoning from analogy is liable. This belongs to the subject of logic, and is a part of that subject which has not yet been thoroughly considered.”<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Eng.&nbsp;Trans., p.&nbsp;353.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><em>An Essay concerning Human Understanding</em>, book&nbsp;iv. “Of Knowledge and</p>
+<p>Opinion.”<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Introduction to the <em>Analogy</em>.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p><em>Treatise of Human Nature</em>, p.&nbsp;391 (Green’s edition).<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p><em>Op.&nbsp;cit.</em>&nbsp;p.&nbsp;403.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>See especially <em>Ars Conjectandi</em>, p.&nbsp;224. Cf.&nbsp;Laplace, <em>Théorie analytique</em>, p.&nbsp;178.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p><em>Wahrscheinlichkeitsrechnung,</em> p.&nbsp;9.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>D’Alembert’s scepticism was directed towards the current mathematical theory only, and was not, like Hume’s, fundamental and far-reaching. His opposition to the received opinions was, perhaps, more splendid than discriminating.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>Ancillon’s communication to the Berlin Academy in 1794, entitled <em>Doutes sur les bases du calcul des probabilités</em>, is not as well known as it deserves to be. He writes as a follower of Hume, but adds much that is original and interesting. An historian, who also wrote on a variety of philosophical subjects, Ancillon was, at one time, the Prussian Minister of Foreign Affairs.<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p>French philosophy of the latter half of the eighteenth century was profoundly affected by the supposed conquests of the Calculus of Probability in all fields of thought. Nothing seemed beyond its powers of prediction, and it almost succeeded in men’s minds to the place previously occupied by Revelation. It was under these influences that Condorcet evolved his doctrine of the perfectibility of the human race. The continuity and oneness of modern European thought may be illustrated, if such things amuse the reader, by the reflection that Condorcet derived from Bernoulli, that Godwin was inspired by Condorcet, that Malthus was stimulated by Godwin’s folly into stating his famous doctrine, and that from the reading of Malthus on <em>Population</em> Darwin received his earliest impulse.<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p><em>Treatise of Human Nature</em>, p.&nbsp;424 (Green’s edition).<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p><em>Op.&nbsp;cit.</em>&nbsp;p.&nbsp;425.<a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn14"><p>Poincaré’s opinions on Probability are to be found in his <em>Calcul des Probabilités</em> and in his <em>Science et Hypothèse</em>. Neither of these books appears to me to be in all respects a considered work, but his view is sufficiently novel to be worth a reference. Briefly, he shows that the current mathematical definition is circular, and argues from this that the choice of the particular probabilities, which we are to regard as initially equal before the application of our mathematics, is entirely a matter of ‘convention.’ Much epigram is, therefore, expended in pointing out that the study of probability is no more than a polite exercise, and he concludes: “Le calcul des probabilités offre une contradiction dans les termes mêmes qui servent à le désigner, et, si je ne craignais de rappeler ici un mot trop souvent répété, je dirais qu’il nous enseigne surtout une chose; c’est de savoir que nous ne savons rien.” On the other hand, the greater part of his book is devoted to working out instances of practical application, and he speaks of ‘metaphysics’ legitimising particular conventions. How this comes about is not explained. He seems to endeavour to save his reputation as a philosopher by the surrender of probability as a valid conception, without at the same time forfeiting his claim as a mathematician to work out probable formulae of practical importance.<a href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn15"><p><em>On the Foundations of the Theory of Probabilities.</em><a href="#fnref15" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn16"><p>Republished in <em>Miscellaneous Writings.</em><a href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn17"><p><em>Logic of Chance</em>, p.&nbsp;74.<a href="#fnref17" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn18"><p><em>Metretike</em>, p.&nbsp;4.<a href="#fnref18" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn19"><p><em>Wahrscheinlichkeitsrechnung</em>, p.&nbsp;11.<a href="#fnref19" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn20"><p><em>Die Principien der Wahrscheinlichkeitsrechnung. Eine logische Untersuchung.</em> Freiburg, 1886.<a href="#fnref20" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn21"><p>Sigwart <em>Logic</em> (Eng.&nbsp;edition), vol.&nbsp;ii.&nbsp;p.&nbsp;220.<a href="#fnref21" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn22"><p>Sigwart’s treatment of the subject of probability is curiously inaccurate. Of his four fundamental rules of probability, for instance, three are, as he states them, certainly false.<a href="#fnref22" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn23"><p>Lotze, <em>Logic</em> (Eng.&nbsp;edition), pp.&nbsp;364,&nbsp;365.<a href="#fnref23" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn24"><p>This work, which seems to have soon fallen into complete neglect and is now extremely rare, is full of interest and original thought. The following quotations will show the fundamental position taken up: “Est cognitio probabilis, si desunt quaedam requisita ad veritatem demonstrativam (p.&nbsp;15). Propositio probabilis esse potest falsa, et improbabilis esse potest vera; ergo cognitio hodie possibilis, crastina luce mutari potest improbabilem, si accedunt reliqua requisita omnia, in certitudinem (p.&nbsp;26)…. Certitudo est terminus relativus: considerare potest ratione representationum in intellectu nostro…. Incerta nobis dependent a defectu cognitionis (p.&nbsp;35)…. Actionem imprudenter et contra regulas probabilitatis susceptam eventus felix sequi potest. Ergo prudentia actionum ex successu solo non est aestimanda (p.&nbsp;62)…. Logica probabilium est scientia dijudicandi gradum certitudinis eorum, quibus desunt requisita ad veritatem demonstrativam (p.&nbsp;94).”<a href="#fnref24" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn25"><p>“On a General Method in the Theory of Probabilities,” <em>Phil.&nbsp;Mag</em>., 4th&nbsp;Series, viii., 1854. See also, “On the Application of the Theory of Probabilities to the Question of the Combination of Testimonies or Judgments” (<em>Edin.&nbsp;Phil.&nbsp;Trans.</em>&nbsp;xxi.&nbsp;p.&nbsp;600): “Our estimate of the probability of an event varies not absolutely with the circumstances which actually affect its occurrence, but with our knowledge of those circumstances.”<a href="#fnref25" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn26"><p><em>The Principles of Logic</em>, p.&nbsp;208.<a href="#fnref26" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn27"><p><em>Essai philosophique</em>, p.&nbsp;7.<a href="#fnref27" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch06.html" class="pagination-link" aria-label="Chapter VI: The Weight of Arguments">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Chapter VI: The Weight of Arguments</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch08.html" class="pagination-link" aria-label="Chapter VIII: The Frequency Theory of Probability">
+        <span class="nav-page-text">Chapter VIII: The Frequency Theory of Probability</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

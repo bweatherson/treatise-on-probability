@@ -1,0 +1,21 @@
+::: titlepage
+[Fellow of King's College, Cambridge]{.smallcaps}
+
+![](images/macmillan.svg){width="110px" fig-alt="Macmillan and Co. publisher's device"}
+
+[Macmillan and Co., Limited]{.smallcaps}\
+St. Martin's Street, London\
+1921
+:::
+
+## About this edition {.unnumbered}
+
+This is a web edition of John Maynard Keynes's *A Treatise on Probability*, first published by Macmillan in 1921. The text follows the first edition.
+
+**Source.** The text was converted from the LaTeX transcription prepared by Ralph Janke, Andrew D. Hwang, and the Online Distributed Proofreading Team ([pgdp.net](https://www.pgdp.net)) from page images made available by the Internet Archive, and released by Project Gutenberg as eBook #32625. The transcribers' corrections of typographical errors in the 1921 printing have been adopted silently.
+
+**Page numbers.** The small grey numbers in the text, like [39]{.pagenum}, mark where each page of the 1921 edition begins. Page references within the text, and the [Index](subject-index.qmd), use these numbers and link to the corresponding place.
+
+**Sections.** Keynes numbers the sections of each chapter. Each bold section number, like **1.**, is a link target, so a passage can be cited as, for example, [Chapter III, §20](ch03.qmd#s20).
+
+**Index.** The index has been rebuilt from the transcribers' index entries, which reproduce the index of the printed book. As in the original, it does not cover the Bibliography.

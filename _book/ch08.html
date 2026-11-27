@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Chapter VIII: The Frequency Theory of Probability – A Treatise on Probability</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch09.html" rel="next">
+<link href="./ch07.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script>
+  // Let \text{...} inside equations understand text-mode macros (~, \textit, etc.)
+  window.MathJax = {
+    loader: { load: ['[tex]/textmacros'] },
+    tex: { packages: { '[+]': ['textmacros'] } }
+  };
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch01.html">Part I: Fundamental Ideas</a></li><li class="breadcrumb-item"><a href="./ch08.html">Chapter VIII: The Frequency Theory of Probability</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">A Treatise on Probability</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About this edition</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I: Fundamental Ideas</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter I: The Meaning of Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter II: Probability in Relation to the Theory of Knowledge</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter III: The Measurement of Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter IV: The Principle of Indifference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter V: Other Methods of Determining Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VI: The Weight of Arguments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VII: Historical Retrospect</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Chapter VIII: The Frequency Theory of Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter IX: The Constructive Theory of Part I. Summarized</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II: Fundamental Theorems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter X: Introductory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XI: The Theory of Groups, with special reference to Logical Consistence, Inference, and Logical Priority</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XII: The Definitions and Axioms of Inference and Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIII: The Fundamental Theorems of Necessary Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIV: The Fundamental Theorems of Probable Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XV: Numerical Measurement and Approximation of Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVI: Observations on the Theorems of Chapter XIV. and their Developments, including Testimony</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVII: Some Problems in Inverse Probability, including Averages</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III: Induction and Analogy</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVIII: Introduction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIX: The Nature of Argument by Analogy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XX: The Value of Multiplication of Instances, or Pure Induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch21.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXI: The Nature of Inductive Argument Continued</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch22.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXII: The Justification of these Methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch23.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIII: Some Historical Notes on Induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notes-part3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes on Part III</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV: Some Philosophical Applications of Probability</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch24.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIV: The Meanings of Objective Chance, and of Randomness</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch25.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXV: Some Problems arising out of the Discussion of Chance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch26.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVI: The Application of Probability to Conduct</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V: The Foundations of Statistical Inference</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch27.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVII: The Nature of Statistical Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch28.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVIII: The Law of Great Numbers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch29.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIX: The Use of <em>à priori</em> Probabilities for the Prediction of Statistical Frequency—the Theorems of Bernoulli, Poisson, and Tchebycheff</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch30.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXX: The Mathematical use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Laplace</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch31.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXI: The Inversion of Bernoulli’s Theorem</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch32.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXII: The Inductive use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Lexis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch33.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXIII: Outline of a Constructive Theory</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bibliography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bibliography</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./subject-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Index</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch01.html">Part I: Fundamental Ideas</a></li><li class="breadcrumb-item"><a href="./ch08.html">Chapter VIII: The Frequency Theory of Probability</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Chapter VIII: The Frequency Theory of Probability</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><span id="pg92" class="pagenum">92</span> <span id="s1" class="paranum"><strong>1.</strong></span> The theory of probability, outlined in the preceding chapters, has serious difficulties to overcome. There is a theoretical, as well as a practical, difficulty in measuring or comparing degrees of probability, and a further difficulty in determining them <em>à&nbsp;priori</em>. We must now examine an alternative theory which is much freer from these troubles, and is widely held at the present time.</p>
+<p><span id="s2" class="paranum"><strong>2.</strong></span> The theory is in its essence a very old one, Aristotle foreshadowed it when he held that “the probable is that which for the most part happens”;<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> and, as we have seen in <a href="./ch07.html">Chapter&nbsp;VII</a>., an opinion not unlike this was entertained by those philosophers of the seventeenth and eighteenth centuries who approached the problems of probability uninfluenced by the work of mathematicians. But the underlying conception of earlier writers received at the hands of some English logicians during the latter half of the nineteenth century a new and much more complicated form.</p>
+<p>The theory in question, which I shall call the Frequency Theory of Probability, first appears<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> as the basis of a proposed logical scheme in a brief essay by Leslie Ellis <em>On the Foundations of the Theory of Probabilities</em>, and is somewhat further developed in his <em>Remarks on the Fundamental Principles of the Theory of <span id="pg93" class="pagenum">93</span> Probabilities</em>.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> “If the probability of a given event be correctly determined,” he says, “the event will on a long run of trials tend to recur with frequency proportional to their probability. This is generally proved mathematically. It seems to me to be true <em>à&nbsp;priori</em>…. I have been unable to sever the judgment that one event is more likely to happen than another from the belief that in the long run it will occur more frequently.” Ellis explicitly introduces the conception that probability is essentially concerned with a group or series.</p>
+<p>Although the priority of invention must be allowed to Leslie Ellis, the theory is commonly associated with the name of Venn. In his <em>Logic of Chance</em><a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> it first received elaborate and systematic treatment, and, in spite of his having attracted a number of followers, there has been no other comprehensive attempt to meet the theory’s special difficulties or the criticisms directed against it. I shall begin, therefore, by examining it in the form in which Venn has expounded it. Venn’s exposition is much coloured by an empirical view of logic, which is not perhaps as necessary to the essential part of his doctrine as he himself implies, and is not shared by all of those who must be classed as in general agreement with him about probability. It will be necessary, therefore, to supplement a criticism of Venn by an account of a more general frequency theory of probability, divested of the empiricism with which he has clothed it.</p>
+<p><span id="s3" class="paranum"><strong>3.</strong></span> The following quotations from Venn’s <em>Logic of Chance</em> will show the general drift of his argument: The fundamental conception is that of a series (p.&nbsp;4). The series is of events which have a certain number of features or attributes in common (p.&nbsp;10). The characteristic distinctive of probability is this,—the occasional attributes, as distinguished from the permanent, are found on an examination to tend to exist <em>in a certain definite proportion of the whole number of cases</em> (p.&nbsp;11). We require that there should be in nature large classes of objects, throughout all the individual members of which a general resemblance extends. For this <span id="pg94" class="pagenum">94</span> purpose the existence of natural kinds or groups is necessary (p.&nbsp;55). The distinctive characteristics of probability prevail principally in the properties of natural kinds, both in the ultimate and in the derivative or accidental properties (p.&nbsp;63). The same peculiarity prevails again in the force and frequency of most natural agencies (p.&nbsp;64). There seems reason to believe that it is in such things only, as distinguished from things artificial, that the property in question is to be found (p.&nbsp;65). How, in any particular case, are we to establish the existence of a probability series? Experience is our sole guide. If we want to discover what is in reality a series of <em>things</em>, not a series of our own conceptions, we must appeal to the things themselves to obtain it, for we cannot find much help elsewhere (p.&nbsp;174). When probability is divorced from direct reference to objects, as it substantially is by not being founded upon experience, it simply resolves itself into the common algebraical doctrine of Permutations and Combinations (p.&nbsp;87). By assigning an expectation in reference to the individual, we <em>mean</em> nothing more than to make a statement about the average of his class (p.&nbsp;151). When we say of a conclusion within the strict province of probability, that it is not certain, all that we mean is that in some proportion of cases only will such conclusion be right, in the other cases it will be wrong (p.&nbsp;210).</p>
+<p>The essence of this theory can be expressed in a few words. To say, that the probability of an event’s having a certain characteristic is&nbsp;<span class="math inline">\(\frac{x}{y}\)</span>, is to mean that the event is one of a number of events, a proportion&nbsp;<span class="math inline">\(\frac{x}{y}\)</span> of which have the characteristic in question; and the <em>fact</em>, that there <em>is</em> such a series of events possessing this frequency in respect of the characteristic, is purely a matter of experience to be determined in the same manner as any other question of fact. That such series do exist happens to be a characteristic of the real world as we know it, and from this the practical importance of the calculation of probabilities is derived.</p>
+<p>Such a theory possesses manifest advantages. There is no mystery about it—no new indefinables, no appeals to intuition. Measurement leads to no difficulties; our probabilities or frequencies are ordinary numbers, upon which the arithmetical apparatus can be safely brought to bear. And at the same time it <span id="pg95" class="pagenum">95</span> seems to crystallise in a clear, explicit shape the floating opinion of common sense that an event is or is not probable in certain supposed circumstances according as it is or is not usual as a matter of fact and experience.</p>
+<p>The two principal tenets, then, of Venn’s system are these,—that probability is concerned with series or groups of events, and that all the requisite facts must be determined empirically, a statement in probability merely summing up in a convenient way a group of experiences. Aggregate regularity combined with individual difference happens, he says, to be characteristic of many events in the real world. It will often be the case, therefore, that we can make statements regarding the average of a certain class, or regarding its characteristics in the long run, which we cannot make about any of its individual members without great risk of error. As our knowledge regarding the class as a whole may give us valuable guidance in dealing with an individual instance, we require a convenient way of saying that an individual belongs to a class in which certain characteristics appear on the average with a known frequency; and this the conventional language of probability gives us. The importance of probability depends solely upon the actual existence of such groups or real kinds in the world of experience, and a judgment of probability must necessarily depend for its validity upon our empirical knowledge of them.</p>
+<p><span id="s4" class="paranum"><strong>4.</strong></span> It is the obvious, as well as the correct, criticism of such a theory, that the identification of probability with statistical frequency is a very grave departure from the established use of words; for it clearly excludes a great number of judgments which are generally believed to deal with probability. Venn himself was well aware of this, and cannot be accused of supposing that all beliefs, which are commonly called probable, are really concerned with statistical frequency. But some of his followers, to judge from their published work, have not always seen, so clearly as he did, that his theory is <em>not</em> concerned with the same subject as that with which other writers have dealt under the same title. Venn justifies his procedure by arguing that no other meaning, of which it is possible to take strict logical cognisance, can reasonably be given to the term, and that the other meanings, with which it has been used, have not enough in common to permit their reduction to a single logical scheme. It is useless, <span id="pg96" class="pagenum">96</span> therefore, for a critic of Venn to point out that many supposed judgments of probability are <em>not</em> concerned with statistical frequency; for, as I understand the <em>Logic of Chance</em>, he admits it; and the critic must show that the sense different from Venn’s in which the term probability is often employed <em>has</em> an important logical interpretation about which we can generalise. This position I seek to establish. It is, in my opinion, this other sense <em>alone</em> which has importance; Venn’s theory by itself has few practical applications, and if we allow it to hold the field, we must admit that probability is <em>not</em> the guide of life, and that in following it we are not acting according to reason.</p>
+<p><span id="s5" class="paranum"><strong>5.</strong></span> Part of the plausibility of Venn’s theory is derived, I think, from a failure to recognise the narrow limits of its applicability, or to notice his own admissions regarding this. “In every case,” he says (p.&nbsp;124), “in which we extend our inferences by Induction or Analogy, or depend upon the witness of others, or trust to our own memory of the past, or come to a conclusion through conflicting arguments, or even make a long and complicated deduction by mathematics or logic, we have a result of which we can scarcely feel as certain as of the premisses from which it was obtained. In all these cases, then, we are conscious of varying quantities of belief, but are the laws according to which the belief is produced and varied the same? If they cannot be reduced to one harmonious scheme, if, in fact, they can at best be brought to nothing but a number of different schemes, each with its own body of laws and rules, then it is vain to endeavour to force them into one science.” All these cases, therefore, in which we are ‘not certain,’ Venn explicitly excludes from what he chooses to call the science of probability, and he pays no further attention to them. The science of probability is, according to him, <em>no more</em> than a method which enables us to express in a convenient form statistical statements of frequency. “The province of probability,” he says again on page&nbsp;160, “is not so extensive as that over which variation of belief might be observed. Probability only considers the case in which this variation is brought about in a certain definite statistical way.”<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> He points <span id="pg97" class="pagenum">97</span> out on p.&nbsp;194 that for the purposes of probability we must take the statistical frequency from which we start <em>ready made</em> and ask no questions about the process or completeness of its manufacture: “It may be obtained by any of the numerous rules furnished by Induction, or it may be inferred deductively, or given by our own observation; its value may be diminished by its depending upon the testimony of witnesses, or its being recalled by our own memory. Its real value may be influenced by these causes or any combinations of them; but all these are preliminary questions with which we have nothing directly to do. We assume our statistical proposition to be true, neglecting the diminution of its value by the processes of attainment.”</p>
+<p>It must be recognised, therefore, that Venn has deliberately excluded from his survey almost all the cases in which we regard our judgments as ‘only probable’; and, whatever the value or consistency of his own scheme, he has left untouched a wide field of study for others.</p>
+<p><span id="s6" class="paranum"><strong>6.</strong></span> The main grounds, which have induced Venn to regard judgments based on statistical frequency as the only cases of probability which possess logical importance, seem to be two: (i.)&nbsp;that other cases are mainly subjective, and (ii.)&nbsp;that they are incapable of accurate measurement.</p>
+<p>With regard to the first it must be admitted that there are many instances in which variation of belief is occasioned by purely psychological causes, and that his argument is valid against those who have defined probability as measuring the degree of subjective belief. But this has not been the usual way of looking at the subject. Probability is the study of the grounds which lead us to entertain a <em>rational</em> preference for one belief over another. That there are rational grounds other than statistical frequency, for such preferences, Venn does not deny; he admits in the quotation given above that the ‘<em>real value</em>’ of our conclusion is influenced by many other considerations <span id="pg98" class="pagenum">98</span> than that of statistical frequency. Venn’s theory, therefore, cannot be fairly propounded by his disciples as <em>alternative</em> to such a theory as is propounded here. For my Treatise is concerned with the general theory of arguments from premisses leading to conclusions which are reasonable but not certain; and this is a subject which Venn has, deliberately, not treated in the <em>Logic of Chance</em>.</p>
+<p><span id="s7" class="paranum"><strong>7.</strong></span> Apart from two circumstances, it would scarcely be necessary to say anything further; but in the first place some writers have believed that Venn has propounded a <em>complete</em> theory of probability, failing to realise that he is not at all concerned with the sense in which we may say that one induction or analogy, or testimony, or memory, or train of argument is more probable than another; and in the second place he himself has not always kept within the narrow limits, which he has himself laid down as proper to his theory.</p>
+<p>For he has not remained content with defining a probability as identical with a statistical frequency, but has often spoken as if his theory told us which alternatives it is <em>reasonable to prefer.</em> When he states, for instance, that modality ought to be banished from Logic and relegated to Probability (p.&nbsp;296), he forgets his own dictum that of premisses, the distinctive characteristic of which is their lack of certainty, Probability takes account of <em>one class only</em>, Induction concerning itself with another class, and so forth (p.&nbsp;321). He forgets also that, when he comes to consider the practical use of statistical frequencies, he has to admit that an event may possess more than one frequency, and that we must decide which of these to prefer on extraneous grounds (p.&nbsp;213). The device, he says, must be to a great extent arbitrary, and there are no logical grounds of decision; but would he deny that it is often reasonable to found our probability on one statistical frequency rather than on another? And if our grounds are reasonable, are they not in an important sense logical?</p>
+<p>Even in those cases, therefore, in which we derive our preference for one alternative over another from a knowledge of statistical frequencies, a statistical frequency by itself is insufficient to determine us. We may call a statistical frequency a probability, if we choose; but the fundamental problem of determining which of several alternatives is logically preferable still awaits solution. We cannot be content with the only counsel Venn <span id="pg99" class="pagenum">99</span> can offer, that we should choose a frequency which is derived from a series neither too large nor too small.</p>
+<p>The same difficulty, that a probability in Venn’s sense is insufficient to determine which alternative is logically preferable, arises in another connection. In most cases the statistical frequency is not given in experience for certain, but is arrived at by a process of <em>induction</em>, and inductions, he admits, are not certain. If, in the past, three infants out of every ten have died in their first four years, induction may base on this the doubtful assertion, All infants die in that proportion. But we cannot assert on this ground, as Venn wishes to do, that the probability of the death of an infant in its first four years <em>is</em>&nbsp;<span class="math inline">\(\frac{3}{10}\)</span>ths. We can say no more than that it is probable (in my sense) that there is such a probability (in his sense). For the purpose of coming to a decision we cannot compare the value of this conclusion with that of others until we know the probability (in my sense) that the statistical frequency really is&nbsp;<span class="math inline">\(\frac{3}{10}\)</span>ths. The cases in which we can determine the logical value of a conclusion entirely on grounds of statistical frequency would seem to be extremely few in number.</p>
+<p><span id="s8" class="paranum"><strong>8.</strong></span> The second main reason which led Venn to develop his theory is to be found in his belief that probabilities which are based on statistical frequencies are alone capable of accurate measurement. The term ‘probabilities,’ he argues, is properly confined to the case of chances which can be calculated, and all calculable chances can be made to depend upon statistical frequency. In attempting to establish this latter contention he is involved in some paradoxical opinions. “In many cases,” he admits, “it is undoubtedly true that we do not resort to direct experience at all. If I want to know what is my chance of holding ten trumps in a game of whist, I do not enquire how often such a thing has occurred before…. In practice, <em>à&nbsp;priori</em> determination is often easy, whilst <em>à&nbsp;posteriori</em> appeal to experience would be not merely tedious but utterly impracticable.” But these cases which are usually based on the Principle of Indifference can, he maintains, be justified on statistical grounds. In the case of coin tossing there is a considerable experience of the equally frequent occurrence of heads and tails; the experience gained in this simple case is to be extended to the complex cases by “Induction and Analogy.” In one simple case the <span id="pg100" class="pagenum">100</span> result to which the Principle of Indifference would lead is that which experience recommends. Therefore in complex cases, where there is no basis of experiment at all, we may assume that Experience, if experience there was, would speak with the same voice as Indifference. This is to assert that, because in one case, where there is no known reason to the contrary, there actually is none, therefore in other cases incapable of verification the absence of known reason to the contrary proves that <em>actually</em> there is none.</p>
+<p>The attempt to justify the rules of inverse probability on statistical grounds I have failed to understand; and after a careful reading, I am unable to produce an intelligible account of the argument involved in the latter part of chapter&nbsp;vii.&nbsp;of the <em>Logic of Chance</em>.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> I am doubtful whether Venn should not have excluded <em>à&nbsp;posteriori</em> arguments in probability from his scheme as well as inductive arguments. The attempt to include them may have been induced by a desire to deal with all cases in which numerical calculation has been commonly thought possible.</p>
+<p><span id="s9" class="paranum"><strong>9.</strong></span> The argument so far has been solely concerned with the case for the frequency theory developed in the <em>Logic of Chance.</em> The criticisms which follow will be directed against a more general form of the same theory which may conceivably have recommended itself to some readers. It is unfortunate that no adherent of the doctrine, with the exception of Venn, has attempted to present the theory of it in detail. Professor Karl Pearson, for instance, probably agrees with Venn in a general way only, and it is very likely that many of the foregoing remarks do not apply to his view of probability; but while I generally disagree with the fundamental premisses upon which his work in probability and statistics seems to rest, I am not clearly aware of the nature of the philosophical theory from which he thinks that he derives them and which makes them appear to him to be satisfactory. A careful exposition of his logical presuppositions would greatly add to the completeness of his work. In the meantime it is only possible to raise general objections to <span id="pg101" class="pagenum">101</span> any theory of probability which seeks to found itself upon the conception of statistical frequency.</p>
+<p>The generalised frequency theory which I propose to put forward, as perhaps representative of what adherents of this doctrine have in mind, differs from Venn’s in several important respects.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> In the first place, it does not regard probability as being <em>identical</em> with statistical frequency, although it holds that all probabilities must be based on statements of frequency, and can be defined in terms of them. It accepts the theory that propositions rather than events should be taken as the subject-matter of probability; and it adopts the comprehensive view of the subject according to which it includes induction and all other cases in which we believe that there are <em>logical</em> grounds for preferring one alternative out of a set none of which are certain. Nor does it follow Venn in supposing any special connection to exist between a frequency theory of probability and logical empiricism.</p>
+<p><span id="s10" class="paranum"><strong>10.</strong></span> A proposition can be a member of many distinct classes of propositions, the classes being merely constituted by the existence of particular resemblances between their members or in some such way. We may know of a given proposition that it is one of a particular class of propositions, and we may also know, precisely or within defined limits, what <em>proportion</em> of this class are true, without our being aware whether or not the given proposition is true. Let us, therefore, call the actual proportion of true propositions in a class the truth-frequency<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a> of the class, and define the measure of the probability of a proposition relative to a class, of which it is a member, as being equal to the truth-frequency of the class.</p>
+<p>The fundamental tenet of a frequency theory of probability is, then, that the probability of a proposition always depends upon referring it to some class whose truth-frequency is known within wide or narrow limits.</p>
+<p>Such a theory possesses most of the advantages of Venn’s, but escapes his narrowness. There is nothing in it so far which could not be easily expressed with complete precision in the terms of ordinary logic. Nor is it necessarily confined to probabilities <span id="pg102" class="pagenum">102</span> which are numerical. In some cases we may know the exact number which expresses the truth-frequency of our class; but a less precise knowledge is not without value, and we may say that one probability is greater than another, without knowing how much greater, and that it is large or small or negligible, if we have knowledge of corresponding accuracy about the truth-frequencies of the classes to which the probabilities refer. The magnitudes of some pairs of probabilities we shall be able to compare numerically, others in respect of more and less only, and others not at all. A great deal, therefore, of what has been said in <a href="./ch03.html">Chapter&nbsp;III</a>. would apply equally to the present theory, with this difference that the probabilities would, as a matter of fact, have numerical values <em>in all cases</em>, and the less complete comparisons would only hold the field in cases where the real probabilities were partially unknown. On the frequency theory, therefore, there is an important sense in which probabilities can be unknown, and the relative vagueness of the probabilities employed in ordinary reasoning is explained as belonging not to the probabilities themselves but only to our knowledge of them. For the probabilities are relative, not to our knowledge, but to some objective class, possessing a perfectly definite truth-frequency, to which we have chosen to refer them.</p>
+<p>The frequency theory expounded in this manner cannot easily avoid mention of the relativity of probabilities which is implicit here, as it is in Venn’s. Whether or not the probability of a proposition is relative to given <em>data</em>, it is clearly relative to the particular class or series to which we choose to refer it. A given proposition has a great variety of different probabilities corresponding to each of the various distinct classes of which it is a member; and before an intelligible meaning can be given to a statement that the probability of a proposition is so-and-so, the class must be specified to which the proposition is being referred. Most adherents of the frequency theory would probably go further, and agree that the class of reference must be determined in any particular case by the <em>data</em> at our disposal. Here, then, is another point on which it is not necessary for the frequency theory to diverge from the theory of this Treatise. It should, I think, be generally agreed by every school of thought that the probability of a conclusion is in an important sense <em>relative to given premisses</em>. On this issue and also on the point that our <span id="pg103" class="pagenum">103</span> knowledge of many probabilities is not numerically definite, there might well be for the future an end of disagreement, and disputation might be reserved for the philosophical interpretation of these settled facts, which it is unreasonable to deny, however we may explain them.</p>
+<p><span id="s11" class="paranum"><strong>11.</strong></span> I now proceed to those contentions upon which my fundamental criticism of the frequency theory is founded. The first of these relates to the method by which the class of reference is to be determined. The magnitude of a probability is always to be measured by the truth-frequency of some class; and this class, it is allowed, must be determined by reference to the premisses, on which the probability of the conclusion is to be determined. But, as a given proposition belongs to innumerable different classes, how are we to know which class the premisses indicate as appropriate? What substitute has the frequency theory to offer for judgments of relevance and indifference? And without something of this kind, what principle is there for uniquely determining the class, the truth-frequency of which is to measure the probability of the argument? Indeed the difficulties of showing how given premisses determine the class of reference, by means of rules expressed in terms of previous ideas, and without the introduction of any notion, which is new and peculiar to probability, appear to me insurmountable.</p>
+<p>Whilst no general criterion of choice seems to exist, where of two alternative classes neither includes the other, it might be thought that where one does include the other, the obvious course would be to take the narrowest and most specialised class. This procedure was examined and rejected by Venn; though the objection to it is due, not, as he supposed, to the lack of sufficient statistics in such cases upon which to found a generalisation, but to the inclusion in the class-concept of marks characteristic of the proposition in question, but nevertheless <em>not relevant</em> to the matter in hand. If the process of narrowing the class were to be carried to its furthest point, we should generally be left with a class whose <em>only</em> member is the proposition in question, for we generally know something about it which is true of no other proposition. We cannot, therefore, define the class of reference as being the class of propositions of which everything is true which is <em>known</em> to be true of the proposition whose probability we seek to determine. And, indeed, in those examples <span id="pg104" class="pagenum">104</span> for which the frequency theory possesses the greatest <em>prima facie</em> plausibility, the class of reference is selected by taking account of <em>some only</em> of the known characteristics of the <em>quaesitum</em>, those characteristics, namely, which are <em>relevant</em> in the circumstances. In those cases in which one can admit that the probability can be measured by reference to a known truth-frequency, the class of reference is formed of propositions about which our <em>relevant</em> knowledge is the same as about the proposition under consideration. In these special cases we get the same result from the frequency theory as from the Principle of Indifference. But this does not serve to rehabilitate the frequency theory as a <em>general</em> explanation of probability, and goes rather to show that the theory of this Treatise is the generalised theory, comprehending within it such applications of the idea of statistical truth-frequency as have validity.</p>
+<p>‘Relevance’ is an important term in probability, of which the meaning is readily intelligible. I have given my own definition of it already. But I do not know how it is to be explained in terms of the frequency theory. Whether supporters of this theory have fully appreciated the difficulty I much doubt. It is a fundamental issue involving the essence of the <em>peculiarity</em> of probability, which prevents its being explained away in terms of statistical frequency or anything else.</p>
+<p><span id="s12" class="paranum"><strong>12.</strong></span> Yet perhaps a modified view of the frequency theory could be evolved which would avoid this difficulty, and I proceed, therefore, to some further criticisms. It might be agreed that a novel element must be admitted at this point, and that relevancy must be determined in some such manner as has been explained in earlier chapters. With this admission, it might be argued, the theory would still stand, divested, it is true, of some of its original simplicity, but nevertheless a substantial theory differing in important respects, although not quite so fundamentally as before, from alternative schemes.</p>
+<p>The next important objection, then, is concerned with the manner in which the principal theorems of probability are to be established on a theory of frequency. This will involve an anticipation in some part of later arguments; and the reader may be well advised to return to the following paragraph after he has finished Part II.</p>
+<p><span id="s13" class="paranum"><strong>13.</strong></span> Let us begin by a consideration of the ‘Addition Theorem.’ <span id="pg105" class="pagenum">105</span> If <span class="math inline">\(a/h\)</span>&nbsp;denotes the probability of&nbsp;<span class="math inline">\(a\)</span> on hypothesis&nbsp;<span class="math inline">\(h\)</span>, this theorem may be written <span class="math inline">\((a+b)/h=a/h+b/h-ab/h\)</span>, and may be read ‘On hypothesis&nbsp;<span class="math inline">\(h\)</span> the probability of “<span class="math inline">\(a\)</span>&nbsp;or&nbsp;<span class="math inline">\(b\)</span>” is equal to the probability of&nbsp;<span class="math inline">\(a+{}\)</span> the probability of&nbsp;<span class="math inline">\(b-{}\)</span> the probability of “both <span class="math inline">\(a\)</span>&nbsp;and&nbsp;<span class="math inline">\(b\)</span>.” ’ This theorem, interpreted in some way or other, is universally assumed; and we must, therefore, inquire what proof of it the frequency theory can afford. A little symbolism will assist the argument: Let <span class="math inline">\(\alpha_f\)</span>&nbsp;represent the truth-frequency of any class&nbsp;<span class="math inline">\(\alpha\)</span>, and let <span class="math inline">\(a_\alpha/h\)</span>&nbsp;stand for ‘the probability of&nbsp;<span class="math inline">\(a\)</span> on hypothesis&nbsp;<span class="math inline">\(h\)</span>, <span class="math inline">\(\alpha\)</span>&nbsp;being the class of reference determined by this hypothesis.’<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a> We then have&nbsp;<span class="math inline">\(a_\alpha/h = \alpha_f\)</span>, and we require to prove a proposition, for values of <span class="math inline">\(\gamma\)</span>&nbsp;and&nbsp;<span class="math inline">\(\delta\)</span> not yet determined, which will be of the form: <span class="math display">\[(a+b)_\delta/h = a_\alpha/h + b_\beta/h - ab_\gamma/h.\]</span> Now if <span class="math inline">\(\delta'\)</span>&nbsp;is the class of propositions <span class="math inline">\((a+b)\)</span> such that <span class="math inline">\(a\)</span>&nbsp;is an&nbsp;<span class="math inline">\(\alpha\)</span> and <span class="math inline">\(b\)</span>&nbsp;a&nbsp;<span class="math inline">\(\beta\)</span>, it is easily shown by the ordinary arithmetic of classes that <span class="math inline">\(\delta'_f = \alpha_f + \beta_f - \alpha\beta_f\)</span> where <span class="math inline">\(\alpha\beta\)</span>&nbsp;is the class of propositions which are members of both <span class="math inline">\(\alpha\)</span>&nbsp;and&nbsp;<span class="math inline">\(\beta\)</span>. In the case, therefore, where <span class="math inline">\(\delta=\delta'\)</span> and <span class="math inline">\(\gamma=\alpha\beta\)</span>, an addition theorem of the required kind has been established.</p>
+<p>But it does not follow by any reasonable rule that, if <span class="math inline">\(h\)</span>&nbsp;determines <span class="math inline">\(\alpha\)</span>&nbsp;and&nbsp;<span class="math inline">\(\beta\)</span> as the appropriate classes of reference for <span class="math inline">\(a\)</span>&nbsp;and&nbsp;<span class="math inline">\(b\)</span>, <span class="math inline">\(h\)</span>&nbsp;must necessarily determine <span class="math inline">\(\delta'\)</span>&nbsp;and&nbsp;<span class="math inline">\(\alpha\beta\)</span> as the appropriate classes of reference for <span class="math inline">\((a + b)\)</span> and&nbsp;<span class="math inline">\(ab\)</span>; it may, for instance, be the case that&nbsp;<span class="math inline">\(h\)</span>, while it renders <span class="math inline">\(\alpha\)</span>&nbsp;and&nbsp;<span class="math inline">\(\beta\)</span> determinate, yields no information whatever regarding&nbsp;<span class="math inline">\(\alpha\beta\)</span>, and points to some quite different class&nbsp;<span class="math inline">\(\mu\)</span> as the suitable class of reference for&nbsp;<span class="math inline">\(ab\)</span>. On the frequency theory, therefore, we cannot maintain that the addition theorem is true in general, but only in those special cases where it happens that <span class="math inline">\(\delta=\delta'\)</span> and <span class="math inline">\(\gamma=\alpha\beta\)</span>.</p>
+<p>The following is a good example: We are given that the proportion of black-haired men in the population is&nbsp;<span class="math inline">\(\dfrac{p_1}{q}\)</span> and the proportion of colour-blind men&nbsp;<span class="math inline">\(\dfrac{p_2}{q}\)</span>, and there is no <em>known</em> connection between black-hair and colour-blindness: what is the probability that a man, about whom nothing special <span id="pg106" class="pagenum">106</span> is known, is<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a> <em>either</em> black-haired <em>or</em> colour-blind? If we represent the hypotheses by&nbsp;<span class="math inline">\(h\)</span> and the alternatives by <span class="math inline">\(a\)</span>&nbsp;and&nbsp;<span class="math inline">\(b\)</span>, it would usually be held that, colour-blindness and black hair being <em>independent for knowledge</em><a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a> relative to the given data, <span class="math inline">\(ab/h = \dfrac{p_1p_2}{q^2}\)</span>, and that, therefore, by the addition theorem, <span class="math inline">\((a+b)/h = \dfrac{p_1}{q} +
+\dfrac{p_2}{q} - \dfrac{p_1p_2}{q^2}\)</span>. But, on the frequency theory, this result might be invalid; for <span class="math inline">\(\alpha\beta_f = \dfrac{p_1p_2}{q^2}\)</span>, <em>only</em> if this is the <em>actual</em> proportion in fact of persons who are both colour-blind and black-haired, and that this is the actual proportion cannot possibly be inferred from the <em>independence for knowledge</em> of the characters in question.<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a></p>
+<p>Precisely the same difficulty arises in connection with the multiplication theorem <span class="math inline">\(ab/h = a/bh\cdot  b/h\)</span>.<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a> In the frequency notation, which is proposed above, the corresponding theorem will be of the form <span class="math inline">\(ab_\delta/h = a_\gamma/bh\cdot  b_\beta/h\)</span>. For this equation to be satisfied it is easily seen that <span class="math inline">\(\delta\)</span>&nbsp;must be the class of propositions&nbsp;<span class="math inline">\(xy\)</span> such that <span class="math inline">\(x\)</span>&nbsp;is a member of&nbsp;<span class="math inline">\(\alpha\)</span> and <span class="math inline">\(y\)</span> of&nbsp;<span class="math inline">\(\beta\)</span>, and <span class="math inline">\(\gamma\)</span>&nbsp;the class of propositions&nbsp;<span class="math inline">\(xb\)</span> such that <span class="math inline">\(x\)</span>&nbsp;is a member of&nbsp;<span class="math inline">\(\alpha\)</span>; and, as in the case of the addition theorem, we have no guarantee that these classes <span class="math inline">\(\gamma\)</span>&nbsp;and&nbsp;<span class="math inline">\(\delta\)</span> will be those which the hypotheses <span class="math inline">\(bh\)</span>&nbsp;and&nbsp;<span class="math inline">\(h\)</span> will respectively determine as the appropriate classes of reference for <span class="math inline">\(a\)</span>&nbsp;and&nbsp;<span class="math inline">\(ab\)</span>.</p>
+<p>In the case of the theorem of inverse probability<a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a> <span class="math display">\[\frac{b/ah}{c/ah} = \frac{a/bh}{a/ch}\cdot  \frac{b/h}{c/h}\]</span> the same difficulty again arises, with an additional one when practical applications are considered. For the relative probabilities of our <em>à&nbsp;priori</em> hypotheses, <span class="math inline">\(b\)</span>&nbsp;and&nbsp;<span class="math inline">\(c\)</span>, will scarcely ever be capable of determination by means of known frequencies, and in the most legitimate instances of the inverse principle’s operation <span id="pg107" class="pagenum">107</span> we depend either upon an inductive argument or upon the Principle of Indifference. It is hard to think of an example in which the frequency conditions are even approximately satisfied.</p>
+<p>Thus an important class of case, in which arguments in probability, generally accepted as satisfactory, do not satisfy the frequency conditions given above, are those in which the notion is introduced of two propositions being, on certain <em>data</em>, independent for knowledge. The meaning and definition of this expression is discussed more fully in Part&nbsp;II.; but I do not see what interpretation the frequency theory can put upon it. Yet if the conception of ‘independence for knowledge’ is discarded, we shall be brought to a standstill in the vast majority of problems, which are ordinarily considered to be problems in probability, simply from the lack of sufficiently detailed data. Thus the frequency theory is not adequate to explain the processes of reasoning which it sets out to explain. If the theory restricts its operation, as would seem necessary, to those cases in which we <em>know</em> precisely how far the true members of <span class="math inline">\(\alpha\)</span>&nbsp;and&nbsp;<span class="math inline">\(\beta\)</span> overlap, the vast majority of arguments in which probability has been employed must be rejected.</p>
+<p><span id="s14" class="paranum"><strong>14.</strong></span> An appeal to some further principle is, therefore, required before the ordinary apparatus of probable inference can be established on considerations of statistical frequency; and it may have occurred to some readers that assistance may be obtained from the principles of induction. Here also it will be necessary to anticipate a subsequent discussion. If the argument of Part&nbsp;III. is correct, nothing is more fatal than Induction to the theory now under criticism. For, so far from Induction’s lending support to the fundamental rules of probability, it is itself dependent on them. In any case, it is generally agreed that an inductive conclusion is only probable, and that its probability increases with the number of instances upon which it is founded. According to the frequency theory, this belief is only justified if the majority of inductive conclusions actually are true, and it will be false, even on our existing data, that <em>any</em> of them are even probable, if the acknowledged possibility that a majority are false is an actuality. Yet what possible reason can the frequency theory offer, which does not beg the question, for supposing that a majority <em>are true</em>? And failing this, what ground have we for believing the inductive process to be reasonable? Yet we <span id="pg108" class="pagenum">108</span> invariably assume that with our existing knowledge it is logically reasonable to attach some weight to the inductive method, even if future experience shows that <em>not one</em> of its conclusions is verified in fact. The frequency theory, therefore, in its present form at any rate, entirely fails to explain or justify the most important source of the most usual arguments in the field of probable inference.</p>
+<p><span id="s15" class="paranum"><strong>15.</strong></span> The failure of the frequency theory to explain or justify arguments from induction or analogy suggests some remarks of a more general kind. While it is undoubtedly the case that many valuable judgments in probability are partly based on a knowledge of statistical frequencies, and that many more can be held, with some plausibility, to be indirectly derived from them, there remains a great mass of probable argument which it would be paradoxical to justify in the same manner. It is not sufficient, therefore, even if it is possible, to show that the theory can be developed in a self-consistent manner; it must also be shown how the body of probable argument, upon which the greater part of our generally accepted knowledge seems to rest, can be explained in terms of it; for it is certain that much of it does not appear to be derived from premisses of statistical frequency.</p>
+<p>Take, for instance, the intricate network of arguments upon which the conclusions of <em>The Origin of Species</em> are founded: how impossible it would be to transform them into a shape in which they would be seen to rest upon statistical frequency! Many individual arguments, of course, are explicitly founded upon such considerations; but this only serves to differentiate them more clearly from those which are not. Darwin’s own account of the nature of the argument may be quoted: “The belief in Natural Selection must at present be grounded entirely on general considerations: (1)&nbsp;on its being a <em>vera causa</em>, from the struggle for existence and the certain geological fact that species do somehow change; (2)&nbsp;from the analogy of change under domestication by man’s selection; (3)&nbsp;and chiefly from this view connecting under an intelligible point of view a host of facts. When we descend to details&nbsp;…&nbsp;we cannot prove that a single species has changed; nor can we prove that the supposed changes are beneficial, which is the groundwork of the theory; nor can we explain why some species have changed and others <span id="pg109" class="pagenum">109</span> have not.”<a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a> Not only in the main argument, but in many of the subsidiary discussions,<a href="#fn16" class="footnote-ref" id="fnref16" role="doc-noteref"><sup>16</sup></a> an elaborate combination of induction and analogy is superimposed upon a narrow and limited knowledge of statistical frequency. And this is equally the case in almost all everyday arguments of any degree of complexity. The class of judgments, which a theory of statistical frequency can comprehend, is too narrow to justify its claim to present a complete theory of probability.</p>
+<p><span id="s16" class="paranum"><strong>16.</strong></span> Before concluding this chapter, we should not overlook the element of truth which the frequency theory embodies and which provides its plausibility. In the first place, it gives a true account, so long as it does not argue that probability and frequency are <em>identical</em>, of a large number of the most <em>precise</em> arguments in probability, and of those to which mathematical treatment is easily applicable. It is this characteristic which has recommended it to statisticians, and explains the large measure of its acceptance in England at the present time; for the popularity in this country of an opinion, which has, so far as I know, no thorough supporters abroad, may reasonably be attributed to the chance which has led most of the English writers, who have paid much attention to probability in recent years, to approach the subject from the statistical side.</p>
+<p>In the second place, the statement that the probability of an event is measured by its actual frequency of occurrence ‘in the long run’ has a very close connection with a valid conclusion which can be derived, <em>in certain cases</em>, from Bernoulli’s theorem. This theorem and its connection with the theory of frequency will be the subject of <a href="./ch29.html">Chapter&nbsp;XXIX</a>.</p>
+<p><span id="s17" class="paranum"><strong>17.</strong></span> The absence of a recent exposition of the logical basis of the frequency theory by any of its adherents has been a great disadvantage to me in criticising it. It is possible that some of the opinions, which I have examined at length, are now held by no one; nor am I absolutely certain, at the present stage of the inquiry, that a partial rehabilitation of the theory may not be possible. But I am sure that the objections which I have raised cannot be met without a great complication of the theory, and without robbing it of the simplicity which is its greatest <span id="pg110" class="pagenum">110</span> preliminary recommendation. Until the theory has been given new foundations, its logical basis is not so secure as to permit controversial applications of it in practice. A good deal of modern statistical work may be based, I think, upon an inconsistent logical scheme, which, avowedly founded upon a theory of frequency, introduces principles which this theory has no power to justify.</p>
+
+
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p><em>Rhet.</em>&nbsp;i.&nbsp;2, 1357 a&nbsp;34.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>I give Ellis the priority because his paper, published in 1843, was read on Feb.&nbsp;14, 1842. The same conception, however, is to be found in Cournot’s <em>Exposition</em>, also published in 1843: “La théorie des probabilités a pour objet certains rapports numériques qui prendraient des valeurs fixes et complétement déterminées, si l’on pouvait répéter à l’infini les épreuves des mêmes hasards, et qui, pour un nombre fini d’épreuves, oscillent entre des limites d’autant plus resserées, d’autant plus voisines des valeurs <em>finales</em>, que le nombre des épreuves est plus grand.”<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>These essays were published in the <em>Transactions</em> of the Camb.&nbsp;Phil.&nbsp;Soc., the first in 1843 (vol.&nbsp;viii.), and the second in 1854 (vol.&nbsp;ix.). Both were reprinted in <em>Mathematical and other Writings</em> (1863), together with three other brief papers on Probability and the Method of Least Squares. All five are full of spirit and originality, and are not now so well known as they deserve to be.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>The first edition appeared in 1866. Revised editions were issued in 1876 and 1888. References are given to the third edition of 1888.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>Edgeworth uses the term ‘probability’ widely, as I do; but he makes a distinction corresponding to Venn’s by limiting the subject-matter of the <em>Calculus</em> of Probabilities. He writes (‘Philosophy of Chance,’ <em>Mind</em>, 1884, p.&nbsp;223): “The Calculus of Probabilities is concerned with the estimation of degrees of probability; not every species of estimate, but that which is founded on a particular standard. That standard is the phenomenon of statistical uniformity: the fact that a genus can very frequently be subdivided into species such that the number of individuals in each species bears an approximately constant ratio to the number of individuals in the genus.” This use of terms is legitimate, though it is not easy to follow it consistently. But, like Venn’s, it leaves aside the most important questions. The Calculus of Probabilities, thus interpreted, is no guide by itself as to which opinion we ought to follow, and is not a measure of the weight we should attach to conflicting arguments.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>Let the reader, who is acquainted with this chapter, consider what precise assumption Venn’s reasoning requires on p.&nbsp;187 in the example which seeks to show the efficacy of Lord Lister’s antiseptic treatment <em>à&nbsp;posteriori</em>. What is the ‘inevitable assumption about the bags’ when it is translated into the language of this example?<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>In what follows I am much indebted for some suggestions in favour of the frequency theory communicated to me by Dr.&nbsp;Whitehead; but it is not to be supposed that the exposition which follows represents his own opinion.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>This is Dr.&nbsp;Whitehead’s phrase.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>The question, previously at issue, as to <em>how</em> the class of reference is determined by the hypothesis, is now ignored.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>In the course of the present discussion the disjunctive <span class="math inline">\(a+b\)</span> is never interpreted so as to <em>exclude</em> the conjunctive&nbsp;<span class="math inline">\(ab\)</span>.<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p>For a discussion of this term see <a href="./ch16.html">Chapter&nbsp;XVI</a>. <a href="./ch16.html#s2">§&nbsp;2</a>.<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p>Venn argues (<em>Logic of Chance</em>, pp.&nbsp;173,&nbsp;174) that there is an inductive ground for making this inference. The question of extending the fundamental theorems of a frequency theory of probability by means of induction is discussed in <a href="#s14">§&nbsp;14</a>&nbsp;below.<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p><em>Vide</em> <a href="./ch12.html">Chapter&nbsp;XII</a>. <a href="./ch12.html#s6">§&nbsp;6</a>, and <a href="./ch14.html">Chapter&nbsp;XIV</a>. <a href="./ch14.html#s4">§&nbsp;4</a>.<a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn14"><p><em>Vide</em> <a href="./ch14.html">Chapter&nbsp;XIV</a>. <a href="./ch14.html#s5">§&nbsp;5</a>.<a href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn15"><p>Letter to G.&nbsp;Bentham, <em>Life and Letters</em>, vol.&nbsp;iii.&nbsp;p.&nbsp;25.<a href="#fnref15" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn16"><p><em>E.g.</em>&nbsp;in the discussion on the relative effect of disuse and selection in reducing unnecessary organs to a rudimentary condition.<a href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch07.html" class="pagination-link" aria-label="Chapter VII: Historical Retrospect">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Chapter VII: Historical Retrospect</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch09.html" class="pagination-link" aria-label="Chapter IX: The Constructive Theory of Part I. Summarized">
+        <span class="nav-page-text">Chapter IX: The Constructive Theory of Part I. Summarized</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

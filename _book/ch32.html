@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Chapter XXXII: The Inductive use of Statistical Frequencies for the Determination of Probability à posteriori—the Methods of Lexis – A Treatise on Probability</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch33.html" rel="next">
+<link href="./ch31.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script>
+  // Let \text{...} inside equations understand text-mode macros (~, \textit, etc.)
+  window.MathJax = {
+    loader: { load: ['[tex]/textmacros'] },
+    tex: { packages: { '[+]': ['textmacros'] } }
+  };
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch27.html">Part V: The Foundations of Statistical Inference</a></li><li class="breadcrumb-item"><a href="./ch32.html">Chapter XXXII: The Inductive use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Lexis</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">A Treatise on Probability</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About this edition</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I: Fundamental Ideas</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter I: The Meaning of Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter II: Probability in Relation to the Theory of Knowledge</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter III: The Measurement of Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter IV: The Principle of Indifference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter V: Other Methods of Determining Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VI: The Weight of Arguments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VII: Historical Retrospect</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VIII: The Frequency Theory of Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter IX: The Constructive Theory of Part I. Summarized</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II: Fundamental Theorems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter X: Introductory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XI: The Theory of Groups, with special reference to Logical Consistence, Inference, and Logical Priority</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XII: The Definitions and Axioms of Inference and Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIII: The Fundamental Theorems of Necessary Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIV: The Fundamental Theorems of Probable Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XV: Numerical Measurement and Approximation of Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVI: Observations on the Theorems of Chapter XIV. and their Developments, including Testimony</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVII: Some Problems in Inverse Probability, including Averages</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III: Induction and Analogy</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVIII: Introduction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIX: The Nature of Argument by Analogy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XX: The Value of Multiplication of Instances, or Pure Induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch21.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXI: The Nature of Inductive Argument Continued</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch22.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXII: The Justification of these Methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch23.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIII: Some Historical Notes on Induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notes-part3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes on Part III</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV: Some Philosophical Applications of Probability</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch24.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIV: The Meanings of Objective Chance, and of Randomness</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch25.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXV: Some Problems arising out of the Discussion of Chance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch26.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVI: The Application of Probability to Conduct</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V: The Foundations of Statistical Inference</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch27.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVII: The Nature of Statistical Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch28.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVIII: The Law of Great Numbers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch29.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIX: The Use of <em>à priori</em> Probabilities for the Prediction of Statistical Frequency—the Theorems of Bernoulli, Poisson, and Tchebycheff</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch30.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXX: The Mathematical use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Laplace</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch31.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXI: The Inversion of Bernoulli’s Theorem</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch32.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Chapter XXXII: The Inductive use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Lexis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch33.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXIII: Outline of a Constructive Theory</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bibliography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bibliography</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./subject-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Index</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch27.html">Part V: The Foundations of Statistical Inference</a></li><li class="breadcrumb-item"><a href="./ch32.html">Chapter XXXII: The Inductive use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Lexis</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Chapter XXXII: The Inductive use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Lexis</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><span id="pg391" class="pagenum">391</span> <span id="s1" class="paranum"><strong>1.</strong></span> <span class="smallcaps">No</span> one supposes that a good induction can be arrived at merely by counting cases. The business of strengthening the argument chiefly consists in determining whether the alleged association is <em>stable</em>, when the accompanying conditions are varied. This process of improving the Analogy, as I have called it in Part&nbsp;III., is, both logically and practically, of the essence of the argument.</p>
+<p>Now in statistical reasoning (or inductive correlation) that part of the argument, which corresponds to counting the cases in inductive generalisation, may present considerable technical difficulty. This is especially so in the particularly complex cases of what in the next chapter (§&nbsp;9) I shall term <em>Quantitative Correlation</em>, which have greatly occupied the attention of English statisticians in recent years. But clearly it would be an error to suppose that, when we have successfully overcome the mathematical or other technical difficulties, we have made any greater progress towards establishing our conclusion than when, in the case of inductive generalisation, we have counted the cases but have not yet analysed or compared the descriptive and non-numerical differences and resemblances. In order to get a good scientific argument we still have to pursue precisely the same scientific methods of experiment, analysis, comparison, and differentiation as are recognised to be necessary to establish any scientific generalisation. These methods are not reducible to a precise mathematical form for the reasons examined in Part&nbsp;III. of this treatise. But that is no reason for ignoring them, or for pretending that the calculation of a probability, which takes into <span id="pg392" class="pagenum">392</span> account nothing whatever except the numbers of the instances, is a rational proceeding. The passage already quoted from Leibniz (<em>In exemplis juridicis politicisque plerumque non tamen subtili calculo opus est, quam accurata omnium circumstantiarum enumeratione</em>) is as applicable to scientific as to political inquiries.</p>
+<p>Generally speaking, therefore, I think that the business of statistical technique ought to be regarded as strictly limited to preparing the numerical aspects of our material in an intelligible form, so as to be ready for the application of the usual inductive methods. Statistical technique tells us how to ‘count the cases’ when we are presented with complex material. It must not proceed also, except in the exceptional case where our evidence furnishes us from the outset with data of a particular kind, to turn its results into probabilities; not, at any rate, if we mean by probability a measure of rational belief.</p>
+<p><span id="s2" class="paranum"><strong>2.</strong></span> There is, however, one type of technical, statistical investigation not yet discussed, which seems to me to be a valuable aid to inductive correlation. This method consists in breaking up a statistical series, according to appropriate principles, into a number of sub-series, with a view to analysing and measuring, not merely the frequency of a given character over the aggregate series, but the <em>stability</em> of this frequency amongst the sub-series; that is to say, the series as a whole is divided up by some principle of classification into a set of sub-series, and the <em>fluctuation</em> of the statistical frequency under examination between the various sub-series is then examined. It is, in fact, a technical method of increasing the Analogy between the instances, in the sense given to this process in Part&nbsp;III.</p>
+<p><span id="s3" class="paranum"><strong>3.</strong></span> The method of analysing statistical series, as opposed to the Laplacian or <em>mathematical</em> method, one might designate the <em>inductive</em> method. Independently of the investigations of Bernoulli or Laplace, practical statisticians began at least as early as the end of the seventeenth century<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> to pay attention to the <em>stability</em> of statistical series when analysed in this manner. Throughout the eighteenth century, students of mortality statistics, and of the ratio of male to female births (including Laplace himself), paid attention to the degree of constancy of the <span id="pg393" class="pagenum">393</span> ratios over different parts of their series of instances as well as to their average value over the whole series. And in the early part of the nineteenth century, Quetelet, as we have already noticed, widely popularised the notion of the stability of various social statistics from year to year. Quetelet, however, sometimes asserted the existence of stability on insufficient evidence, and involved himself in theoretical errors through imitating the methods of Laplace too closely; and it was not until the last quarter of the nineteenth century that a school of statistical theory was founded, which gave to this way of approaching the problem the system and technique which it had hitherto lacked, and at the same time made explicit the contrast between this analytical or inductive method and the prevailing mathematical theory. The sole founder of this school was the German economist, Wilhelm Lexis, whose theories were expounded in a series of articles and monographs published between the years 1875 and&nbsp;1879. For some years Lexis’s fundamental ideas did not attract much notice, and he himself seems to have turned his attention in other directions. But more recently a considerable literature has grown up round them in Germany, and their full purport has been expressed with more clearness than by Lexis himself—although no one, with the exception of Ladislaus von Bortkiewicz, has been able to make additions to them of any great significance.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> Lexis devised his theory with an immediate view to its practical application to the problems of sex ratio and mortality. The fact that his general theory is so closely intermingled with these particular applications of it is, probably, a part explanation of the long interval which elapsed before the general theoretical importance of his ideas was widely realised. I cannot help doubting how fully Lexis himself realised it in the first instance. It would certainly be easy to read his earlier contributions to the question without appreciating their generalised significance. After 1879 Lexis added nothing substantial to his earlier work, and later developments are mainly due to Von <span id="pg394" class="pagenum">394</span> Bortkiewicz. Those of the latter’s writings, which have an important bearing on the relation between probability and statistics, are given in the Bibliography.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<p>On the logic and philosophy of Probability writers of the school of Lexis are in general agreement with Von Kries; but this seems to be due rather to the reaction which is common both to him and to them against the Laplacian tradition, than to any very intimate theoretical connection between Von Kries’s main contributions to Probability and those of Lexis, though it is true that both show a tendency to find the ultimate basis of Probability in physical rather than in logical considerations. I am not acquainted with much work, which has been appreciably influenced by Lexis, written in other languages than German (including with Germans, that is to say, those Russians, Austrians, and Dutch who usually write in German, and are in habitual connection with the German scientific world). In France Dormoy<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> published independently and at about the same time as Lexis some not dissimilar theories, but subsequent French writers have paid little attention to the work of either. Such typical French treatises as that of Bertrand, or, more recently, that of Borel, contain no reference to them.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> In Italy there has been some discussion recently on the work of Von Bortkiewicz. Among Englishmen Professor Edgeworth has shown a close acquaintance with the work of the German school,<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> he providing for nearly forty years past, on this as on other matters where the realms of <span id="pg395" class="pagenum">395</span> Statistics and Probability overlap, almost the only connecting link between English and continental thought.</p>
+<p>Nevertheless, an account in English of the main doctrines of this school is still lacking. It would be outside the plan of the present treatise to attempt such an account here. But it may be useful to give a short summary of Lexis’s fundamental ideas. After giving this account I shall find it convenient, in proceeding to my own incomplete observations on the matter, to approach it from a rather different standpoint from that of Lexis or of Von Bortkewicz, though not for that reason the less influenced or illuminated by their eminent contributions to this problem.</p>
+<p><span id="s4" class="paranum"><strong>4.</strong></span> It will be clearer to begin with some analysis due to Von&nbsp;Bortkiewicz,<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> and then to proceed to the method of Lexis himself, although the latter came first in point of time.</p>
+<p>A group of observations may be made up of a number of subgroups, to which different frequencies for the character under investigation are properly applicable. That is to say, a proportion&nbsp;<span class="math inline">\(\dfrac{z_1}{z}\)</span> of the observations may belong to a group, for which, given the frequency, the <em>à&nbsp;priori</em> probability of the character under observation in a particular instance would be&nbsp;<span class="math inline">\(p_1\)</span>, a proportion&nbsp;<span class="math inline">\(\dfrac{z_2}{z}\)</span> may belong to a second group for which&nbsp;<span class="math inline">\(p_2\)</span> is the probability, and so on. In this case, given the frequencies for the subgroups, the probability <span class="math inline">\(p\)</span> for the group as a whole would be made up as follows: <span class="math display">\[p = \frac{z_1}{z}\, p_1 + \frac{z_2}{z}\, p_2 + \ldots.\]</span></p>
+<p>We may call <span class="math inline">\(p\)</span> a <em>general probability</em>, and&nbsp;<span class="math inline">\(p_1\)</span>, etc., <em>special probabilities</em>. But the special probabilities may in their turn be general probabilities, so that there may be more than one way of resolving a general probability into special probabilities.</p>
+<p>If <span class="math inline">\(p_{1} = p_{2} = \ldots = p\)</span>, then&nbsp;<span class="math inline">\(p\)</span>, for that particular way of resolving the total group into partial groups, is, in Bortkiewicz’s terminology, <em>indifferent</em>. If <span class="math inline">\(p\)</span>&nbsp;is indifferent for all conceivable resolutions into partial groups,<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a> then, borrowing a phrase from Von&nbsp;Kries, Bortkiewicz says of it that it has a <em>definitive interpretation</em>. In <span id="pg396" class="pagenum">396</span> dealing with <em>à&nbsp;priori</em> probabilities, we can resolve a total probability until we reach the special probabilities of each individual case; and if we find that all these special probabilities are equal, then, clearly, the general probability satisfies the condition for definitive interpretation.</p>
+<p>So far we have been dealing with <em>à&nbsp;priori</em> probabilities. But the object of the analysis has been to throw light on the inverse problem. We want to discover in what conditions we can regard an observed frequency as being an adequate approximation to a definitive general probability.</p>
+<p>If <span class="math inline">\(p'\)</span> is the empirical value of&nbsp;<span class="math inline">\(p\)</span> (or, as I should prefer to call it, the frequency) given by a series of <span class="math inline">\(n\)</span>&nbsp;observations, we may have <span class="math display">\[p' = \frac{n_1}{n}\, p_1' + \frac{n_2}{n}\, p_2' + \ldots.\]</span> Even if this particular way of resolving the series of observations is indifferent, the <em>actually observed</em> frequencies <span class="math inline">\(p_1', p_2'\)</span>,&nbsp;etc., may nevertheless be unequal, since they may fluctuate round the norm&nbsp;<span class="math inline">\(p'\)</span> through the operation of ‘chance’ influences. If, however, <span class="math inline">\(n_1, n_2\)</span>,&nbsp;etc., are large, we can apply the usual Bernoullian formula to discover whether, <em>if</em> there was a norm&nbsp;<span class="math inline">\(p'\)</span>, the divergences of <span class="math inline">\(p_1', p_2'\)</span>,&nbsp;etc., from it are within the limits reasonably attributable on Bernoullian hypotheses to ‘chance’ influences. We can, however, only base a sound argument in favour of the existence of a ‘definitive’ probability&nbsp;<span class="math inline">\(p'\)</span> by resolving our aggregate of instances into sub-series in a great variety of ways, and applying the above calculations each time. Even so, some measure of doubt must remain, just as in the case of other inductive arguments.</p>
+<p>Bortkiewicz goes on to say that probabilities having definitive interpretation (<em>definitive</em> <em>Bedeutung</em>) may be designated elementary probabilities (<em>Elementarwahrscheinlichkeiten</em>). But the probabilities which usually arise in statistical inquiries are not of this type, and may be termed <em>average probabilities</em> (<em>Durchschnittswahrscheinlichkeiten</em>). That is to say, a series of observed frequencies (or, as he calls them, empirical probabilities) does not, as a rule, group itself as it would if the series was in fact subject to an elementary probability.</p>
+<p><span id="s5" class="paranum"><strong>5.</strong></span> This exposition is based on a philosophy of Probability different from mine; but the underlying ideas are capable of <span id="pg397" class="pagenum">397</span> translation. Suppose that one is endeavouring to establish an inductive correlation, <em>e.g.</em>&nbsp;that the chance of a male birth is&nbsp;<span class="math inline">\(m\)</span>. The conclusion, which we are seeking to establish, takes no account of the place or date of birth or the race of the parents, and assumes that these influences are irrelevant. Now, if we had statistics of birth ratios for all parts of the world throughout the nineteenth century, and added them all up and found that the average frequency of male births was&nbsp;<span class="math inline">\(m\)</span>, we should not be justified in arguing from this that the frequency of male births in England next year is very unlikely to diverge widely from&nbsp;<span class="math inline">\(m\)</span>. For this would involve the unwarranted assumption, in Bortkiewicz’s terminology, that the empirical probability&nbsp;<span class="math inline">\(m\)</span> is elementary for any resolution dependent on time or place, and is not an average probability compounded out of a series of groups, relating to different times or places, to each of which a distinct special probability is applicable. And, in my terminology, it would assume that variations of time and place were irrelevant to the correlation, without any attempt having been made to employ the methods of positive and negative Analogy to establish this.</p>
+<p>We must, therefore, break up our statistical material into groups by date, place, and any other characteristic which our generalisation proposes to treat as irrelevant. By this means we shall obtain a number of frequencies <span class="math inline">\(m_1', m_2', m_3', \ldots\)</span> <span class="math inline">\(m_1'',
+m_2'', m_3'', \ldots\)</span> etc., which are distributed round the average frequency&nbsp;<span class="math inline">\(m\)</span>. For simplicity let us consider the series of frequencies <span class="math inline">\(m_1', m_2', m_3', \ldots\)</span> obtained by breaking up our material according to the <em>date</em> of the birth. If the observed divergences of these frequencies from their mean are not significant, we have the beginnings of an inductive argument for regarding <em>date</em> as being in this connection irrelevant.</p>
+<p><span id="s6" class="paranum"><strong>6.</strong></span> At this point Lexis’s fundamental contribution to the problem must be introduced. He concentrated his attention on the nature of the dispersion of the frequencies <span class="math inline">\(m_1', m_2', m_3'\ldots\)</span> round their mean value&nbsp;<span class="math inline">\(m\)</span>; and he sought to devise a technical method for measuring the degree of stability displayed by the series of sub-frequencies, which are yielded by the various possible criteria for resolving the aggregate statistical material into a number of constituent groups.</p>
+<p>For this purpose he classified the various types of dispersion which could occur. It may be the case that some of the sub-frequencies <span id="pg398" class="pagenum">398</span> show such wide and discordant variations from the mean as to suggest that some significant Analogy has been overlooked. In this event the lack of symmetry, which characterises the oscillations, may be taken to indicate that some of the subgroups are subject to a relevant influence, of which we must take account in our generalisation, to which some of the other subgroups are not subject.</p>
+<p>But amongst the various types of dispersion Lexis found one class clearly distinguishable from all the others, the peculiarity of which is that the individual values fluctuate in a ‘purely chance’ manner about a constant fundamental value. This type he called typical (<em>typische</em>) dispersion. He meant by this that the dispersion conformed approximately to the distribution which would be given by some normal law of error.</p>
+<p>The next stage of Lexis’s argument<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a> was to point out that series of frequencies which are typical in character may have as their foundation either a constant probability,<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a> or one which is itself subject to chance variations about a mean. The first case is typified by the example of a series of sets of drawings of balls, each set being drawn from a similar urn; the second case by the example of a series of sets of drawings, the urns from which each set is drawn being not similar, but with constitutions which vary in a chance manner about a mean.</p>
+<p>As his <em>measure</em> of dispersion Lexis introduces a formula, which is evidently in part conventional (as is the case with so many other statistical formulae, the particular shape of which is often determined by mathematical convenience rather than by any more fundamental criterion). He expresses himself as follows. Where the underlying probability is constant, the probable error in a particular frequency <em>à&nbsp;priori</em> is <span class="math inline">\(r = \rho\sqrt{\dfrac{2v(1-v)}{g}}\)</span>, where <span class="math inline">\(\rho = .4769\)</span>, <span class="math inline">\(v\)</span>&nbsp;is the underlying probability, and <span class="math inline">\(g\)</span>&nbsp;is the number of instances to which the frequency refers. This follows from the usual Bernoullian assumptions. Now let <span class="math inline">\(R\)</span> be the corresponding expression derived <em>à posteriori</em> by reference to the actual deviations of a series of observed frequencies from their mean, so that <span id="pg399" class="pagenum">399</span> <span class="math inline">\(R = \rho\sqrt{\dfrac{2[\delta^2]}{n-1}}\)</span>, where <span class="math inline">\([\delta^2]\)</span>&nbsp;is the sum of the squares of the deviations of the individual frequencies from their mean and <span class="math inline">\(n\)</span>&nbsp;is their number. Now, if the observed facts are due to merely chance variations about a constant&nbsp;<span class="math inline">\(v\)</span>, we must have approximately <span class="math inline">\(R = r\)</span>, though, if <span class="math inline">\(g\)</span>&nbsp;is small, comparatively wide deviations between <span class="math inline">\(R\)</span>&nbsp;and&nbsp;<span class="math inline">\(r\)</span> will not be significant. If, on the other hand, <span class="math inline">\(v\)</span>&nbsp;itself is not constant but is subject to chance variations, the case stands differently. For the fluctuations of the observed frequencies are now due to two components. The one which would be present, even if the underlying probability were constant, Lexis terms the ordinary or unessential component; the other he terms the physical component. If <span class="math inline">\(p\)</span>&nbsp;is the probable deviation of the various values of&nbsp;<span class="math inline">\(v\)</span> from their mean, then, on the same assumptions and as a deduction from the same theory as before, <span class="math inline">\(R\)</span>&nbsp;will tend to equal not&nbsp;<span class="math inline">\(r\)</span> but <span class="math inline">\(\sqrt{r^2 + p^2}\)</span>. In this event <span class="math inline">\(R\)</span>&nbsp;cannot be less than&nbsp;<span class="math inline">\(r\)</span>. If, therefore, <span class="math inline">\(R &lt; r\)</span>, one must suppose that the individual instances of each several series on which each frequency is based are not independent of one another. Such a series Lexis terms an organic or dependent (<em>gebundene</em>) series, and explains that it cannot be handled by purely statistical methods.</p>
+<p>Since,<span id="ref-399"></span> therefore, we have three types of series, differing fundamentally from one another according as <span class="math inline">\(R = r\)</span>, <span class="math inline">\(&gt;r\)</span>, or&nbsp;<span class="math inline">\(&lt;r\)</span>, Lexis puts <span class="math inline">\(\dfrac{R}{r} = Q\)</span>, and takes <span class="math inline">\(Q\)</span>&nbsp;as his measure of dispersion.<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a> If <span class="math inline">\(Q = 1\)</span>, we have normal dispersion; if <span class="math inline">\(Q &gt; 1\)</span>, we have supernormal dispersion; and if <span class="math inline">\(Q &lt; 1\)</span>, we have subnormal dispersion, which is an indication that the series is ‘organic.’</p>
+<p>If the number of instances on which the frequencies are based is very great, <span class="math inline">\(r\)</span>&nbsp;becomes negligible in comparison with&nbsp;<span class="math inline">\(p\)</span> (the physical component), and, therefore, <span class="math inline">\(R = \sqrt{r^2 + p^2}\)</span> becomes approximately <span class="math inline">\(R = p\)</span>. On the other hand, if <span class="math inline">\(p\)</span>&nbsp;is not very large and the base number of instances is small, <span class="math inline">\(p\)</span>&nbsp;becomes negligible <span id="pg400" class="pagenum">400</span> in comparison with&nbsp;<span class="math inline">\(r\)</span>, and we have a delusive appearance of normal dispersion.<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a> Lexis well illustrates the former point by the example that the statistics of the ratio of male to female births for the forty-five registration districts of England over the years 1859–1871 approximately satisfy the relation <span class="math inline">\(R = r\)</span>. But if we take the figures for all England over those thirteen years, although the extreme limits of the fluctuation of the ratio about its mean&nbsp;<span class="math inline">\(1.042\)</span> are <span class="math inline">\(1.035\)</span> and&nbsp;<span class="math inline">\(1.047\)</span>, nevertheless <span class="math inline">\(R = 2.6\)</span> and <span class="math inline">\(r = 1.6\)</span>, so that <span class="math inline">\(Q = 1.625\)</span>; the explanation being that the base number of instances, namely <span class="math inline">\(730,000\)</span>, is so large that <span class="math inline">\(r\)</span>&nbsp;is very small, with the result that it is swamped by the physical component&nbsp;<span class="math inline">\(p\)</span>. And he illustrates the latter point by the assertion that, if in <span class="math inline">\(20\)</span>&nbsp;or <span class="math inline">\(30\)</span>&nbsp;series each of <span class="math inline">\(100\)</span>&nbsp;draws from an urn containing black and white balls equally, the number of black balls drawn each time were only to vary between <span class="math inline">\(49\)</span>&nbsp;and&nbsp;<span class="math inline">\(51\)</span>, he would have confidence that the game was in some way falsified and that the draws were not independent. That is to say, undue regularity is as fatal to the assumption of Bernoullian conditions as is undue dispersion.</p>
+<p><span id="s7" class="paranum"><strong>7.</strong></span> In a characteristic passage<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a> Professor Edgeworth has applied these theories to the frequency of dactyls in successive extracts from the <em>Aeneid</em>. The mean for the line is&nbsp;<span class="math inline">\(1.6\)</span>, exclusive of the fifth foot, thus sharply distinguishing the Virgilian line from the Ovidian, for which the corresponding figure is&nbsp;<span class="math inline">\(2.2\)</span>. But there is also a marked stability. “That the Mean of any five lines should differ from the general Mean by a whole dactyl is proved to be an exceptional phenomenon, about as rare as an Englishman measuring <span class="math inline">\(5\)</span>&nbsp;feet, or <span class="math inline">\(6\)</span>&nbsp;feet <span class="math inline">\(3\)</span>&nbsp;inches. An excess of two dactyls in the Mean of five lines would be as exceptional as an Englishman measuring <span class="math inline">\(6\)</span>&nbsp;feet <span class="math inline">\(10\)</span>&nbsp;inches.” But not only so—the stability is <em>excessive</em>, and the fluctuation is less “than that which is obtained upon the hypothesis of pure sortition. If we could imagine dactyls and spondees to be mixed up in the poet’s brain in the proportion of <span class="math inline">\(16\)</span>&nbsp;to&nbsp;<span class="math inline">\(24\)</span> and shaken out at random, the modulus in the number of dactyls would be&nbsp;<span class="math inline">\(1.38\)</span>, whereas we have constantly obtained a smaller number, on an average (the square root of the average fluctuation)&nbsp;<span class="math inline">\(1.2\)</span>.” On Lexian principles these statistical results would support the hypothesis that the <span id="pg401" class="pagenum">401</span> series under investigation is ‘organic’ and not subject to Bernoullian conditions, an hypothesis in accordance with our ideas of poetry. That Edgeworth should have put forward this example in criticism of Lexis’s conclusions, and that Lexis<a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a> should have retorted that the explanation was to be found in Edgeworth’s series’ not consisting of an adequate number of separate observations, indicates, if I do not misapprehend them, that these authorities are at fault in the principles, if not of Probability, of Poetry.</p>
+<p>The dactyls of the Virgilian hexameter are, in fact, a very good example of what has been termed <em>connexité</em>, leading to subnormal dispersion. The quantities of the successive feet are not independent, and the appearance of a dactyl in one foot <em>diminishes</em> the probability of another dactyl in that line. It is like the case of drawing black and white balls out of an urn, where the balls are not replaced. But Lexis is wrong if he supposes that a <em>supernormal</em> dispersion cannot also arise out of <em>connexité</em>, or organic connection between the successive terms. It might have been the case that the appearance of a dactyl in one foot <em>increased</em> the probability of another dactyl in that line. He should, I think, have contemplated the result <span class="math inline">\(R &gt; r\)</span> as possibly indicating a non-typical, organic series, and should not have assumed that, where <span class="math inline">\(R\)</span>&nbsp;is greater than&nbsp;<span class="math inline">\(r\)</span>, it is of the form <span class="math inline">\(\sqrt{r^{2} + p^{2}}\)</span>.<span id="ref-411"></span></p>
+<p>In short, Lexis has not pushed his analysis far enough, and he has not fully comprehended the character of the underlying conditions. But this does not affect the fact that it was he who made the vital advance of taking as the unit, not the single observation, but the frequency in given conditions, and of conceiving the nature of statistical induction as consisting in the examination, and if possible the measurement, of the stability of the frequency when the conditions are varied.</p>
+<p><span id="s8" class="paranum"><strong>8.</strong></span><span id="ref-401"></span> There is one special piece of work illustrative of the above methods, due to Von Bortkiewicz, which must not be overlooked, and which it is convenient to introduce in this place—the so-called <em>Law of Small Numbers</em>.<a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a></p>
+<p>Quetelet, as we have seen in <a href="./ch28.html">Chapter&nbsp;XXVIII</a>., called attention <span id="pg402" class="pagenum">402</span> to the remarkable regularity of comparatively <em>rare</em> events. Von Bortkiewicz has enlarged Quetelet’s catalogue with modern instances out of the statistical records of bureaucratic Germany. The classic instance, perhaps, is the number of Prussian cavalrymen killed each year by the kick of a horse. The <a href="#ref-table1">table</a> is worth giving as a statistical curiosity. (The period is from 1875 to 1894; <span class="math inline">\(G\)</span>&nbsp;stands for the Corps of Guards, and I.–XV.&nbsp;for the <span class="math inline">\(15\)</span>&nbsp;Army Corps.)</p>
+<div class="center">
+<p><span id="ref-table1"></span></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: center;">75</th>
+<th style="text-align: center;">76</th>
+<th style="text-align: center;">77</th>
+<th style="text-align: center;">78</th>
+<th style="text-align: center;">79</th>
+<th style="text-align: center;">80</th>
+<th style="text-align: center;">81</th>
+<th style="text-align: center;">82</th>
+<th style="text-align: center;">83</th>
+<th style="text-align: center;">84</th>
+<th style="text-align: center;">85</th>
+<th style="text-align: center;">86</th>
+<th style="text-align: center;">87</th>
+<th style="text-align: center;">88</th>
+<th style="text-align: center;">89</th>
+<th style="text-align: center;">90</th>
+<th style="text-align: center;">91</th>
+<th style="text-align: center;">92</th>
+<th style="text-align: center;">93</th>
+<th style="text-align: center;">94</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>G.</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td>I.</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+</tr>
+<tr class="odd">
+<td>II.</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+</tr>
+<tr class="even">
+<td>III.</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+</tr>
+<tr class="odd">
+<td>IV.</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+</tr>
+<tr class="even">
+<td>V.</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+</tr>
+<tr class="odd">
+<td>VI.</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+</tr>
+<tr class="even">
+<td>VII.</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">..</td>
+</tr>
+<tr class="odd">
+<td>VIII.</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td>IX.</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+</tr>
+<tr class="odd">
+<td>X.</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td>XI.</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="odd">
+<td>XIV.</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+</tr>
+<tr class="even">
+<td>XV.</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">..</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The agreement of this table with the theoretical results of a random distribution of the total number of casualties is remarkably close:<a href="#fn16" class="footnote-ref" id="fnref16" role="doc-noteref"><sup>16</sup></a></p>
+<div class="center">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 31%">
+<col style="width: 31%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Casualties in a<br>
+Year.</th>
+<th colspan="2" style="text-align: center;">Number of Occasions on which the Annual<br>
+Casualties in a Corps reach the Figure<br>
+in Column&nbsp;1.</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"></td>
+<td style="text-align: center;">Actual.</td>
+<td style="text-align: center;">Theoretical.</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">144</td>
+<td style="text-align: center;">143.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">91</td>
+<td style="text-align: center;">92.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">32</td>
+<td style="text-align: center;">33.3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">8.9</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5 and more</td>
+<td style="text-align: center;">..</td>
+<td style="text-align: center;">0.6</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Other instances are furnished by the numbers of child suicides in Prussia, and the like.</p>
+<p>It is Von Bortkiewicz’s thesis that these observed regularities <span id="pg403" class="pagenum">403</span> have a good theoretical explanation behind them, which he dignifies with the name of the <em>Law of Small Numbers</em>.</p>
+<p>The reader will recall that, according to the theory of Lexis, his measure of stability&nbsp;<span class="math inline">\(Q\)</span> is, in the more general case, made up of two components <span class="math inline">\(r\)</span>&nbsp;and&nbsp;<span class="math inline">\(p\)</span>, combined in the expression <span class="math inline">\(\sqrt{r^{2} + p^{2}}\)</span>, of which one is due to fluctuations from the average of the conditions governing all the members of a series, which furnishes us with one of our observed frequencies, and of which the other is due to fluctuations in the individual members of the series about the true norm of the series. Bortkiewicz carries the same analysis a little further, and shows that Lexis’s&nbsp;<span class="math inline">\(Q\)</span> is of the form <span class="math inline">\(\sqrt{1 + (n - 1)c^{2}}\)</span>, where <span class="math inline">\(n\)</span>&nbsp;is the number of times that the event occurs in each series.<a href="#fn17" class="footnote-ref" id="fnref17" role="doc-noteref"><sup>17</sup></a> That is to say, <span class="math inline">\(Q\)</span>&nbsp;increases with&nbsp;<span class="math inline">\(n\)</span>, and, when <span class="math inline">\(n\)</span>&nbsp;is small, <span class="math inline">\(Q\)</span>&nbsp;is likely to exceed unity to a less extent than when <span class="math inline">\(n\)</span>&nbsp;is large. To postulate that <span class="math inline">\(n\)</span>&nbsp;is small, is, when we are dealing with observations drawn from a wide field, the same thing as to say that the event we are looking for is a comparatively rare one. This, in brief, is the mathematical basis of the Law of Small Numbers.</p>
+<p>In his latest published work on these topics,<a href="#fn18" class="footnote-ref" id="fnref18" role="doc-noteref"><sup>18</sup></a> Von Bortkiewicz builds his mathematical structure considerably higher, without, however, any further underpinning of the logical foundations of it. He has there worked out further statistical constants, arising out of the conceptions on which Lexis’s&nbsp;<span class="math inline">\(Q\)</span> is based (the precise bearing of which is not made any clearer by his calling them <em>coefficients of syndromy</em>), which are explicitly dependent on the value of <span class="math inline">\(n\)</span>; and he elaborately compares the theoretical value of the coefficients with the observed value in certain actual statistical material. He concludes with the thesis, that Homogeneity and Stability (defined as he defines them) are opposed conceptions, and that it is not correct to premise, that the larger statistical mass is as a rule more stable than the smaller, unless <span id="pg404" class="pagenum">404</span> we also assume that the larger mass is less homogeneous. At this point, it would have helped, if Von Bortkiewicz, excluding from his vocabulary homogeneity, paradromy,&nbsp;<span class="math inline">\(\gamma_M'\)</span>, and the like, had stopped to tell in plain language where his mathematics had led him, and also whence they had started. But like many other students of Probability he is eccentric, preferring algebra to earth.</p>
+<p><span id="s9" class="paranum"><strong>9.</strong></span> Where, then, though an admirer, do I criticise all this? I think that the argument has proceeded so far from the premisses, that it has lost sight of them. If the limitations prescribed by the premisses are kept in mind, I do not contest the mathematical accuracy of the results. But many technical terms have been introduced, the precise signification and true limitations of which will be misunderstood if the conclusion of the argument is allowed to detach itself from the premisses and to stand by itself. I will illustrate what I mean by two examples from the work of Von Bortkiewicz described above.</p>
+<p>Von Bortkiewicz enunciates the seeming paradox that the larger statistical mass is only, as a rule, more stable if it is less homogeneous. But an illustration which he himself gives shows how misleading his aphorism is. The opposition between stability and homogeneity is borne out, he says, by the judgment of practical men. For actuaries have always maintained that their results average out better, if their cases are drawn from a wide field subject to <em>variable</em> conditions of risk, whilst they are chary of accepting too much insurance drawn from a single homogeneous area which means a concentration of risk. But this is really an instance of Von Bortkiewicz’s own distinction between a general probability&nbsp;<span class="math inline">\(p\)</span> and special probabilities <span class="math inline">\(p_{1}\)</span>&nbsp;etc., where <span class="math display">\[p = \frac{z_1}{z}\, p_1 + \frac{z_2}{z}\, p_2 + \ldots.\]</span> If we are basing our calculations on&nbsp;<span class="math inline">\(p\)</span> and do not know <span class="math inline">\(p_1, p_2\)</span>, etc., then these calculations are more likely to be borne out by the result if the instances are selected by a method which spreads them over all the groups <span class="math inline">\(1, 2\)</span>, etc., than if they are selected by a method which concentrates them on group&nbsp;<span class="math inline">\(1\)</span>. In other words, the actuary does not like an undue proportion of his cases to be drawn from a group which may be subject to a common relevant influence <em>for which he has not allowed</em>. If the <em>à&nbsp;priori</em> calculations are based on the average over a field which is not homogeneous <span id="pg405" class="pagenum">405</span> in all its parts, greater stability of result will be obtained if the instances are drawn from all parts of the non-homogeneous total field, than if they are drawn now from one homogeneous subfield and now from another. This is not at all paradoxical. Yet I believe, though with hesitation, that this is all that Von Bortkiewicz’s elaborately supported mathematical conclusion really amounts to.</p>
+<p>My second example is that of the Law of Small Numbers. Here also we are presented with an apparent paradox in the statement that the regularity of occurrence of rare events is more stable than that of commoner events. Here, I suspect, the paradoxical result is really latent in the particular measure of stability which has been selected. If we look back at the figures, which I have quoted above, of Prussian cavalrymen killed by the kick of a horse, it is evident that a measure of stability could be chosen according to which exceptional instability would be displayed by this particular material; for the frequency varies from <span class="math inline">\(0\)</span>&nbsp;to&nbsp;<span class="math inline">\(4\)</span> round a mean somewhat less than unity, which is a very great <em>percentage</em> fluctuation. In fact, the particular measure of stability which Von Bortkiewicz has adopted from Lexis has about it, however useful and convenient it may be, especially for mathematical manipulation, a great deal that is arbitrary and conventional. It is only one out of a great many possible formulae which might be employed for the numerical measurement of the conception of stability, which, quantitatively at least, is not a perfectly precise one. The so-called Law of Small Numbers is, therefore, little more than a demonstration that, where rare events are concerned, the Lexian measure of stability does not lead to satisfactory results. Like some other formulae which involve a use of Bernoullian methods in an approximative form, it does not lead to reliable results in all circumstances, I should add that there is one other element which may contribute to the total psychological reaction of the reader’s mind to the Law of Small Numbers, namely, the surprising and <em>piquant</em> examples which are cited in support of it. It is startling and even amusing to be told that horses kick cavalrymen with the same sort of regularity as characterises the rainfall. But our surprise at this particular example’s fulfilling the Law of Great Numbers has little or nothing to do with the exceptional stability about which the Law of Small Numbers purports to concern itself.</p>
+
+
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>Graunt in his <em>Natural and Political Observations upon the Bills of Mortality</em> has been quoted as one of the earliest statisticians to pay attention to these considerations.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>A list of Lexis’s principal writings on these topics will be found in the Bibliography. There is little of first-rate importance which is not contained either in the volume, <em>Zur Theorie der Massenerscheinungen in der menschlichen Gesellschaft</em>, or in the <em>Abhandlungen zur Theorie der Bevölkerungs- und Moral-Statistik</em>. In this latter volume the two important articles on “Die Theorie der Stabilität statistischer Reihen” and on “Das Geschlechtsverhältnis der Geborenen und die Wahrscheinlichkeitsrechnung,” originally published in Conrad’s <em>Jahrbüche</em>, are reprinted.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>The reader may be specially referred to the <em>Kritische Betrachtungen zur theoretischen Statistik</em> (first instalment—the later instalments being of less interest to the student of Probability), the <em>Anwendungen der Wahrscheinlichkeitsrechnung auf Statistik</em>, and <em>Homogeneität und Stabilität in der Statistik</em>. Of other German and Russian writers it will be sufficient to mention here Tschuprow, who in “Die Aufgaben der Theorie der Statistik” (Schmoller’s <em>Jahrbuch</em>, 1905) and “Zur Theorie der Stabilität statistischer Reihen” (<em>Skandinavisk Aktuarietidskrift</em>) gives by far the best and most lucid general accounts that are available of the doctrines of the school, he alone amongst these authors writing in a style from which the foreign reader can derive pleasure, and Czuber, who in his <em>Wahrscheinlichtkeitsrechnung</em> (vol.&nbsp;ii.&nbsp;part iv.&nbsp;section&nbsp;1) supplies a useful mathematical commentary.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p><em>Journal des actuaires français</em>, 1874, and <em>Théorie mathématique des assurances sur la vie</em>, 1878; on the question of priority see Lexis, <em>Abhandlungen</em>, p.&nbsp;130.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>Though both these writers touch on closely cognate matters, where Lexis’s investigations would be highly relevant—Bertrand, <em>Calcul</em>, pp.&nbsp;312–314; Borel, <em>Éléments</em>, p.&nbsp;160.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>See especially his “Methods of Statistics” in the <em>Jubilee Volume of the Stat.&nbsp;Journ.</em>, 1885, and “Application of the Calculus of Probabilities to Statistics,” <em>International Statistical Institute Bulletin</em>, 1910.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>What follows is a free rendering of some passages in his <em>Kritiscke Betrachungen</em>.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>This is clearly a very loose statement of what Bortkiewicz really means.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>I am here following fairly closely his paper, “<em>Über die Theorie der Stabilität statisticher Reihen</em>,” reprinted in his <em>Abhandlungen zur Theorie der Bevölkerungsund Moral-Statistik</em>, pp.&nbsp;170–212.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>This mode of expression, which is not in accurate conformity with my philosophy of Probability, is Lexis’s, not mine. His meaning is intelligible.<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p>In Tschuprow’s notation (<em>Die Aufgaben der Theorie der Statistik</em>, p.&nbsp;45), <span class="math inline">\(Q = P/C\)</span>, where <span class="math inline">\(P\)</span>&nbsp;(the Physical modulus) <span class="math inline">\(= \sqrt{\dfrac{2\sum^{k=n}_{k=1} (p_k-p)^2}{n}}\)</span> and <span class="math inline">\(C\)</span>&nbsp;(the Combinatorial modulus) <span class="math inline">\(=\sqrt{\dfrac{2p(1-p)}{M}}\)</span>, <span class="math inline">\(M\)</span>&nbsp;being the number of instances in each set, <span class="math inline">\(n\)</span>&nbsp;the number of sets, <span class="math inline">\(p_k\)</span>&nbsp;the frequency for set&nbsp;<span class="math inline">\(k\)</span>, and <span class="math inline">\(p\)</span>&nbsp;the mean of the <span class="math inline">\(n\)</span>&nbsp;frequencies.<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p>This is part of the explanation of Bortkiewicz’s <em>Law of Small Numbers.</em> See also <a href="#ref-401">p.&nbsp;401</a>.<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p>“On Methods of Statistics,” <em>Jubilee Volume of the Royal Statistical Society</em>, p.&nbsp;211.<a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn14"><p>“Über die Wahrscheinlichkeitsrechnung,” p.&nbsp;444 (see <a href="./bibliography.html">Bibliography</a>).<a href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn15"><p>There are numerous references to this phenomenon in periodical literature; but it is sufficient to refer the reader to Von Bortkiewicz’s <em>Das Gesetz der kleinen Zahlen</em>.<a href="#fnref15" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn16"><p>Bortkiewicz, <em>op.&nbsp;cit</em>.&nbsp;p.&nbsp;24.<a href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn17"><p>I refer the reader to the original, <em>op.&nbsp;cit.</em>&nbsp;pp.&nbsp;29–31, for the interpretation of&nbsp;<span class="math inline">\(c\)</span> (which is a function of the mean square errors arising in the course of the investigation) and for the mathematical argument by which the above result is justified.<a href="#fnref17" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn18"><p>“Homogeneität und Stabilität in der Statistik,” published in the <em>Skandinavisk Aktuarielidskrift</em>, 1918. Those readers, who look up my references, will, I think, agree with me that Von Bortkiewicz does not get any less obscure as he goes on. The mathematical argument is right enough, and often brilliant. But what it is all really about, what it all really amounts to, and what the premisses are, it becomes increasingly perplexing to decide.<a href="#fnref18" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch31.html" class="pagination-link" aria-label="Chapter XXXI: The Inversion of Bernoulli’s Theorem">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Chapter XXXI: The Inversion of Bernoulli’s Theorem</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch33.html" class="pagination-link" aria-label="Chapter XXXIII: Outline of a Constructive Theory">
+        <span class="nav-page-text">Chapter XXXIII: Outline of a Constructive Theory</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

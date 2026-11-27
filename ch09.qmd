@@ -1,0 +1,21 @@
+# Chapter IX: The Constructive Theory of Part I. Summarized {.unnumbered}
+
+[111]{#pg111 .pagenum} [**1.**]{#s1 .paranum} [That]{.smallcaps} part of our knowledge which we obtain directly, supplies the premisses of that part which we obtain by argument. From these premisses we seek to justify some degree of rational belief about all sorts of conclusions. We do this by perceiving certain logical relations between the premisses and the conclusions. The kind of rational belief which we *infer* in this manner is termed *probable* (or in the limit *certain*), and the logical relations, by the perception of which it is obtained, we term *relations of probability*.
+
+The probability of a conclusion $a$ derived from premisses $h$ we write $a/h$; and this symbol is of fundamental importance.
+
+[**2.**]{#s2 .paranum} The object of the Theory or Logic of Probability is to systematise such processes of inference. In particular it aims at elucidating rules by means of which the probabilities of different arguments can be compared. It is of great practical importance to determine which of two conclusions is on the evidence the more probable.
+
+The most important of these rules is the Principle of Indifference. According to this Principle we must rely upon direct judgment for discriminating between the relevant and the irrelevant parts of the evidence. We can only discard those parts of the evidence which are irrelevant by *seeing* that they have no logical bearing on the conclusion. The irrelevant evidence being thus discarded, the Principle lays it down that if the evidence for either conclusion is the same (*i.e.* symmetrical), then their probabilities also are the same (*i.e.* equal).
+
+If, on the other hand, there is additional evidence (*i.e.* in addition to the symmetrical evidence) for one of the conclusions, and this evidence is *favourably relevant*, then that conclusion is [112]{#pg112 .pagenum} the more probable. Certain rules have been given by which to judge whether or not evidence is favourably relevant. And by combinations of these judgments of preference with the judgments of indifference warranted by the Principle of Indifference more complicated comparisons are possible.
+
+[**3.**]{#s3 .paranum} There are, however, many cases in which these rules furnish no means of comparison; and in which it is certain that it is not actually within our power to make the comparison. It has been argued that in these cases the probabilities are, in fact, *not comparable*. As in the example of similarity, where there are different orders of increasing and diminishing similarity, but where it is not possible to say of every pair of objects which of them is on the whole the more like a third object, so there are different orders of probability, and probabilities, which are not of the same order, cannot be compared.
+
+[**4.**]{#s4 .paranum} It is sometimes of practical importance, when, for example, we wish to evaluate a chance or to determine the amount of our expectation, to say not only that one probability is greater than another, but by how much it is greater. We wish, that is to say, to have a numerical measure of degrees of probability.
+
+This is only occasionally possible. A rule can be given for numerical measurement when the conclusion is one of a number of equiprobable, exclusive, and exhaustive alternatives, but not otherwise.
+
+[**5.**]{#s5 .paranum} In Part II. I proceed to a symbolic treatment of the subject, and to the greater systematisation, by symbolic methods on the basis of certain axioms, of the rules of probable argument.
+
+In Parts III., IV., and V. the nature of certain very important types of probable argument of a complex kind will be treated in detail; in Part III. the methods of Induction and Analogy, in Part IV. certain semi-philosophical problems, and in Part V. the logical foundations of the methods of inference now commonly known as *statistical*.

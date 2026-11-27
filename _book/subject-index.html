@@ -1,0 +1,2063 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Index – A Treatise on Probability</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./bibliography.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script>
+  // Let \text{...} inside equations understand text-mode macros (~, \textit, etc.)
+  window.MathJax = {
+    loader: { load: ['[tex]/textmacros'] },
+    tex: { packages: { '[+]': ['textmacros'] } }
+  };
+</script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./subject-index.html">Index</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">A Treatise on Probability</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About this edition</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I: Fundamental Ideas</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter I: The Meaning of Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter II: Probability in Relation to the Theory of Knowledge</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter III: The Measurement of Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter IV: The Principle of Indifference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter V: Other Methods of Determining Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VI: The Weight of Arguments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VII: Historical Retrospect</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VIII: The Frequency Theory of Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter IX: The Constructive Theory of Part I. Summarized</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II: Fundamental Theorems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter X: Introductory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XI: The Theory of Groups, with special reference to Logical Consistence, Inference, and Logical Priority</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XII: The Definitions and Axioms of Inference and Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIII: The Fundamental Theorems of Necessary Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIV: The Fundamental Theorems of Probable Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XV: Numerical Measurement and Approximation of Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVI: Observations on the Theorems of Chapter XIV. and their Developments, including Testimony</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVII: Some Problems in Inverse Probability, including Averages</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III: Induction and Analogy</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVIII: Introduction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIX: The Nature of Argument by Analogy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XX: The Value of Multiplication of Instances, or Pure Induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch21.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXI: The Nature of Inductive Argument Continued</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch22.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXII: The Justification of these Methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch23.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIII: Some Historical Notes on Induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notes-part3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes on Part III</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV: Some Philosophical Applications of Probability</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch24.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIV: The Meanings of Objective Chance, and of Randomness</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch25.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXV: Some Problems arising out of the Discussion of Chance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch26.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVI: The Application of Probability to Conduct</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V: The Foundations of Statistical Inference</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch27.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVII: The Nature of Statistical Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch28.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVIII: The Law of Great Numbers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch29.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIX: The Use of <em>à priori</em> Probabilities for the Prediction of Statistical Frequency—the Theorems of Bernoulli, Poisson, and Tchebycheff</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch30.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXX: The Mathematical use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Laplace</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch31.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXI: The Inversion of Bernoulli’s Theorem</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch32.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXII: The Inductive use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Lexis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch33.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXIII: Outline of a Constructive Theory</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bibliography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bibliography</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./subject-index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Index</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul class="collapse">
+  <li><a href="#a" id="toc-a" class="nav-link active" data-scroll-target="#a">A</a></li>
+  <li><a href="#b" id="toc-b" class="nav-link" data-scroll-target="#b">B</a></li>
+  <li><a href="#c" id="toc-c" class="nav-link" data-scroll-target="#c">C</a></li>
+  <li><a href="#d" id="toc-d" class="nav-link" data-scroll-target="#d">D</a></li>
+  <li><a href="#e" id="toc-e" class="nav-link" data-scroll-target="#e">E</a></li>
+  <li><a href="#f" id="toc-f" class="nav-link" data-scroll-target="#f">F</a></li>
+  <li><a href="#g" id="toc-g" class="nav-link" data-scroll-target="#g">G</a></li>
+  <li><a href="#h" id="toc-h" class="nav-link" data-scroll-target="#h">H</a></li>
+  <li><a href="#i" id="toc-i" class="nav-link" data-scroll-target="#i">I</a></li>
+  <li><a href="#j" id="toc-j" class="nav-link" data-scroll-target="#j">J</a></li>
+  <li><a href="#k" id="toc-k" class="nav-link" data-scroll-target="#k">K</a></li>
+  <li><a href="#l" id="toc-l" class="nav-link" data-scroll-target="#l">L</a></li>
+  <li><a href="#m" id="toc-m" class="nav-link" data-scroll-target="#m">M</a></li>
+  <li><a href="#n" id="toc-n" class="nav-link" data-scroll-target="#n">N</a></li>
+  <li><a href="#o" id="toc-o" class="nav-link" data-scroll-target="#o">O</a></li>
+  <li><a href="#p" id="toc-p" class="nav-link" data-scroll-target="#p">P</a></li>
+  <li><a href="#q" id="toc-q" class="nav-link" data-scroll-target="#q">Q</a></li>
+  <li><a href="#r" id="toc-r" class="nav-link" data-scroll-target="#r">R</a></li>
+  <li><a href="#s" id="toc-s" class="nav-link" data-scroll-target="#s">S</a></li>
+  <li><a href="#t" id="toc-t" class="nav-link" data-scroll-target="#t">T</a></li>
+  <li><a href="#u" id="toc-u" class="nav-link" data-scroll-target="#u">U</a></li>
+  <li><a href="#v" id="toc-v" class="nav-link" data-scroll-target="#v">V</a></li>
+  <li><a href="#w" id="toc-w" class="nav-link" data-scroll-target="#w">W</a></li>
+  <li><a href="#y" id="toc-y" class="nav-link" data-scroll-target="#y">Y</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Index</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>Page numbers are those of the 1921 Macmillan edition. They appear in the text as grey markers like <span class="pagenum">39</span>, and each number below links to the start of that page. <em>n.</em> = in a footnote; <em>f.</em> = and the following page. As in the original, the index does not cover the Bibliography.</p>
+</div>
+</div>
+</div>
+<section id="a" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="a">A</h2>
+<div class="subject-index">
+<ul>
+<li>Acquaintance, direct <a href="./ch02.html#pg12">12</a></li>
+<li>Addition, of probabilities <a href="./ch03.html#pg37">37</a>, <a href="./ch12.html#pg135">135</a>
+<ul>
+<li>definition of <a href="./ch10.html#pg120">120</a></li>
+<li>and measurement <a href="./ch15.html#pg158">158</a></li>
+<li>Theorem of <a href="./ch08.html#pg104">104</a>, <a href="./ch10.html#pg121">121</a>, <a href="./ch14.html#pg144">144</a></li>
+</ul></li>
+<li>Analogy, principle of <a href="./ch05.html#pg68">68</a>
+<ul>
+<li>and Bacon <a href="./ch23.html#pg268">268</a></li>
+<li>and generalisation <a href="./ch19.html#pg223">223</a></li>
+<li>and induction <a href="./ch18.html#pg218">218</a>, <a href="./ch19.html#pg222">222</a></li>
+<li>and Jevons <a href="./ch23.html#pg273">273</a></li>
+<li>and Leibniz <a href="./ch23.html#pg272">272</a></li>
+<li>logical foundation of <a href="./ch22.html#pg258">258</a></li>
+<li>negative <a href="./ch18.html#pg219">219</a>, <a href="./ch19.html#pg223">223</a>, <a href="./ch20.html#pg233">233</a>, <a href="./ch33.html#pg415">415</a></li>
+<li>positive <a href="./ch18.html#pg220">220</a>, <a href="./ch19.html#pg223">223</a>, <a href="./ch33.html#pg415">415</a></li>
+<li>and statistics <a href="./ch32.html#pg391">391</a>, <a href="./ch33.html#pg407">407</a>, <a href="./ch33.html#pg415">415 f.</a></li>
+</ul></li>
+<li>Ancillon <a href="./ch01.html#pg5">5 n.</a>, <a href="./ch07.html#pg82">82</a></li>
+<li>Apprehension, direct, and ethical judgment <a href="./ch26.html#pg316">316</a></li>
+<li>Argument <a href="./ch02.html#pg13">13</a></li>
+<li>Aristotle <a href="./ch07.html#pg80">80</a>, <a href="./ch08.html#pg92">92</a>
+<ul>
+<li>and induction <a href="./notes-part3.html#pg274">274</a></li>
+</ul></li>
+<li>Arithmetic mean (or average) <a href="./ch17.html#pg205">205</a>
+<ul>
+<li>Gauss on <a href="./ch17.html#pg206">206</a></li>
+<li>Laplace on <a href="./ch17.html#pg206">206</a></li>
+<li>and laws of error <a href="./ch17.html#pg197">197</a></li>
+</ul></li>
+<li>Astronomers and Least Squares <a href="./ch17.html#pg210">210</a></li>
+<li>Asymmetry, and Bernoulli’s Theorem <a href="./ch29.html#pg358">358 f.</a></li>
+<li>Atomic Uniformity <a href="./ch21.html#pg249">249</a></li>
+<li>Averages <a href="./ch17.html#pg205">205 f.</a>
+<ul>
+<li>and discordant observations <a href="./ch17.html#pg214">214</a></li>
+<li>weighting of <a href="./ch17.html#pg211">211</a></li>
+</ul></li>
+<li>Axioms <a href="./ch12.html#pg135">135 f.</a>
+<ul>
+<li>non-self-evident <a href="./ch25.html#pg299">299</a></li>
+</ul></li>
+</ul>
+</div>
+</section>
+<section id="b" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="b">B</h2>
+<div class="subject-index">
+<ul>
+<li>Bachelier <a href="./ch29.html#pg347">347 n.</a>
+<ul>
+<li>and Rule of Succession <a href="./ch30.html#pg376">376 n.</a></li>
+<li>and statistical frequency <a href="./ch29.html#pg349">349 n.</a>, <a href="./ch29.html#pg351">351</a></li>
+</ul></li>
+<li>Bacon <a href="./ch23.html#pg265">265 f.</a>
+<ul>
+<li>and limited variety <a href="./ch23.html#pg270">270</a></li>
+<li>tables of <a href="./ch23.html#pg269">269</a></li>
+</ul></li>
+<li>Bayes, and Inverse Probability <a href="./ch16.html#pg174">174</a>
+<ul>
+<li>Theorem of <a href="./ch30.html#pg379">379</a></li>
+</ul></li>
+<li>Belief, rational <a href="./ch01.html#pg4">4 f.</a>, <a href="./ch02.html#pg10">10</a>, <a href="./ch02.html#pg16">16</a>, <a href="./ch26.html#pg307">307</a>
+<ul>
+<li>degrees of <a href="./ch02.html#pg11">11</a></li>
+</ul></li>
+<li>Bentham, measurement of Probability <a href="./ch03.html#pg20">20</a></li>
+<li>Bernoulli, Daniel, and Inverse Probability <a href="./ch16.html#pg174">174</a>
+<ul>
+<li>and Petersburg Paradox <a href="./ch26.html#pg316">316</a>, <a href="./ch26.html#pg317">317</a></li>
+<li>and planets <a href="./ch25.html#pg293">293 n.</a>, <a href="./ch25.html#pg294">294</a></li>
+</ul></li>
+<li>Bernoulli, Jac. <a href="./ch02.html#pg15">15 n.</a>, <a href="./ch04.html#pg41">41</a>, <a href="./ch06.html#pg76">76</a>, <a href="./ch07.html#pg81">81</a>, <a href="./ch07.html#pg83">83</a>, <a href="./ch07.html#pg86">86</a>, <a href="./ch30.html#pg368">368</a>, <a href="./ch30.html#pg369">369</a>
+<ul>
+<li>and regular frequency <a href="./ch28.html#pg333">333</a></li>
+<li>second axiom of <a href="./ch26.html#pg322">322</a></li>
+<li>and statistical series <a href="./ch32.html#pg392">392</a></li>
+<li>weight of evidence <a href="./ch26.html#pg313">313</a></li>
+</ul></li>
+<li>Bernoulli’s Theorem <a href="./ch08.html#pg109">109</a>, <a href="./ch26.html#pg314">314</a>, <a href="./ch26.html#pg319">319 n.</a>, <a href="./ch28.html#pg333">333</a>, <a href="./ch29.html#pg337">337 f.</a>
+<ul>
+<li>and asymmetry <a href="./ch29.html#pg358">358 f.</a></li>
+<li>empirical verification of <a href="./ch29.html#pg361">361 f.</a></li>
+<li>Inverse of <a href="./ch30.html#pg368">368 f.</a>, <a href="./ch31.html#pg385">385 f.</a></li>
+</ul></li>
+<li>Bertrand <a href="./ch04.html#pg48">48 n.</a>, <a href="./ch04.html#pg49">49</a>
+<ul>
+<li>and Bernoulli’s Theorem <a href="./ch29.html#pg339">339</a></li>
+<li>and chance <a href="./ch24.html#pg284">284</a></li>
+<li>and independence <a href="./ch16.html#pg173">173</a></li>
+<li>and Law of Error <a href="./ch17.html#pg208">208 n.</a></li>
+<li>and Maxwell <a href="./ch16.html#pg172">172 n.</a></li>
+<li>on multiplication <a href="./ch12.html#pg136">136</a></li>
+<li>and Petersburg Paradox <a href="./ch26.html#pg317">317</a></li>
+<li>and Rule of Succession <a href="./ch30.html#pg382">382</a></li>
+</ul></li>
+<li>Bicquilley and testimony <a href="./ch16.html#pg184">184 n.</a></li>
+<li>Bobek and Rule of Succession <a href="./ch30.html#pg383">383</a></li>
+<li>Bode’s Law <a href="./ch25.html#pg304">304</a></li>
+<li>Boole <a href="./ch04.html#pg43">43 n.</a>, <a href="./ch04.html#pg50">50 n.</a>, <a href="./ch07.html#pg84">84</a>, <a href="./ch25.html#pg294">294 n.</a>
+<ul>
+<li>and approximation <a href="./ch15.html#pg161">161</a></li>
+<li>and Challenge Problem <a href="./ch17.html#pg187">187</a></li>
+<li>and combination of premisses <a href="./ch16.html#pg179">179</a></li>
+<li>and Cournot <a href="./ch24.html#pg284">284 n.</a></li>
+<li>and German logicians <a href="./ch07.html#pg87">87</a></li>
+<li>and independence <a href="./ch16.html#pg167">167</a></li>
+<li>and relation of Probability <a href="./ch07.html#pg90">90</a></li>
+<li>and Rule of Succession <a href="./ch30.html#pg382">382</a></li>
+<li>and symbolic probability <a href="./ch14.html#pg155">155</a></li>
+<li>and testimony <a href="./ch16.html#pg180">180</a></li>
+<li>and Whately <a href="./ch16.html#pg179">179</a></li>
+</ul></li>
+<li>Borel <a href="./ch04.html#pg47">47 n.</a>, <a href="./ch04.html#pg48">48</a></li>
+<li>Bortkiewicz, von, and great numbers <a href="./ch28.html#pg333">333 n.</a>
+<ul>
+<li>and Law of Small Numbers <a href="./ch32.html#pg401">401 f.</a></li>
+<li>and Lexis <a href="./ch32.html#pg393">393 f.</a></li>
+<li>and Marbe <a href="./ch29.html#pg365">365 n.</a></li>
+<li>method of <a href="./ch31.html#pg384">384</a></li>
+<li>and Quetelet <a href="./ch32.html#pg402">402</a></li>
+</ul></li>
+<li>Boscovitch and Least Squares <a href="./ch17.html#pg210">210</a></li>
+<li>Bowley <a href="./ch33.html#pg421">421</a>, <a href="./ch33.html#pg423">423 f.</a></li>
+<li>Bradley <a href="./ch26.html#pg319">319 n.</a>
+<ul>
+<li>and Bernoulli’s Theorem <a href="./ch29.html#pg341">341 n.</a></li>
+<li>and relativity of Probability <a href="./ch07.html#pg91">91</a></li>
+</ul></li>
+<li>Broad, C. D. <a href="./ch22.html#pg257">257 n.</a></li>
+<li>Brömse and Marbe <a href="./ch29.html#pg365">365 n.</a></li>
+<li>Brünn and lotteries <a href="./ch29.html#pg364">364</a></li>
+<li>Bruns and Marbe <a href="./ch29.html#pg365">365 n.</a></li>
+<li>Buffon <a href="./ch26.html#pg317">317</a>, <a href="./ch26.html#pg322">322</a>
+<ul>
+<li>and coin-tossing <a href="./ch29.html#pg362">362</a></li>
+</ul></li>
+<li>Butler, Bishop <a href="./ch07.html#pg79">79</a>, <a href="./ch07.html#pg80">80</a>, <a href="./ch26.html#pg309">309</a>, <a href="./ch26.html#pg310">310</a>
+<ul>
+<li>and risk <a href="./ch26.html#pg321">321</a></li>
+</ul></li>
+</ul>
+</div>
+</section>
+<section id="c" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="c">C</h2>
+<div class="subject-index">
+<ul>
+<li>Calculus of Probability <a href="./ch07.html#pg83">83 n.</a>, <a href="./ch14.html#pg149">149</a>, <a href="./ch16.html#pg164">164</a>, <a href="./ch25.html#pg303">303</a>, <a href="./ch33.html#pg428">428</a>
+<ul>
+<li>and Psychical Research <a href="./ch25.html#pg302">302</a></li>
+<li>and Sociology <a href="./ch28.html#pg335">335</a></li>
+</ul></li>
+<li>‘<em>Casual</em>’ <a href="./ch24.html#pg288">288</a></li>
+<li>Causality <a href="./ch22.html#pg263">263</a>, <a href="./notes-part3.html#pg276">276</a>
+<ul>
+<li>and independence <a href="./ch16.html#pg164">164</a></li>
+</ul></li>
+<li>‘<em>Cause</em>’ <a href="./notes-part3.html#pg275">275</a></li>
+<li>Cause, final <a href="./ch25.html#pg297">297</a></li>
+<li>Cayley, and tradition <a href="./ch16.html#pg185">185</a>
+<ul>
+<li>and Challenge Problem <a href="./ch17.html#pg187">187</a></li>
+</ul></li>
+<li>Certainty <a href="./ch02.html#pg10">10</a>, <a href="./ch11.html#pg127">127</a>, <a href="./ch11.html#pg128">128</a>
+<ul>
+<li>and Bacon <a href="./ch23.html#pg267">267</a></li>
+<li>definition of <a href="./ch10.html#pg120">120</a></li>
+<li>Kahle and <a href="./ch07.html#pg90">90 n.</a></li>
+<li>and Leibniz <a href="./ch23.html#pg272">272</a></li>
+<li>relation of <a href="./ch12.html#pg134">134</a></li>
+<li>and truth <a href="./ch02.html#pg15">15</a></li>
+</ul></li>
+<li>Chance, objective <a href="./ch24.html#pg281">281</a>, <a href="./ch24.html#pg286">286 f.</a>, <a href="./ch25.html#pg295">295</a>, <a href="./ch33.html#pg418">418</a>
+<ul>
+<li>and binary stars <a href="./ch25.html#pg295">295</a></li>
+<li>Condorcet on <a href="./ch24.html#pg284">284</a></li>
+<li>Couturat on <a href="./ch24.html#pg283">283</a></li>
+<li>definition of <a href="./ch24.html#pg287">287</a></li>
+<li>and planets <a href="./ch25.html#pg293">293</a></li>
+<li>Poincaré on <a href="./ch24.html#pg284">284</a>, <a href="./ch24.html#pg289">289</a></li>
+</ul></li>
+<li>Coefficient of Credibility <a href="./ch16.html#pg183">183</a>
+<ul>
+<li>of Correlation <a href="./ch33.html#pg421">421 f.</a></li>
+</ul></li>
+<li>Combination of premisses <a href="./ch14.html#pg149">149</a>, <a href="./ch16.html#pg178">178</a></li>
+<li>Comte
+<ul>
+<li>and ‘<em>seven</em>’ <a href="./ch21.html#pg246">246</a></li>
+<li>and statistics <a href="./ch28.html#pg335">335</a></li>
+</ul></li>
+<li>Condorcet <a href="./ch07.html#pg83">83 n.</a>, <a href="./ch26.html#pg317">317</a>
+<ul>
+<li>and chance <a href="./ch24.html#pg282">282</a>, <a href="./ch24.html#pg284">284</a></li>
+<li>and ethics <a href="./ch26.html#pg313">313</a>, <a href="./ch26.html#pg316">316</a></li>
+<li>and gambling <a href="./ch26.html#pg319">319</a></li>
+<li>and testimony <a href="./ch16.html#pg180">180</a></li>
+</ul></li>
+<li>Conduct and Probability <a href="./ch26.html#pg307">307</a></li>
+<li>Consistence and group theory <a href="./ch11.html#pg124">124</a></li>
+<li>Contradiction <a href="./ch13.html#pg143">143</a></li>
+<li>Coover, J. <a href="./ch25.html#pg298">298 n.</a></li>
+<li>Correlation <a href="./ch27.html#pg329">329</a>, <a href="./ch31.html#pg390">390</a>
+<ul>
+<li>coefficient <a href="./ch33.html#pg421">421 f.</a></li>
+<li>Inductive <a href="./ch33.html#pg406">406</a></li>
+<li>Quantitative <a href="./ch32.html#pg391">391</a>, <a href="./ch33.html#pg426">426</a></li>
+<li>and statistical frequency <a href="./ch27.html#pg330">330</a></li>
+</ul></li>
+<li>Cournot, and frequency theory <a href="./ch08.html#pg92">92</a>
+<ul>
+<li>and causality <a href="./notes-part3.html#pg275">275</a></li>
+<li>and chance <a href="./ch24.html#pg282">282</a>, <a href="./ch24.html#pg283">283</a></li>
+<li>and independence <a href="./ch16.html#pg166">166</a></li>
+<li>on testimony <a href="./ch16.html#pg180">180</a></li>
+</ul></li>
+<li>Couturat <a href="./ch23.html#pg272">272 n.</a>, <a href="./ch26.html#pg311">311 n.</a></li>
+<li>Craig and tradition <a href="./ch16.html#pg184">184</a></li>
+<li>Cramer and Petersburg Paradox <a href="./ch26.html#pg318">318</a></li>
+<li>Crofton <a href="./ch04.html#pg47">47 n.</a></li>
+<li>Cumulative Formula <a href="./ch14.html#pg150">150</a>
+<ul>
+<li>Johnson and <a href="./ch10.html#pg121">121</a></li>
+</ul></li>
+<li>Czuber <a href="./ch04.html#pg47">47 n.</a>, <a href="./ch06.html#pg78">78</a>, <a href="./ch07.html#pg82">82</a>, <a href="./ch07.html#pg86">86</a>, <a href="./ch29.html#pg339">339 n.</a>, <a href="./ch29.html#pg345">345 n.</a>, <a href="./ch29.html#pg347">347</a>
+<ul>
+<li>and Bernoulli’s Theorem <a href="./ch29.html#pg340">340 n.</a></li>
+<li>and ‘<em>cause</em>’ <a href="./notes-part3.html#pg275">275 n.</a></li>
+<li>and Inverse of Bernoulli’s Theorem <a href="./ch30.html#pg370">370 n.</a></li>
+<li>and lotteries <a href="./ch29.html#pg364">364</a></li>
+<li>and Marbe <a href="./ch29.html#pg365">365</a></li>
+<li>and risk <a href="./ch26.html#pg315">315 n.</a></li>
+<li>and Rule of Succession <a href="./ch30.html#pg376">376 n.</a>, <a href="./ch30.html#pg382">382</a></li>
+<li>and statistical frequency <a href="./ch29.html#pg351">351</a>, <a href="./ch32.html#pg394">394</a></li>
+<li>and symbolic probability <a href="./ch14.html#pg156">156</a></li>
+<li>and Tchebycheff’s Theorem <a href="./ch29.html#pg353">353 n.</a>, <a href="./ch29.html#pg355">355 n.</a></li>
+<li>and verification of Bernoulli <a href="./ch29.html#pg362">362 n.</a></li>
+</ul></li>
+</ul>
+</div>
+</section>
+<section id="d" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="d">D</h2>
+<div class="subject-index">
+<ul>
+<li>D’Alembert <a href="./ch07.html#pg82">82</a>, <a href="./ch16.html#pg170">170 n.</a>, <a href="./ch26.html#pg321">321</a>, <a href="./ch29.html#pg365">365 n.</a>, <a href="./ch30.html#pg369">369</a>
+<ul>
+<li>and chance <a href="./ch24.html#pg282">282</a></li>
+<li>and ethics <a href="./ch26.html#pg316">316</a></li>
+<li>and Marbe <a href="./ch29.html#pg365">365</a></li>
+<li>and mathematical expectation <a href="./ch26.html#pg314">314</a></li>
+<li>and Petersburg Paradox <a href="./ch26.html#pg317">317</a></li>
+<li>and planets <a href="./ch25.html#pg293">293</a></li>
+</ul></li>
+<li>Darbon, A., and Cournot <a href="./ch24.html#pg284">284</a></li>
+<li>Darwin <a href="./ch08.html#pg108">108</a>
+<ul>
+<li>and Lyell <a href="./ch15.html#pg161">161</a></li>
+<li>and Mill <a href="./ch23.html#pg265">265</a></li>
+</ul></li>
+<li>De Morgan <a href="./ch03.html#pg21">21</a>, <a href="./ch06.html#pg74">74</a>, <a href="./ch07.html#pg83">83</a>
+<ul>
+<li>and combination of premisses <a href="./ch16.html#pg179">179</a></li>
+<li>and independence <a href="./ch16.html#pg168">168</a></li>
+<li>and inference <a href="./ch13.html#pg139">139</a></li>
+<li>and Inverse of Bernoulli’s Theorem <a href="./ch30.html#pg370">370 n.</a></li>
+<li>and Inverse Probability <a href="./ch16.html#pg178">178</a></li>
+<li>and planets <a href="./ch25.html#pg293">293</a></li>
+<li>pupil of <a href="./ch29.html#pg362">362</a></li>
+<li>and Rule of Succession <a href="./ch30.html#pg375">375</a>, <a href="./ch30.html#pg382">382</a></li>
+<li>and tradition <a href="./ch16.html#pg184">184 n.</a></li>
+</ul></li>
+<li>De Witt and arithmetic averages <a href="./ch17.html#pg206">206</a></li>
+<li>Dedekind and ‘<em>Challenge Problem</em>’ <a href="./ch17.html#pg187">187 n.</a></li>
+<li>definition of <a href="./ch19.html#pg222">222</a>
+<ul>
+<li>from statistics <a href="./ch27.html#pg328">328</a></li>
+</ul></li>
+<li>Definitions <a href="./ch12.html#pg134">134 f.</a>
+<ul>
+<li>de la Placette, Jean, and chance <a href="./ch24.html#pg283">283</a></li>
+<li>summary of <a href="./ch10.html#pg120">120</a></li>
+</ul></li>
+<li>Dice-tossing <a href="./ch29.html#pg361">361 f.</a></li>
+<li>Diderot on testimony <a href="./ch16.html#pg183">183</a></li>
+<li>Discordant observations, rejection of <a href="./ch17.html#pg213">213</a></li>
+<li>Donkin, W. F. <a href="./ch03.html#pg20">20</a>
+<ul>
+<li>and Inverse Probability <a href="./ch16.html#pg176">176</a></li>
+</ul></li>
+<li>Dormoy <a href="./ch32.html#pg394">394</a></li>
+</ul>
+</div>
+</section>
+<section id="e" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="e">E</h2>
+<div class="subject-index">
+<ul>
+<li>Edgeworth <a href="./ch03.html#pg28">28 n.</a>, <a href="./ch07.html#pg84">84</a>, <a href="./ch07.html#pg85">85</a>, <a href="./ch29.html#pg362">362 n.</a>, <a href="./ch30.html#pg379">379</a>, <a href="./ch32.html#pg400">400</a>
+<ul>
+<li>and ethics <a href="./ch26.html#pg316">316</a></li>
+<li>and German statisticians <a href="./ch32.html#pg394">394</a></li>
+<li>and Psychical Research <a href="./ch25.html#pg298">298 n.</a></li>
+<li>and randomness <a href="./ch24.html#pg290">290</a></li>
+<li>use of ‘<em>Probability</em>’ <a href="./ch08.html#pg96">96 n.</a></li>
+</ul></li>
+<li>Eggenberger <a href="./ch29.html#pg340">340 n.</a></li>
+<li>Ellis, Leslie <a href="./ch07.html#pg84">84</a>, <a href="./ch07.html#pg85">85</a>
+<ul>
+<li>and Bacon <a href="./ch23.html#pg265">265 n.</a>, <a href="./ch23.html#pg266">266 n.</a>, <a href="./ch23.html#pg269">269 n.</a>, <a href="./ch23.html#pg271">271 n.</a>, <a href="./notes-part3.html#pg274">274 n.</a></li>
+<li>and Bernoulli’s Theorem <a href="./ch29.html#pg341">341</a></li>
+<li>and frequency theory <a href="./ch08.html#pg92">92</a></li>
+<li>and Least Squares <a href="./ch17.html#pg207">207 n.</a>, <a href="./ch17.html#pg209">209</a></li>
+</ul></li>
+<li>Empirical School <a href="./ch07.html#pg85">85</a>, <a href="./ch07.html#pg86">86</a></li>
+<li>Epistemology <a href="./ch25.html#pg302">302</a>
+<ul>
+<li>and inductive hypothesis <a href="./ch22.html#pg261">261</a></li>
+</ul></li>
+<li>Equiprobability <a href="./ch04.html#pg41">41</a>, <a href="./ch04.html#pg63">63</a>, <a href="./ch05.html#pg65">65</a></li>
+<li>Equivalence, definition of <a href="./ch10.html#pg120">120</a>, <a href="./ch12.html#pg134">134</a>
+<ul>
+<li>axiom of <a href="./ch12.html#pg135">135</a></li>
+<li>principle of <a href="./ch13.html#pg141">141</a></li>
+</ul></li>
+<li>Error, probable <a href="./ch27.html#pg329">329</a></li>
+<li>Ethics <a href="./ch26.html#pg307">307 f.</a></li>
+<li>Euler and Least Squares <a href="./ch17.html#pg210">210</a></li>
+<li>Event, probability of <a href="./ch01.html#pg5">5</a></li>
+<li>Evidence, and measurement of Probability <a href="./ch01.html#pg7">7</a>, <a href="./ch03.html#pg35">35</a>
+<ul>
+<li>addition of <a href="./ch05.html#pg66">66</a>, <a href="./ch05.html#pg68">68</a></li>
+<li>external <a href="./ch04.html#pg57">57</a></li>
+<li>independent and complementary <a href="./ch04.html#pg55">55</a></li>
+<li>and Induction <a href="./ch18.html#pg221">221</a></li>
+<li>relevant and irrelevant <a href="./ch04.html#pg53">53</a>, <a href="./ch04.html#pg54">54</a></li>
+<li>weight of <a href="./ch06.html#pg71">71</a></li>
+</ul></li>
+<li>Excluded Middle, Law of <a href="./ch13.html#pg143">143</a></li>
+<li>Experience and the Principle of
+<ul>
+<li>Indifference <a href="./ch08.html#pg100">100</a></li>
+</ul></li>
+</ul>
+</div>
+</section>
+<section id="f" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="f">F</h2>
+<div class="subject-index">
+<ul>
+<li>Fechner, and median <a href="./ch17.html#pg201">201</a>
+<ul>
+<li>and law of sensation <a href="./ch17.html#pg208">208</a></li>
+<li>and lotteries <a href="./ch29.html#pg364">364</a></li>
+</ul></li>
+<li>Fermat, formula of <a href="./ch21.html#pg242">242</a></li>
+<li>Forbes, J. D. <a href="./ch03.html#pg20">20 n.</a>, <a href="./ch03.html#pg21">21</a>, <a href="./ch25.html#pg294">294 n.</a></li>
+<li>Frazer, Sir J. <a href="./ch21.html#pg245">245</a></li>
+<li>Frequency curves <a href="./ch17.html#pg199">199</a>
+<ul>
+<li>and statistics <a href="./ch27.html#pg328">328</a></li>
+</ul></li>
+<li>Frequency theory <a href="./ch08.html#pg92">92 f.</a>
+<ul>
+<li>and Bernoulli’s Theorem <a href="./ch29.html#pg344">344</a></li>
+<li>and randomness <a href="./ch24.html#pg290">290</a></li>
+<li>and Rule of Succession <a href="./ch30.html#pg378">378</a></li>
+</ul></li>
+<li>Frequency, statistical <a href="./ch27.html#pg330">330</a></li>
+<li>Fresnel and simplicity <a href="./ch17.html#pg206">206</a></li>
+<li>Fries <a href="./ch02.html#pg15">15 n.</a></li>
+</ul>
+</div>
+</section>
+<section id="g" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="g">G</h2>
+<div class="subject-index">
+<ul>
+<li>Galton <a href="./ch26.html#pg321">321</a>
+<ul>
+<li>and Fechner’s law <a href="./ch17.html#pg208">208</a></li>
+</ul></li>
+<li>Gambling <a href="./ch26.html#pg319">319</a></li>
+<li>Gauss, and laws of error <a href="./ch17.html#pg196">196 n.</a>, <a href="./ch17.html#pg198">198</a>
+<ul>
+<li>and arithmetic mean <a href="./ch17.html#pg206">206</a></li>
+<li>and Least Squares <a href="./ch17.html#pg210">210</a></li>
+</ul></li>
+<li>Generalisation <a href="./ch31.html#pg389">389</a></li>
+<li>Generator properties <a href="./ch22.html#pg253">253</a>
+<ul>
+<li>plurality of <a href="./ch22.html#pg254">254</a>, <a href="./ch22.html#pg256">256</a>, <a href="./ch22.html#pg257">257</a></li>
+</ul></li>
+<li>Geometrical probability <a href="./ch04.html#pg47">47</a>, <a href="./ch04.html#pg62">62</a></li>
+<li>German logicians <a href="./ch07.html#pg87">87</a></li>
+<li>Gibbon <a href="./ch03.html#pg29">29</a>, <a href="./ch26.html#pg322">322</a>, <a href="./ch28.html#pg333">333</a></li>
+<li>Gilman, B. I., and symbolic probability <a href="./ch14.html#pg156">156</a></li>
+<li>Goldschmidt <a href="./ch03.html#pg28">28 n.</a></li>
+<li>Goodness, organic nature of <a href="./ch26.html#pg310">310</a></li>
+<li>Graunt <a href="./ch32.html#pg392">392 n.</a></li>
+<li>Great Numbers, Law of <a href="./ch07.html#pg82">82</a>, <a href="./ch27.html#pg330">330</a>, <a href="./ch28.html#pg333">333 f.</a></li>
+<li>Grimsehl <a href="./ch21.html#pg248">248 n.</a>
+<ul>
+<li>and Marbe <a href="./ch29.html#pg365">365 n.</a></li>
+</ul></li>
+<li>Groups, of propositions <a href="./ch10.html#pg117">117</a>, <a href="./ch11.html#pg124">124</a>
+<ul>
+<li>definition of <a href="./ch10.html#pg120">120</a>, <a href="./ch11.html#pg125">125</a></li>
+<li>real and hypothetical <a href="./ch11.html#pg129">129</a></li>
+</ul></li>
+<li>Grünbaum and Marbe <a href="./ch29.html#pg365">365 n.</a></li>
+</ul>
+</div>
+</section>
+<section id="h" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="h">H</h2>
+<div class="subject-index">
+<ul>
+<li>Hagen, and error <a href="./ch17.html#pg207">207</a>
+<ul>
+<li>and discordant observations <a href="./ch17.html#pg214">214 n.</a></li>
+</ul></li>
+<li>Halley and mortality statistics <a href="./ch28.html#pg332">332</a></li>
+<li>Herodotus <a href="./ch26.html#pg307">307</a></li>
+<li>Herschell and binary stars <a href="./ch25.html#pg294">294</a></li>
+<li>Houdin <a href="./ch29.html#pg364">364 n.</a></li>
+<li>Hudson, W. H., and animism <a href="./ch21.html#pg247">247 n.</a></li>
+<li>Hume <a href="./ch04.html#pg52">52</a>, <a href="./ch05.html#pg70">70</a>, <a href="./ch07.html#pg80">80</a>, <a href="./ch07.html#pg81">81</a>, <a href="./ch07.html#pg82">82</a>, <a href="./ch07.html#pg83">83</a>, <a href="./ch20.html#pg239">239</a>, <a href="./ch33.html#pg427">427</a>
+<ul>
+<li>and analogy <a href="./ch19.html#pg222">222</a>, <a href="./ch19.html#pg224">224</a></li>
+<li>and chance <a href="./ch24.html#pg282">282</a></li>
+<li>and Induction <a href="./ch18.html#pg218">218</a>, <a href="./ch20.html#pg233">233</a>, <a href="./ch23.html#pg265">265</a>, <a href="./ch23.html#pg272">272</a></li>
+<li>and testimony <a href="./ch16.html#pg182">182</a></li>
+</ul></li>
+<li>Huyghens <a href="./ch07.html#pg82">82</a>
+<ul>
+<li>and ‘<em>six</em>’ <a href="./ch21.html#pg247">247</a></li>
+</ul></li>
+<li>Hypothesis <a href="./ch01.html#pg7">7</a></li>
+<li>Hypothetical entities <a href="./ch25.html#pg299">299</a></li>
+</ul>
+</div>
+</section>
+<section id="i" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="i">I</h2>
+<div class="subject-index">
+<ul>
+<li>Implication <a href="./ch11.html#pg124">124</a></li>
+<li>Impossibility <a href="./ch02.html#pg15">15</a>
+<ul>
+<li>definition of <a href="./ch10.html#pg120">120</a></li>
+<li>relation of <a href="./ch12.html#pg134">134</a></li>
+</ul></li>
+<li>Inconsistency, definition of <a href="./ch10.html#pg120">120</a></li>
+<li>Independence, for knowledge <a href="./ch08.html#pg107">107</a>, <a href="./ch16.html#pg165">165</a>
+<ul>
+<li>and averages <a href="./ch17.html#pg212">212</a></li>
+<li>and chance <a href="./ch24.html#pg283">283</a></li>
+<li>definition of <a href="./ch10.html#pg120">120</a>, <a href="./ch12.html#pg138">138</a></li>
+<li>and discordant observations <a href="./ch17.html#pg214">214</a></li>
+<li>and law of error <a href="./ch17.html#pg195">195</a></li>
+<li>and measurement <a href="./ch17.html#pg204">204</a></li>
+<li>of events <a href="./ch16.html#pg164">164</a></li>
+<li>Theorem of <a href="./ch10.html#pg121">121</a>, <a href="./ch14.html#pg146">146</a></li>
+</ul></li>
+<li>Index numbers <a href="./ch17.html#pg211">211</a></li>
+<li>Induction <a href="./ch08.html#pg97">97</a>, <a href="./notes-part3.html#pg274">274</a>
+<ul>
+<li>and frequency theory <a href="./ch08.html#pg98">98</a>, <a href="./ch08.html#pg99">99</a>, <a href="./ch08.html#pg107">107</a></li>
+<li>and Logic <a href="./ch18.html#pg217">217</a></li>
+<li>Principle of <a href="./ch05.html#pg68">68</a></li>
+<li>pure <a href="./ch18.html#pg218">218</a></li>
+<li>statistical <a href="./ch33.html#pg406">406 f.</a></li>
+<li>and statistics <a href="./ch27.html#pg327">327 f.</a></li>
+<li>universal <a href="./ch18.html#pg220">220</a>, <a href="./ch33.html#pg406">406</a>, <a href="./ch33.html#pg417">417</a></li>
+<li>validity of <a href="./ch18.html#pg221">221</a></li>
+</ul></li>
+<li>Inductive correlation <a href="./ch18.html#pg220">220</a>, <a href="./ch22.html#pg257">257</a>, <a href="./ch22.html#pg258">258</a>, <a href="./ch32.html#pg392">392</a>, <a href="./ch32.html#pg397">397</a>, <a href="./ch33.html#pg406">406</a></li>
+<li>Inductive hypothesis <a href="./ch22.html#pg260">260</a>, <a href="./ch22.html#pg264">264</a></li>
+<li>Inductive method <a href="./ch22.html#pg260">260</a></li>
+<li>Inference <a href="./ch11.html#pg129">129</a>
+<ul>
+<li>hypothetical and assertoric <a href="./ch11.html#pg130">130</a></li>
+<li>necessary <a href="./ch10.html#pg120">120</a>, <a href="./ch13.html#pg139">139</a></li>
+<li>statistical <a href="./ch27.html#pg327">327 f.</a></li>
+</ul></li>
+<li>Insurance <a href="./ch03.html#pg22">22</a>, <a href="./ch24.html#pg285">285</a>, <a href="./ch32.html#pg404">404</a></li>
+<li>Intuition <em>versus</em> experience <a href="./ch07.html#pg86">86</a>
+<ul>
+<li>and ethical judgment <a href="./ch26.html#pg312">312</a></li>
+</ul></li>
+<li>Inverse Probability <a href="./ch14.html#pg149">149</a>, <a href="./ch16.html#pg174">174</a>
+<ul>
+<li>and Bowley <a href="./ch33.html#pg425">425</a></li>
+<li>and frequency theory <a href="./ch08.html#pg106">106</a></li>
+<li>and statistics <a href="./ch30.html#pg369">369</a>, <a href="./ch30.html#pg370">370 n.</a></li>
+<li>Theorem of <a href="./ch10.html#pg121">121</a></li>
+<li>and Venn <a href="./ch08.html#pg100">100</a></li>
+</ul></li>
+<li>Irrelevance <a href="./ch22.html#pg255">255</a>
+<ul>
+<li>definition of <a href="./ch04.html#pg55">55</a>, <a href="./ch10.html#pg120">120</a>, <a href="./ch12.html#pg138">138</a></li>
+<li>judgments of <a href="./ch04.html#pg54">54</a></li>
+<li>Theorem of <a href="./ch10.html#pg121">121</a>, <a href="./ch14.html#pg146">146</a></li>
+</ul></li>
+</ul>
+</div>
+</section>
+<section id="j" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="j">J</h2>
+<div class="subject-index">
+<ul>
+<li>James, W., and spirits <a href="./ch25.html#pg301">301</a></li>
+<li>Jesuits <a href="./ch26.html#pg308">308</a></li>
+<li>Jevons <a href="./ch21.html#pg244">244 n.</a>
+<ul>
+<li>and analogy <a href="./ch21.html#pg246">246</a></li>
+<li>and coin-tossing <a href="./ch29.html#pg362">362</a></li>
+<li>and equiprobability <a href="./ch04.html#pg42">42 n.</a></li>
+<li>and index numbers <a href="./ch17.html#pg212">212</a></li>
+<li>and Induction <a href="./ch19.html#pg222">222</a>, <a href="./ch20.html#pg238">238</a>, <a href="./ch21.html#pg243">243</a>, <a href="./ch23.html#pg265">265</a>, <a href="./ch23.html#pg273">273</a>, <a href="./notes-part3.html#pg274">274</a></li>
+<li>and Inverse Probability <a href="./ch16.html#pg178">178</a></li>
+<li>and Rule of Succession <a href="./ch30.html#pg382">382</a></li>
+</ul></li>
+<li>Johnson, W. E. <a href="./ch10.html#pg116">116</a>
+<ul>
+<li>and added evidence <a href="./ch05.html#pg68">68</a></li>
+<li>and cumulative formula <a href="./ch10.html#pg121">121</a>, <a href="./ch14.html#pg150">150</a>, <a href="./ch14.html#pg153">153</a>, <a href="./ch14.html#pg155">155</a></li>
+<li>and groups <a href="./ch11.html#pg124">124</a></li>
+<li>and propositions <a href="./ch02.html#pg11">11 n.</a></li>
+<li>and testimony <a href="./ch16.html#pg183">183</a></li>
+</ul></li>
+<li>Judgments <a href="./ch04.html#pg54">54</a>
+<ul>
+<li>direct <a href="./ch05.html#pg70">70</a></li>
+<li>disjunctive <a href="./ch06.html#pg77">77</a></li>
+<li>of preference and relevance <a href="./ch05.html#pg65">65</a></li>
+</ul></li>
+</ul>
+</div>
+</section>
+<section id="k" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="k">K</h2>
+<div class="subject-index">
+<ul>
+<li>Kahle and the Probability relation <a href="./ch07.html#pg90">90</a></li>
+<li>Kant <a href="./ch28.html#pg333">333</a>
+<ul>
+<li>and Hume <a href="./ch23.html#pg272">272</a></li>
+</ul></li>
+<li>Kapteyn, Prof.&nbsp;J. C.
+<ul>
+<li>and law of error <a href="./ch17.html#pg199">199</a></li>
+</ul></li>
+<li>Knowledge <a href="./ch02.html#pg10">10</a>
+<ul>
+<li>and chance <a href="./ch24.html#pg289">289</a></li>
+<li>direct and indirect <a href="./ch02.html#pg12">12</a>, <a href="./ch22.html#pg262">262</a></li>
+<li>homologic and ontologic <a href="./notes-part3.html#pg276">276</a>, <a href="./ch24.html#pg288">288</a></li>
+<li>and ignorance <a href="./ch24.html#pg281">281</a></li>
+<li>incomplete and proper <a href="./ch02.html#pg13">13</a></li>
+<li>kinds of <a href="./ch01.html#pg3">3</a>, <a href="./ch01.html#pg4">4</a></li>
+<li>of logical relations <a href="./ch02.html#pg14">14</a></li>
+<li>probable and vague <a href="./ch02.html#pg17">17</a></li>
+<li>relativity of <a href="./ch02.html#pg17">17</a></li>
+<li>vague and distinct <a href="./ch04.html#pg53">53</a></li>
+</ul></li>
+<li>Kries, von <a href="./ch04.html#pg42">42</a>, <a href="./ch04.html#pg44">44 n.</a>, <a href="./ch04.html#pg45">45 n.</a>, <a href="./ch04.html#pg46">46 n.</a>, <a href="./ch04.html#pg50">50</a>, <a href="./ch05.html#pg67">67 n.</a>, <a href="./ch07.html#pg84">84</a>
+<ul>
+<li>and Cournot <a href="./ch24.html#pg284">284 n.</a></li>
+<li>and equiprobability <a href="./ch07.html#pg87">87</a></li>
+<li>and independence <a href="./ch16.html#pg173">173</a></li>
+<li>and Inverse Probability <a href="./ch16.html#pg176">176</a></li>
+<li>and knowledge <a href="./notes-part3.html#pg276">276</a></li>
+<li>and Principle of Indifference <a href="./ch16.html#pg172">172</a></li>
+<li>and School of Lexis <a href="./ch32.html#pg394">394</a></li>
+</ul></li>
+</ul>
+</div>
+</section>
+<section id="l" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="l">L</h2>
+<div class="subject-index">
+<ul>
+<li>Lacroix <a href="./ch16.html#pg184">184 n.</a></li>
+<li>Lambert and Least Squares <a href="./ch17.html#pg210">210</a></li>
+<li>Lämmel <a href="./ch04.html#pg47">47 n.</a>
+<ul>
+<li>and symbolic probability <a href="./ch14.html#pg156">156</a></li>
+</ul></li>
+<li>Laplace <a href="./ch02.html#pg15">15 n.</a>, <a href="./ch03.html#pg28">28 n.</a>, <a href="./ch03.html#pg31">31</a>, <a href="./ch07.html#pg82">82</a>, <a href="./ch07.html#pg83">83</a>, <a href="./ch07.html#pg84">84</a>, <a href="./ch26.html#pg318">318</a>, <a href="./ch33.html#pg427">427</a>
+<ul>
+<li>and arithmetic mean <a href="./ch17.html#pg206">206</a></li>
+<li>and Bayes’ Theorem <a href="./ch30.html#pg380">380</a></li>
+<li>and Bernoulli’s Theorem <a href="./ch29.html#pg340">340</a>, <a href="./ch29.html#pg341">341</a>, <a href="./ch30.html#pg370">370</a></li>
+<li>and birth proportions <a href="./ch29.html#pg364">364</a></li>
+<li>and chance <a href="./ch24.html#pg282">282</a></li>
+<li>and doctrine of averages <a href="./ch17.html#pg202">202</a></li>
+<li>and independence <a href="./ch16.html#pg170">170</a></li>
+<li>and Induction <a href="./ch18.html#pg220">220</a>, <a href="./ch20.html#pg239">239</a>, <a href="./ch23.html#pg265">265</a>, <a href="./ch23.html#pg273">273</a></li>
+<li>and Inverse Probability <a href="./ch16.html#pg175">175</a>, <a href="./ch16.html#pg178">178</a></li>
+<li>and Least Squares <a href="./ch17.html#pg210">210</a></li>
+<li>and planets <a href="./ch25.html#pg293">293 n.</a></li>
+<li>and Quetelet <a href="./ch28.html#pg334">334</a></li>
+<li>and relation of Probability <a href="./ch07.html#pg91">91</a></li>
+<li>and Rule of Succession <a href="./ch29.html#pg351">351 n.</a>, <a href="./ch29.html#pg359">359 n.</a>, <a href="./ch30.html#pg368">368</a></li>
+<li>school of <a href="./ch04.html#pg44">44</a>, <a href="./ch04.html#pg51">51</a>, <a href="./ch07.html#pg86">86</a>, <a href="./ch29.html#pg358">358</a>, <a href="./ch29.html#pg365">365</a></li>
+<li>and statistical series <a href="./ch32.html#pg392">392</a></li>
+<li>and testimony <a href="./ch16.html#pg180">180</a>, <a href="./ch16.html#pg182">182</a></li>
+<li>and unknown probabilities <a href="./ch30.html#pg370">370</a></li>
+</ul></li>
+<li>Laurent and gambling <a href="./ch26.html#pg319">319</a></li>
+<li>Law <a href="./ch26.html#pg311">311 n.</a></li>
+<li>Law of error <a href="./ch17.html#pg194">194 f.</a>
+<ul>
+<li>and arithmetic mean <a href="./ch17.html#pg197">197</a></li>
+<li>and geometric mean <a href="./ch17.html#pg198">198</a></li>
+<li>Lexis and <a href="./ch32.html#pg398">398</a></li>
+<li>and median <a href="./ch17.html#pg200">200</a></li>
+<li>and mode <a href="./ch17.html#pg203">203</a></li>
+<li>normal law <a href="./ch17.html#pg199">199</a>, <a href="./ch17.html#pg202">202</a>, <a href="./ch17.html#pg205">205</a></li>
+</ul></li>
+<li>Least Squares and Venn <a href="./ch17.html#pg206">206</a>
+<ul>
+<li>method of <a href="./ch17.html#pg202">202</a>, <a href="./ch17.html#pg205">205</a>, <a href="./ch17.html#pg206">206</a>, <a href="./ch17.html#pg209">209</a></li>
+</ul></li>
+<li>Lee and tradition <a href="./ch16.html#pg184">184 n.</a></li>
+<li>Legendre and Least Squares <a href="./ch17.html#pg210">210</a></li>
+<li>Leibniz <a href="./ch03.html#pg24">24 n.</a>, <a href="./ch26.html#pg308">308</a>, <a href="./ch30.html#pg368">368</a>, <a href="./ch32.html#pg392">392</a>, <a href="./ch33.html#pg427">427</a>
+<ul>
+<li>and arithmetic average <a href="./ch17.html#pg206">206</a></li>
+<li>and Induction <a href="./ch23.html#pg272">272</a></li>
+</ul></li>
+<li>Lexis, and asymmetry of statistical frequency <a href="./ch29.html#pg359">359 n.</a>
+<ul>
+<li>and Edgeworth <a href="./ch32.html#pg401">401</a></li>
+<li>and Marbe <a href="./ch29.html#pg365">365 n.</a></li>
+<li>method of <a href="./ch31.html#pg384">384</a>, <a href="./ch32.html#pg393">393 f.</a>, <a href="./ch32.html#pg397">397 f.</a></li>
+<li>and statistical stability <a href="./ch33.html#pg415">415</a>, <a href="./ch33.html#pg419">419 n.</a></li>
+</ul></li>
+<li>Locke <a href="./ch06.html#pg76">76</a>, <a href="./ch07.html#pg80">80</a>, <a href="./ch07.html#pg82">82</a>, <a href="./ch07.html#pg83">83</a>, <a href="./ch26.html#pg308">308</a>, <a href="./ch26.html#pg323">323</a>
+<ul>
+<li>on tradition <a href="./ch16.html#pg184">184</a></li>
+<li>and weight of evidence <a href="./ch26.html#pg313">313</a></li>
+</ul></li>
+<li>Logic, academic <a href="./ch01.html#pg3">3</a>
+<ul>
+<li>and Induction <a href="./ch18.html#pg217">217</a>, <a href="./ch21.html#pg245">245</a></li>
+<li>and initial probability <a href="./ch25.html#pg299">299</a></li>
+<li>of implication <a href="./ch04.html#pg58">58</a></li>
+<li>of probability <a href="./ch01.html#pg8">8</a></li>
+</ul></li>
+<li>Logical priority <a href="./ch11.html#pg129">129</a></li>
+<li>Lotteries <a href="./ch28.html#pg333">333 n.</a>, <a href="./ch29.html#pg361">361</a>, <a href="./ch29.html#pg364">364 f.</a>
+<ul>
+<li>published results of <a href="./ch29.html#pg363">363</a></li>
+</ul></li>
+<li>Lotze <a href="./ch07.html#pg89">89</a>
+<ul>
+<li>and Rule of Succession <a href="./ch30.html#pg382">382</a></li>
+</ul></li>
+<li>Lucretius <a href="./ch33.html#pg427">427</a></li>
+</ul>
+</div>
+</section>
+<section id="m" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="m">M</h2>
+<div class="subject-index">
+<ul>
+<li>Macaulay and Bacon <a href="./ch23.html#pg266">266</a></li>
+<li>Macfarlane, and independence <a href="./ch16.html#pg169">169 n.</a>
+<ul>
+<li>and ‘<em>Challenge Problem</em>’ <a href="./ch17.html#pg187">187 n.</a></li>
+<li>and tradition <a href="./ch16.html#pg185">185</a></li>
+</ul></li>
+<li>Maclaurin, Theorem of <a href="./ch17.html#pg207">207</a></li>
+<li>M’Alister, Sir Donald, and laws of error <a href="./ch17.html#pg198">198</a></li>
+<li>Marbe, Dr.&nbsp;Karl, and roulette <a href="./ch29.html#pg365">365</a></li>
+<li>Marginal utility <a href="./ch26.html#pg318">318</a></li>
+<li>Markoff, A. A. <a href="./ch16.html#pg177">177 n.</a>
+<ul>
+<li>and Inverse Probability <a href="./ch16.html#pg176">176</a></li>
+<li>and Tchebycheff’s Theorem <a href="./ch29.html#pg357">357</a></li>
+</ul></li>
+<li>Mathematical Expectation <a href="./ch26.html#pg311">311</a>, <a href="./ch26.html#pg315">315</a>, <a href="./ch26.html#pg316">316</a></li>
+<li>Mathematicians, and probability <a href="./ch07.html#pg84">84</a>
+<ul>
+<li>and cumulative formula <a href="./ch14.html#pg152">152</a></li>
+<li>and ethics <a href="./ch26.html#pg316">316</a></li>
+<li>and laws of error <a href="./ch17.html#pg207">207</a></li>
+</ul></li>
+<li>Maxim, Sir Hiram <a href="./ch29.html#pg364">364 n.</a></li>
+<li>Maxwell <a href="./ch16.html#pg172">172 n.</a>
+<ul>
+<li>and theory of gases <a href="./ch16.html#pg172">172</a></li>
+</ul></li>
+<li>Mayer and Least Squares <a href="./ch17.html#pg210">210</a></li>
+<li>McColl, and symbolic probability <a href="./ch14.html#pg155">155</a>
+<ul>
+<li>and Boole <a href="./ch16.html#pg167">167 n.</a></li>
+<li>and ‘<em>Challenge Problem</em>’ <a href="./ch17.html#pg188">188 n.</a></li>
+<li>and Inverse Probability <a href="./ch16.html#pg176">176</a></li>
+</ul></li>
+<li>Means and laws of error <a href="./ch17.html#pg194">194 f.</a></li>
+<li>Measurement of Probability <a href="./ch03.html#pg34">34</a>, <a href="./ch15.html#pg158">158</a>, <a href="./ch26.html#pg311">311</a>
+<ul>
+<li>and ethics <a href="./ch26.html#pg311">311</a></li>
+<li>and frequency theory <a href="./ch08.html#pg94">94</a></li>
+<li>and induction <a href="./ch22.html#pg259">259</a>, <a href="./ch31.html#pg388">388</a></li>
+<li>and psychical research <a href="./ch25.html#pg302">302</a></li>
+</ul></li>
+<li>Median and laws of error <a href="./ch17.html#pg200">200</a></li>
+<li>Meinong <a href="./ch06.html#pg78">78</a></li>
+<li>Meissner, Otto, and dice-throwing <a href="./ch29.html#pg363">363</a></li>
+<li>Memory <a href="./ch02.html#pg14">14</a></li>
+<li>Mendelism and statistics <a href="./ch28.html#pg335">335</a>, <a href="./ch33.html#pg419">419</a>, <a href="./ch33.html#pg428">428</a></li>
+<li>Merriman, Mansfield, and Least Squares <a href="./ch17.html#pg209">209</a></li>
+<li>Metaphysics and certainty <a href="./ch20.html#pg239">239</a></li>
+<li>Method of Difference <a href="./ch21.html#pg246">246</a></li>
+<li>Michell <a href="./ch25.html#pg302">302</a>
+<ul>
+<li>and binary stars <a href="./ch25.html#pg294">294</a></li>
+<li>and Inverse Probability <a href="./ch16.html#pg174">174</a></li>
+</ul></li>
+<li>Middle Term, Fallacy of <a href="./ch05.html#pg68">68</a>, <a href="./ch14.html#pg155">155</a></li>
+<li>Mill, and inductive correlations <a href="./ch18.html#pg220">220</a>
+<ul>
+<li>and induction <a href="./ch23.html#pg265">265 f.</a></li>
+<li>and limited variety <a href="./ch23.html#pg271">271</a></li>
+<li>methods of <a href="./ch23.html#pg270">270</a></li>
+<li>and plurality of causes <a href="./ch23.html#pg267">267 n.</a></li>
+<li>and probability <a href="./ch23.html#pg268">268 n.</a></li>
+<li>and pure induction <a href="./ch23.html#pg269">269</a></li>
+</ul></li>
+<li>Modality and probability <a href="./ch02.html#pg16">16 n.</a>
+<ul>
+<li>Venn and <a href="./ch08.html#pg98">98</a></li>
+</ul></li>
+<li>Mode, and law of error <a href="./ch17.html#pg203">203</a>
+<ul>
+<li>asymmetry about <a href="./ch29.html#pg361">361</a></li>
+</ul></li>
+<li>Monte Carlo <a href="./ch29.html#pg364">364</a></li>
+<li>Moore, G. E. <a href="./ch02.html#pg19">19</a>, <a href="./ch20.html#pg240">240 n.</a>, <a href="./ch26.html#pg309">309</a></li>
+<li>Morgan, <em>vide</em> De Morgan</li>
+<li>Multiplication <a href="./ch12.html#pg135">135</a>
+<ul>
+<li>definition of <a href="./ch10.html#pg120">120</a></li>
+<li>of instances <a href="./ch20.html#pg233">233 f.</a></li>
+<li>theorems of <a href="./ch10.html#pg121">121</a>, <a href="./ch14.html#pg148">148</a>, <a href="./ch29.html#pg342">342</a></li>
+</ul></li>
+<li>Munro <a href="./ch30.html#pg370">370 n.</a></li>
+</ul>
+</div>
+</section>
+<section id="n" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="n">N</h2>
+<div class="subject-index">
+<ul>
+<li>Necessary connection, law of <a href="./ch22.html#pg251">251</a></li>
+<li>Newton, and induction <a href="./ch21.html#pg244">244</a>
+<ul>
+<li>and ‘<em>seven</em>’ <a href="./ch21.html#pg247">247</a></li>
+<li>and Bacon <a href="./ch23.html#pg265">265</a></li>
+</ul></li>
+<li>Nitsche, A. <a href="./ch04.html#pg45">45 n.</a>, <a href="./ch04.html#pg50">50 n.</a>, <a href="./ch06.html#pg78">78</a>, <a href="./ch16.html#pg172">172 n.</a></li>
+</ul>
+</div>
+</section>
+<section id="o" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="o">O</h2>
+<div class="subject-index">
+<ul>
+<li>Occurrences, remarkable <a href="./ch25.html#pg302">302</a></li>
+</ul>
+</div>
+</section>
+<section id="p" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="p">P</h2>
+<div class="subject-index">
+<ul>
+<li>Pascal <a href="./ch07.html#pg82">82</a></li>
+<li>Pearson, Karl <a href="./ch07.html#pg84">84</a>, <a href="./ch29.html#pg351">351 n.</a>
+<ul>
+<li>and arithmetic mean <a href="./ch17.html#pg208">208</a></li>
+<li>and asymmetry <a href="./ch29.html#pg347">347</a>, <a href="./ch29.html#pg359">359 n.</a></li>
+<li>and frequency theory <a href="./ch08.html#pg100">100</a></li>
+<li>and generalised Probability curves <a href="./ch29.html#pg347">347</a></li>
+<li>and roulette <a href="./ch29.html#pg364">364</a></li>
+<li>and Rule of Succession <a href="./ch30.html#pg379">379</a>, <a href="./ch30.html#pg382">382</a></li>
+<li>and stars <a href="./ch25.html#pg297">297</a></li>
+</ul></li>
+<li>Peirce <a href="./ch04.html#pg50">50 n.</a>, <a href="./ch25.html#pg304">304</a>
+<ul>
+<li>and randomness <a href="./ch24.html#pg290">290</a></li>
+</ul></li>
+<li>Petersburg Paradox <a href="./ch26.html#pg316">316</a>
+<ul>
+<li>and Buffon <a href="./ch29.html#pg362">362</a></li>
+<li>psychology of <a href="./ch26.html#pg318">318</a></li>
+</ul></li>
+<li>Peterson and tradition <a href="./ch16.html#pg184">184</a></li>
+<li>Physics and initial probability <a href="./ch25.html#pg299">299</a></li>
+<li>Planets, movements of <a href="./ch25.html#pg293">293</a></li>
+<li>Playfair, Dr.&nbsp;Lyon <a href="./ch25.html#pg305">305</a></li>
+<li>Plurality of causes and Mill <a href="./ch23.html#pg267">267</a></li>
+<li>Poetry and statistics <a href="./ch32.html#pg401">401</a></li>
+<li>Poincaré, Henri <a href="./ch04.html#pg48">48</a>, <a href="./ch07.html#pg84">84</a>
+<ul>
+<li>and chance <a href="./ch24.html#pg284">284</a>, <a href="./ch24.html#pg289">289</a></li>
+<li>and independence <a href="./ch16.html#pg173">173</a></li>
+</ul></li>
+<li>Poisson <a href="./ch04.html#pg51">51 n.</a>, <a href="./ch29.html#pg362">362 n.</a>
+<ul>
+<li>and gambling <a href="./ch26.html#pg319">319</a></li>
+<li>and great numbers <a href="./ch28.html#pg333">333</a>, <a href="./ch28.html#pg336">336</a></li>
+<li>and inverse of Bernoulli’s Theorem <a href="./ch30.html#pg370">370</a></li>
+<li>and least errors <a href="./ch17.html#pg207">207</a></li>
+<li>on testimony <a href="./ch16.html#pg180">180</a></li>
+<li>and Petersburg Paradox <a href="./ch26.html#pg317">317</a></li>
+<li>and statistical frequency <a href="./ch29.html#pg348">348</a></li>
+<li>and Tchebycheff <a href="./ch29.html#pg357">357</a></li>
+<li>Theorem of <a href="./ch29.html#pg344">344</a></li>
+</ul></li>
+<li>Poretzki, Platon S., and symbolic
+<ul>
+<li>probability <a href="./ch14.html#pg157">157</a></li>
+</ul></li>
+<li>Port Royal logic <a href="./ch05.html#pg70">70</a>, <a href="./ch07.html#pg80">80</a>, <a href="./ch26.html#pg321">321</a>
+<ul>
+<li>and probabilism <a href="./ch26.html#pg308">308</a></li>
+</ul></li>
+<li>Prediction, value of <a href="./ch25.html#pg305">305</a></li>
+<li>Price and Bayes <a href="./ch16.html#pg174">174 n.</a></li>
+<li>Primitive people and rational belief <a href="./ch21.html#pg245">245</a></li>
+<li>Principle of compelling reason <a href="./ch07.html#pg86">86</a></li>
+<li>Principle of Indifference <a href="./ch04.html#pg42">42</a>, <a href="./ch07.html#pg81">81</a>, <a href="./ch07.html#pg83">83 f.</a>, <a href="./ch07.html#pg87">87</a>, <a href="./ch08.html#pg104">104</a>, <a href="./ch08.html#pg107">107</a>, <a href="./ch16.html#pg171">171</a>
+<ul>
+<li>analysis of <a href="./ch04.html#pg53">53</a></li>
+<li>and ethics <a href="./ch26.html#pg310">310</a></li>
+<li>and induction <a href="./ch08.html#pg99">99</a></li>
+<li>and Laplace <a href="./ch30.html#pg372">372</a>, <a href="./ch30.html#pg374">374</a></li>
+<li>and measurement <a href="./ch15.html#pg160">160</a></li>
+<li>modification of <a href="./ch04.html#pg55">55</a>, <a href="./ch04.html#pg58">58</a></li>
+<li>and Psychical Research <a href="./ch25.html#pg302">302</a></li>
+<li>and Rule of Succession <a href="./ch30.html#pg377">377</a></li>
+<li>and statistics <a href="./ch30.html#pg367">367</a></li>
+</ul></li>
+<li>Principle of Non-Sufficient Reason <a href="./ch04.html#pg41">41</a>, <a href="./ch07.html#pg85">85</a></li>
+<li>Principle of superposition of small
+<ul>
+<li>effects <a href="./ch21.html#pg249">249</a></li>
+</ul></li>
+<li>Probabilism <a href="./ch26.html#pg308">308</a></li>
+<li>‘<em>Probability</em>’ <a href="./ch01.html#pg8">8</a>
+<ul>
+<li>Edgeworth’s use of <a href="./ch08.html#pg96">96 n.</a></li>
+<li>Venn’s use of <a href="./ch08.html#pg95">95</a></li>
+</ul></li>
+<li>Probability relation <a href="./ch01.html#pg4">4</a>, <a href="./ch01.html#pg8">8</a>, <a href="./ch02.html#pg13">13</a>, <a href="./ch12.html#pg134">134</a>
+<ul>
+<li>intuition of <a href="./ch04.html#pg52">52</a></li>
+</ul></li>
+<li>Probability, and relevant knowledge <a href="./ch01.html#pg4">4</a>
+<ul>
+<li>and binary stars <a href="./ch25.html#pg294">294</a></li>
+<li>comparison of <a href="./ch03.html#pg34">34</a>, <a href="./ch05.html#pg66">66</a>, <a href="./ch15.html#pg160">160</a></li>
+<li>dependent on evidence <a href="./ch01.html#pg7">7</a></li>
+<li>and ethics <a href="./ch26.html#pg307">307</a></li>
+<li>and final causes <a href="./ch25.html#pg297">297</a></li>
+<li>finite <a href="./ch20.html#pg237">237</a></li>
+<li>from statistics <a href="./ch30.html#pg367">367 f.</a></li>
+<li>‘<em>geometrical</em>’ <a href="./ch04.html#pg47">47</a>, <a href="./ch04.html#pg48">48</a>, <a href="./ch04.html#pg62">62</a></li>
+<li>Inverse <a href="./ch08.html#pg106">106</a>, <a href="./ch14.html#pg149">149</a></li>
+<li>and law <a href="./ch03.html#pg24">24</a></li>
+<li>mathematical <a href="./ch01.html#pg6">6</a></li>
+<li>measurement of <a href="./ch03.html#pg20">20 f.</a>, <a href="./ch03.html#pg37">37</a></li>
+<li>negative <a href="./ch13.html#pg139">139</a></li>
+<li>objective relation of <a href="./ch01.html#pg5">5</a>, <a href="./ch01.html#pg8">8</a>, <a href="./ch24.html#pg281">281</a></li>
+<li>philosophical definition of <a href="./ch01.html#pg8">8</a></li>
+<li>and planetary orbits <a href="./ch25.html#pg293">293</a></li>
+<li>and randomness <a href="./ch24.html#pg291">291</a></li>
+<li>and rational belief <a href="./ch08.html#pg97">97</a></li>
+<li>series of <a href="./ch03.html#pg35">35</a>, <a href="./ch03.html#pg38">38</a></li>
+<li>and similarity <a href="./ch03.html#pg28">28</a>, <a href="./ch03.html#pg36">36</a></li>
+<li>and spirits <a href="./ch25.html#pg300">300</a>, <a href="./ch25.html#pg301">301</a></li>
+<li>and star drifts <a href="./ch25.html#pg296">296</a></li>
+<li>and statistical frequency <a href="./ch08.html#pg98">98</a></li>
+<li>and telepathy <a href="./ch25.html#pg300">300</a></li>
+<li>three senses of <a href="./ch02.html#pg11">11</a></li>
+<li>and truth <a href="./ch10.html#pg116">116</a>, <a href="./ch26.html#pg322">322</a></li>
+<li>and truth frequency <a href="./ch08.html#pg101">101 f.</a>, <a href="./ch29.html#pg337">337 f.</a></li>
+<li>‘<em>unknown</em>,’ and Laplace <a href="./ch30.html#pg372">372</a></li>
+</ul></li>
+<li>Probable error <a href="./ch06.html#pg74">74</a></li>
+<li>Proctor <a href="./ch29.html#pg364">364 n.</a></li>
+<li>Proposition, characterisation of <a href="./ch01.html#pg3">3</a>, <a href="./ch01.html#pg4">4</a>
+<ul>
+<li>classes of <a href="./ch08.html#pg101">101 f.</a></li>
+<li>disjunction and conjunction of <a href="./ch12.html#pg134">134</a></li>
+<li>existential <a href="./notes-part3.html#pg276">276</a></li>
+<li>groups of <a href="./ch10.html#pg117">117</a>, <a href="./ch11.html#pg124">124</a></li>
+<li>knowledge of <a href="./ch02.html#pg12">12</a></li>
+<li>primary and secondary <a href="./ch02.html#pg11">11</a>, <a href="./ch02.html#pg13">13</a></li>
+<li>self-evident <a href="./ch02.html#pg17">17</a></li>
+<li>subgroups of <a href="./ch11.html#pg126">126</a>, <a href="./ch11.html#pg129">129</a></li>
+<li>synthetic <a href="./ch22.html#pg263">263</a></li>
+</ul></li>
+<li>Propositional function <a href="./ch04.html#pg56">56</a>
+<ul>
+<li>and induction <a href="./ch19.html#pg222">222</a></li>
+<li>and randomness <a href="./ch24.html#pg291">291</a></li>
+</ul></li>
+<li>Psychical Research <a href="./ch24.html#pg281">278 f.</a></li>
+<li>Psychology and probability <a href="./ch04.html#pg52">52</a></li>
+<li>Pythagoras and ‘<em>seven</em>’ <a href="./ch21.html#pg246">246</a></li>
+</ul>
+</div>
+</section>
+<section id="q" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="q">Q</h2>
+<div class="subject-index">
+<ul>
+<li>Quetelet <a href="./ch28.html#pg333">333 n.</a>, <a href="./ch28.html#pg334">334</a>, <a href="./ch28.html#pg335">335</a>, <a href="./ch32.html#pg401">401</a>, <a href="./ch33.html#pg418">418</a>, <a href="./ch33.html#pg427">427</a>, <a href="./ch33.html#pg428">428</a>
+<ul>
+<li>and arithmetic mean <a href="./ch17.html#pg208">208</a></li>
+<li>and balls <a href="./ch29.html#pg362">362</a></li>
+<li>and statistical stability <a href="./ch32.html#pg393">393</a></li>
+</ul></li>
+</ul>
+</div>
+</section>
+<section id="r" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="r">R</h2>
+<div class="subject-index">
+<ul>
+<li>Randomness <a href="./ch24.html#pg281">281</a>, <a href="./ch24.html#pg290">290</a>, <a href="./ch33.html#pg412">412</a>
+<ul>
+<li>Pearson’s use of <a href="./ch25.html#pg297">297</a></li>
+</ul></li>
+<li>Relation, of probability <a href="./ch01.html#pg6">6</a>
+<ul>
+<li>of ‘<em>between</em>’ <a href="./ch03.html#pg35">35</a>, <a href="./ch03.html#pg39">39</a></li>
+</ul></li>
+<li>Relativity, of knowledge <a href="./ch02.html#pg17">17</a>
+<ul>
+<li>doctrine of, and the Law of Uniformity <a href="./ch21.html#pg248">248 n.</a></li>
+<li>of probabilities <a href="./ch08.html#pg102">102</a></li>
+</ul></li>
+<li>Relevance, judgments of <a href="./ch04.html#pg54">54</a>
+<ul>
+<li>and frequency theory <a href="./ch08.html#pg104">104</a></li>
+<li>theorems of <a href="./ch14.html#pg147">147</a></li>
+</ul></li>
+<li>Remarkableness <a href="./ch25.html#pg302">302</a></li>
+<li>Requirement <a href="./ch11.html#pg129">129</a></li>
+<li>Risk <a href="./ch26.html#pg315">315</a>
+<ul>
+<li>and ethics <a href="./ch26.html#pg313">313</a></li>
+<li>‘<em>moral</em>’ <a href="./ch26.html#pg320">320</a>, <a href="./ch26.html#pg322">322</a></li>
+<li>and Petersburg Paradox <a href="./ch26.html#pg319">319</a></li>
+<li>‘<em>physical</em>’ <a href="./ch26.html#pg322">322</a></li>
+</ul></li>
+<li>Roulette <a href="./ch29.html#pg361">361</a>, <a href="./ch29.html#pg364">364</a>
+<ul>
+<li>published results of <a href="./ch29.html#pg363">363 n.</a></li>
+</ul></li>
+<li>Rule of Succession <a href="./ch29.html#pg359">359 n.</a>, <a href="./ch30.html#pg368">368</a>, <a href="./ch30.html#pg372">372</a>, <a href="./ch30.html#pg374">374</a>
+<ul>
+<li>and frequency theory <a href="./ch30.html#pg378">378</a></li>
+<li>and Pearson <a href="./ch30.html#pg380">380 n.</a></li>
+<li>proof of <a href="./ch30.html#pg375">375</a></li>
+</ul></li>
+<li>Russell, Bertrand <a href="./ch02.html#pg19">19</a>, <a href="./ch10.html#pg115">115</a>, <a href="./ch11.html#pg124">124 n.</a>, <a href="./ch11.html#pg126">126</a>
+<ul>
+<li>and implication <a href="./ch11.html#pg124">124</a></li>
+<li>and inference <a href="./ch10.html#pg117">117</a></li>
+</ul></li>
+</ul>
+</div>
+</section>
+<section id="s" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="s">S</h2>
+<div class="subject-index">
+<ul>
+<li>Schematisation <a href="./ch05.html#pg67">67</a></li>
+<li>Schröder and symbolic probability <a href="./ch14.html#pg157">157</a></li>
+<li>Selection, random <a href="./ch24.html#pg292">292</a></li>
+<li>Series of probabilities <a href="./ch03.html#pg35">35</a>, <a href="./ch03.html#pg38">38</a>
+<ul>
+<li>and frequency theory <a href="./ch08.html#pg93">93</a></li>
+<li>Gaussian <a href="./ch33.html#pg421">421 n.</a></li>
+<li>independent <a href="./ch24.html#pg283">283</a>, <a href="./ch33.html#pg420">420</a></li>
+<li>organic <a href="./ch32.html#pg399">399</a>, <a href="./ch33.html#pg420">420</a></li>
+</ul></li>
+<li>Sigwart <a href="./ch07.html#pg88">88</a>
+<ul>
+<li>and induction <a href="./ch23.html#pg273">273</a></li>
+<li>and inverse probability <a href="./ch16.html#pg178">178</a></li>
+</ul></li>
+<li>Simmons and asymmetry in Bernoulli’s
+<ul>
+<li>Theorem <a href="./ch29.html#pg359">359</a></li>
+</ul></li>
+<li>Simpson and Least Squares <a href="./ch17.html#pg210">210</a></li>
+<li>Small Numbers, Law of <a href="./ch32.html#pg401">401 f.</a></li>
+<li>Society for Psychical Research <a href="./ch25.html#pg298">298 n.</a></li>
+<li>Space <a href="./ch22.html#pg255">255</a>
+<ul>
+<li>irrelevance of <a href="./ch25.html#pg301">301</a></li>
+<li>and uniformity <a href="./ch19.html#pg226">226</a></li>
+</ul></li>
+<li>Spedding and Ellis and Bacon <a href="./ch23.html#pg265">265 n.</a>, <a href="./ch23.html#pg266">266 n.</a></li>
+<li>Spielräume, doctrine of <a href="./ch07.html#pg88">88</a></li>
+<li>Spinoza <a href="./ch10.html#pg116">116 n.</a>, <a href="./ch24.html#pg282">282 n.</a></li>
+<li>Spirits, probability of <a href="./ch25.html#pg300">300</a></li>
+<li>Star drifts <a href="./ch25.html#pg296">296</a></li>
+<li>Stars, binary <a href="./ch25.html#pg294">294</a></li>
+<li>Statistical frequency, theory of <a href="./ch08.html#pg93">93 f.</a>
+<ul>
+<li>criticism of <a href="./ch08.html#pg103">103</a></li>
+<li>fluctuation of <a href="./ch32.html#pg392">392</a></li>
+<li>generalisation of <a href="./ch08.html#pg101">101</a></li>
+<li>stability of <a href="./ch28.html#pg336">336</a>, <a href="./ch32.html#pg392">392 ff.</a></li>
+</ul></li>
+<li>Statistical inference <a href="./ch27.html#pg327">327 f.</a>
+<ul>
+<li>induction <a href="./ch33.html#pg406">406 f.</a></li>
+</ul></li>
+<li>Statistics, and prediction <a href="./ch25.html#pg306">306</a>
+<ul>
+<li>descriptive and inductive <a href="./ch27.html#pg327">327</a></li>
+</ul></li>
+<li>Stumpf <a href="./ch04.html#pg44">44 n.</a>, <a href="./ch04.html#pg50">50 n.</a>, <a href="./ch16.html#pg172">172 n.</a></li>
+<li>Sub-analogies <a href="./ch19.html#pg223">223</a>, <a href="./ch19.html#pg229">229</a></li>
+<li>Subgroups of propositions <a href="./ch11.html#pg126">126</a>, <a href="./ch11.html#pg129">129</a></li>
+<li>Succession, Law of <a href="./ch07.html#pg82">82</a>
+<ul>
+<li><em>See</em> Rule of</li>
+</ul></li>
+<li>Süssmilch and regular frequencies <a href="./ch28.html#pg333">333</a></li>
+</ul>
+</div>
+</section>
+<section id="t" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="t">T</h2>
+<div class="subject-index">
+<ul>
+<li>Taylor, Jeremy <a href="./ch26.html#pg308">308 n.</a></li>
+<li>Tchebycheff
+<ul>
+<li>and Poisson’s Theorem <a href="./ch29.html#pg357">357</a></li>
+</ul></li>
+<li>Tchebycheff, Theorem of <a href="./ch29.html#pg353">353</a>, <a href="./ch29.html#pg355">355</a></li>
+<li>Telepathy, probability of <a href="./ch25.html#pg300">300</a></li>
+<li>Terrot, Bishop <a href="./ch04.html#pg43">43 n.</a>
+<ul>
+<li>and combination of premisses <a href="./ch16.html#pg179">179</a></li>
+<li>and Whately <a href="./ch16.html#pg179">179 n.</a></li>
+</ul></li>
+<li>Testimony, theory of <a href="./ch16.html#pg180">180</a></li>
+<li>Time <a href="./ch22.html#pg255">255</a>
+<ul>
+<li>irrelevance of <a href="./ch25.html#pg301">301</a></li>
+<li>and uniformity <a href="./ch19.html#pg226">226</a></li>
+</ul></li>
+<li>Todhunter <a href="./ch25.html#pg294">294 n.</a>, <a href="./ch26.html#pg318">318 n.</a>, <a href="./ch30.html#pg370">370 n.</a>
+<ul>
+<li>and Bayes <a href="./ch16.html#pg175">175</a></li>
+<li>and Bernoulli’s Theorem <a href="./ch29.html#pg340">340 n.</a></li>
+<li>and Craig <a href="./ch16.html#pg184">184</a></li>
+<li>and Petersburg Paradox <a href="./ch26.html#pg316">316</a></li>
+</ul></li>
+<li>Truth and probability <a href="./ch10.html#pg116">116 n.</a>, <a href="./ch26.html#pg322">322</a></li>
+<li>Truth frequency <a href="./ch08.html#pg101">101</a>, <a href="./ch33.html#pg406">406</a></li>
+<li>Tschuprow <a href="./ch29.html#pg358">358</a>, <a href="./ch32.html#pg399">399 n.</a>
+<ul>
+<li>method of <a href="./ch31.html#pg384">384</a></li>
+<li>and statistical frequency <a href="./ch29.html#pg348">348</a>, <a href="./ch32.html#pg394">394 n.</a></li>
+</ul></li>
+</ul>
+</div>
+</section>
+<section id="u" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="u">U</h2>
+<div class="subject-index">
+<ul>
+<li>Uniformity of Nature, Law of <a href="./ch19.html#pg226">226</a>, <a href="./ch21.html#pg248">248</a>, <a href="./ch22.html#pg255">255</a>, <a href="./ch22.html#pg263">263</a>, <a href="./notes-part3.html#pg276">276</a>
+<ul>
+<li>and Mill <a href="./ch23.html#pg270">270</a></li>
+</ul></li>
+<li>Universal Causation, Law of <a href="./ch21.html#pg248">248</a></li>
+<li>Universal Induction and statistical
+<ul>
+<li>methods <a href="./ch31.html#pg389">389</a>, <a href="./ch33.html#pg406">406 ff.</a></li>
+</ul></li>
+<li>Universe of reference <a href="./ch10.html#pg117">117</a>, <a href="./ch11.html#pg129">129</a>, <a href="./ch11.html#pg130">130</a></li>
+<li>Unknown probabilities <a href="./ch30.html#pg372">372</a>, <a href="./ch30.html#pg373">373</a>, <a href="./ch30.html#pg375">375</a></li>
+</ul>
+</div>
+</section>
+<section id="v" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="v">V</h2>
+<div class="subject-index">
+<ul>
+<li>Variables in Probability <a href="./ch04.html#pg58">58</a>, <a href="./ch11.html#pg123">123</a>, <a href="./ch33.html#pg412">412 n.</a></li>
+<li>Variety <a href="./ch20.html#pg234">234</a>
+<ul>
+<li>and induction <a href="./ch18.html#pg219">219</a></li>
+<li>limitation of <a href="./ch22.html#pg258">258</a>, <a href="./ch22.html#pg260">260</a>, <a href="./ch33.html#pg427">427</a></li>
+</ul></li>
+<li>Venn <a href="./ch07.html#pg84">84</a>, <a href="./ch08.html#pg106">106 n.</a>, <a href="./ch25.html#pg294">294 n.</a>
+<ul>
+<li>and Bernoulli <a href="./ch07.html#pg86">86</a>, <a href="./ch29.html#pg341">341</a></li>
+<li>and chance <a href="./ch24.html#pg288">288</a></li>
+<li>and experience <a href="./ch07.html#pg85">85</a></li>
+<li>and frequency theory <a href="./ch08.html#pg93">93 f.</a></li>
+<li>and induction <a href="./ch23.html#pg273">273</a></li>
+<li>and inverse probability <a href="./ch08.html#pg100">100</a></li>
+<li>and Least Squares <a href="./ch17.html#pg206">206 n.</a></li>
+<li>and ‘<em>random</em>’ <a href="./ch24.html#pg290">290</a></li>
+<li>and Rule of Succession <a href="./ch30.html#pg372">372</a>, <a href="./ch30.html#pg378">378</a></li>
+</ul></li>
+</ul>
+</div>
+</section>
+<section id="w" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="w">W</h2>
+<div class="subject-index">
+<ul>
+<li>Weight, of evidence <a href="./ch26.html#pg312">312</a>
+<ul>
+<li>and ethics <a href="./ch26.html#pg315">315</a></li>
+</ul></li>
+<li>Weighting of averages <a href="./ch17.html#pg211">211</a></li>
+<li>Weldon and dice <a href="./ch29.html#pg362">362</a></li>
+<li>Whately and combination of misses <a href="./ch16.html#pg178">178</a></li>
+<li>Whitehead, and frequency theory
+<ul>
+<li>and invalid inference <a href="./ch27.html#pg329">329 n.</a></li>
+</ul></li>
+<li>Whittaker, E. T., and Rule of Succession <a href="./ch30.html#pg376">376 n.</a></li>
+<li>Wilbraham, H., and Boole <a href="./ch16.html#pg167">167 n.</a></li>
+<li>Wolf and dice <a href="./ch29.html#pg362">362</a></li>
+</ul>
+</div>
+</section>
+<section id="y" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="y">Y</h2>
+<div class="subject-index">
+<ul>
+<li>Yule <a href="./ch29.html#pg349">349 n.</a>, <a href="./ch29.html#pg361">361 n.</a>
+<ul>
+<li>and approximation <a href="./ch15.html#pg161">161</a></li>
+<li>and coin-tossing <a href="./ch29.html#pg346">346 n.</a>, <a href="./ch29.html#pg361">361 n.</a></li>
+<li>and correlation <a href="./ch33.html#pg421">421</a>, <a href="./ch33.html#pg424">424</a></li>
+<li>and independence <a href="./ch16.html#pg166">166</a></li>
+<li>and ‘<em>statistics</em>’ <a href="./ch27.html#pg327">327</a></li>
+</ul></li>
+</ul>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./bibliography.html" class="pagination-link" aria-label="Bibliography">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Bibliography</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

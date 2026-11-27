@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Chapter XXX: The Mathematical use of Statistical Frequencies for the Determination of Probability à posteriori—the Methods of Laplace – A Treatise on Probability</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch31.html" rel="next">
+<link href="./ch29.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script>
+  // Let \text{...} inside equations understand text-mode macros (~, \textit, etc.)
+  window.MathJax = {
+    loader: { load: ['[tex]/textmacros'] },
+    tex: { packages: { '[+]': ['textmacros'] } }
+  };
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch27.html">Part V: The Foundations of Statistical Inference</a></li><li class="breadcrumb-item"><a href="./ch30.html">Chapter XXX: The Mathematical use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Laplace</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">A Treatise on Probability</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About this edition</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I: Fundamental Ideas</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter I: The Meaning of Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter II: Probability in Relation to the Theory of Knowledge</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter III: The Measurement of Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter IV: The Principle of Indifference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter V: Other Methods of Determining Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VI: The Weight of Arguments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VII: Historical Retrospect</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VIII: The Frequency Theory of Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter IX: The Constructive Theory of Part I. Summarized</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II: Fundamental Theorems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter X: Introductory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XI: The Theory of Groups, with special reference to Logical Consistence, Inference, and Logical Priority</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XII: The Definitions and Axioms of Inference and Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIII: The Fundamental Theorems of Necessary Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIV: The Fundamental Theorems of Probable Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XV: Numerical Measurement and Approximation of Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVI: Observations on the Theorems of Chapter XIV. and their Developments, including Testimony</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVII: Some Problems in Inverse Probability, including Averages</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III: Induction and Analogy</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVIII: Introduction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIX: The Nature of Argument by Analogy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XX: The Value of Multiplication of Instances, or Pure Induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch21.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXI: The Nature of Inductive Argument Continued</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch22.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXII: The Justification of these Methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch23.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIII: Some Historical Notes on Induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notes-part3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes on Part III</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV: Some Philosophical Applications of Probability</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch24.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIV: The Meanings of Objective Chance, and of Randomness</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch25.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXV: Some Problems arising out of the Discussion of Chance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch26.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVI: The Application of Probability to Conduct</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V: The Foundations of Statistical Inference</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch27.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVII: The Nature of Statistical Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch28.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVIII: The Law of Great Numbers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch29.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIX: The Use of <em>à priori</em> Probabilities for the Prediction of Statistical Frequency—the Theorems of Bernoulli, Poisson, and Tchebycheff</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch30.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Chapter XXX: The Mathematical use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Laplace</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch31.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXI: The Inversion of Bernoulli’s Theorem</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch32.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXII: The Inductive use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Lexis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch33.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXIII: Outline of a Constructive Theory</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bibliography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bibliography</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./subject-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Index</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch27.html">Part V: The Foundations of Statistical Inference</a></li><li class="breadcrumb-item"><a href="./ch30.html">Chapter XXX: The Mathematical use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Laplace</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Chapter XXX: The Mathematical use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Laplace</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="epigraph">
+<p><span id="pg367" class="pagenum">367</span> Utilissima est aestimatio probabilitatum, quanquam in exemplis juridicis politicisque plerumque non tam subtili calculo opus est, quam accurata omnium circumstantiarum enumeratione.—<span class="smallcaps">Leibniz</span>.</p>
+</div>
+<p><span id="s1" class="paranum"><strong>1.</strong></span> <span class="smallcaps">In</span> the preceding chapter we have assumed that the probability of an event at each of a series of trials is given, and have considered how to infer from this the probabilities of the various possible frequencies of the event over the whole series, without discussing in detail by what method the initial probability had been determined. In statistical inquiries it is generally the case that this initial probability is based, not upon the Principle of Indifference, but upon the statistical frequencies of similar events which have been observed previously. In this chapter, therefore, we must commence the complementary part of our inquiry,—namely, into the method of deriving a measure of probability from an observed statistical frequency.</p>
+<p>I do not myself believe that there is any direct and simple method by which we can make the transition from an observed numerical frequency to a numerical measure of probability. The problem, as I view it, is part of the general problem of founding judgments of probability upon experience, and can only be dealt with by the general methods of induction expounded in Part&nbsp;III. The nature of the problem precludes any other method, and direct mathematical devices can all be shown to depend upon insupportable assumptions. In the next chapters we will consider the applicability of general inductive methods to this problem, and in this we will endeavour to discredit the mathematical charlatanry by which, for a hundred years past, the basis of theoretical statistics has been greatly undermined.</p>
+<p><span id="pg368" class="pagenum">368</span> <span id="s2" class="paranum"><strong>2.</strong></span> Two direct methods have been commonly employed, theoretically inconsistent with one another, though not in every case noticeably discrepant in practice. The first and simplest of these may be termed the Inversion of Bernoulli’s Theorem, and the other Laplace’s Rule of Succession.</p>
+<p>The earliest discussion of this problem is to be found in the Correspondence of Leibniz and Jac.&nbsp;Bernoulli,<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> and its true nature cannot be better indicated than by some account of the manner in which it presented itself to these very illustrious philosophers. The problem is tentatively proposed by Bernoulli in a letter addressed to Leibniz in the year 1703. We can determine from <em>à&nbsp;priori</em> considerations, he points out, by how much it is more probable that we shall throw&nbsp;<span class="math inline">\(7\)</span> rather than&nbsp;<span class="math inline">\(8\)</span> with two dice, but we cannot determine by such means the probability that a young man of twenty will outlive an old man of sixty. Yet is it not possible that we might obtain this knowledge <em>à&nbsp;posteriori</em> from the observation of a great number of similar couples, each consisting of an old man and a young man? Suppose that the young man was the survivor in <span class="math inline">\(1000\)</span>&nbsp;cases and the old man in <span class="math inline">\(500\)</span>&nbsp;cases, might we not conclude that the young man is twice as likely as the old man to be the survivor? For the most ignorant persons seem to reason in this way by a sort of natural instinct, and feel that the risk of error is diminished as the number of observations is increased. Might not the solution tend asymptotically to some determinate degree of probability with the increase of observations? <em>Nescio, Vir Amplissime, an speculationibus istis soliditatis aliquid inesse Tibi videatur.</em></p>
+<p>Leibniz’s reply goes to the root of the difficulty. The calculation of probabilities is of the utmost value, he says, but in statistical inquiries there is need not so much of mathematical subtlety as of a precise statement of all the circumstances. The possible contingencies are too numerous to be covered by a finite number of experiments, and exact calculation is, therefore, out of the question. Although nature has her habits, due to the recurrence of causes, they are general, not invariable. Yet empirical calculation, although it is inexact, may be adequate in affairs of practice.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p><span id="pg369" class="pagenum">369</span> Bernoulli in his answer fell back upon the analogy of balls drawn from an urn, and maintained that without estimating each separate contingency we might determine within narrow limits the <em>proportion</em> favouring each alternative. If the true proportion were&nbsp;<span class="math inline">\(2:1\)</span>, we might estimate it with moral certainty <em>à&nbsp;posteriori</em> as lying between <span class="math inline">\(201:100\)</span> and <span class="math inline">\(199:100\)</span>. “Certus sum,” he concluded the controversy, “Tibi placituram demonstrationem, cum publicavero.” But whether he was impressed by the just caution of Leibniz, or whether death intercepted him, he advances matters no further in the <em>Ars Conjectandi</em>. After dealing with some of Leibniz’s objections<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> and seeming to promise some mode of estimating probabilities <em>à&nbsp;posteriori</em> by an inversion of his theorem, he proves the direct theorem only and the book is suddenly at an end.</p>
+<p><span id="s3" class="paranum"><strong>3.</strong></span> In dealing with the correspondence of Leibniz and Bernoulli, I have not been mainly influenced by the historical interest of it. The view of Leibniz, dwelling mainly on considerations of analogy, and demanding “not so much mathematical subtlety as a precise statement of all the circumstances,” is, substantially, the view which will be supported in the following chapters. The desire of Bernoulli for an exact formula, which would derive from the numerical frequency of the experimental results a numerical measure of their probability, preludes the exact formulas of later and less cautious mathematicians, which will be examined immediately.</p>
+<p><span id="s4" class="paranum"><strong>4.</strong></span> During the greater part of the eighteenth century there is no trace, I think, of the explicit use of the Inversion of Bernoulli’s Theorem. The investigations carried out by D’Alembert, Daniel Bernoulli, and others relied upon the type of argument examined in <a href="./ch25.html">Chapter&nbsp;XXV</a>. They showed, that is to say, that certain observed series of events would have been very improbable, if we had supposed independence between some two factors or if <span id="pg370" class="pagenum">370</span> some occurrence had been assumed to be as likely as not, and they inferred from this that there was in fact a measure of dependence or that the occurrence had probability in its favour. But they did not endeavour to pass from the observed frequency of occurrence to an exact measure of the probability. With the advent of Laplace more ambitious methods took the field.</p>
+<p>Laplace began by assuming without proof a direct inversion of Bernoulli’s Theorem. Bernoulli’s Theorem, in the form in which Laplace proved it, states that, if <span class="math inline">\(p\)</span>&nbsp;is the probability <em>à&nbsp;priori</em>, there is a probability&nbsp;<span class="math inline">\(P\)</span> that the proportion of times <span class="math inline">\(\dfrac{m}{m+n}\)</span> of the event’s occurrence in <span class="math inline">\(\mu\,(=m+n)\)</span> trials will lie between <span class="math inline">\(p\pm \gamma\sqrt{\dfrac{2pq}{\mu}}\)</span>, where <span class="math inline">\(P = \displaystyle\frac{2}{\sqrt{\pi}}\int_0^\gamma e^{-t^2}\, dt + \frac{1}{\sqrt{2\pi\mu pq}}e^{-\gamma^2}\)</span>. The inversion of the theorem, which he assumes without proof, states that, if the event is observed to happen <span class="math inline">\(m\)</span>&nbsp;times in <span class="math inline">\(\mu\)</span>&nbsp;trials, there is a probability&nbsp;<span class="math inline">\(P\)</span> that the probability of the event&nbsp;<span class="math inline">\(p\)</span> will lie between <span class="math inline">\(\dfrac{m}{\mu} \pm  \gamma\sqrt{\dfrac{2mn}{\mu^3}}\)</span>, where <span class="math inline">\(P = \displaystyle\frac{2}{\sqrt{\pi}} \int_0^\gamma e^{-t^2}\, dt + \frac{1}{\sqrt{2\pi\mu\dfrac{m}{\mu^2}}}e^{-\gamma^2}\)</span>. The same result is also given by Poisson.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> Thus, given the frequency of occurrence in <span class="math inline">\(\mu\)</span>&nbsp;trials, these writers infer the probability of occurrence at subsequent trials within certain limits, just as, given the <em>à&nbsp;priori</em> probability, Bernoulli’s Theorem would enable them to predict the frequency of occurrence in <span class="math inline">\(\mu\)</span>&nbsp;trials within corresponding limits.</p>
+<p><span id="pg371" class="pagenum">371</span> If the number of trials is at all numerous, these limits are narrow and the purport of the inversion of Bernoulli’s Theorem may therefore be put briefly as follows. By the direct theorem, if <span class="math inline">\(p\)</span>&nbsp;measures the probability, <span class="math inline">\(p\)</span>&nbsp;also measures the most probable value of the frequency; by the inversion of the theorem, if <span class="math inline">\(\dfrac{m}{m+n}\)</span> measures the frequency, <span class="math inline">\(\dfrac{m}{m+n}\)</span> also measures the most probable value of the probability. The simplicity of the process has recommended it, since the time of Laplace, to a great number of writers. Czuber’s argument, criticised on <a href="./ch29.html#ref-351">p.&nbsp;351</a>, with reference to the proportions of male and female births in Austria, is based upon an unqualified use of it. But examples abound throughout the literature of the subject, in which the theorem is employed in circumstances of greater or less validity.</p>
+<p>The theorem was originally given without proof, and is indeed incapable of it, unless some illegitimate assumption has been introduced. But, apart from this, there are some obvious objections. We have seen in the preceding chapter that Bernoulli’s Theorem itself cannot be applied to all kinds of <em>data</em> indiscriminately, but only when certain rather stringent conditions are fulfilled. Corresponding conditions are required equally for the inversion of the theorem, and it cannot possibly be inferred from a statement of the number of trials and the frequency of occurrence merely, that these have been satisfied. We must know, for instance, that the examined instances are similar in the main relevant particulars, both to one another and to the unexamined instances to which we intend our conclusion to be applicable. An unanalysed statement of frequency cannot tell us this.</p>
+<p>This method of passing from statistical frequencies to probabilities is not, however, like the method to be discussed in a moment, radically false. With due qualifications it has its place in the solution of this problem. The conditions in which an inversion of Bernoulli’s Theorem is legitimate will be elucidated in <a href="./ch31.html">Chapter&nbsp;XXXI</a>. In the meantime we will pass on to Laplace’s second method, which is more powerful than the first and has obtained a wider currency. The more extreme applications of it are no longer ventured upon, but the theory which underlies it is still widely adopted, especially by French writers upon probability, and seldom repudiated.</p>
+<p><span id="pg372" class="pagenum">372</span> <span id="s5" class="paranum"><strong>5.</strong></span> The formula in question, which Venn<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> has called the <em>Rule of Succession</em>, declares that, if we know no more than that an event has occurred <span class="math inline">\(m\)</span>&nbsp;times and failed <span class="math inline">\(n\)</span>&nbsp;times under given conditions, then the probability of its occurrence when those conditions are next fulfilled is <span class="math inline">\(\dfrac{m+1}{m+n+2}\)</span>. It is necessary, however, before we examine the proof of this formula, to discuss in detail the reasoning which leads up to it.</p>
+<p>This preliminary reasoning involves the Laplacian theory of ‘unknown probabilities.’ The postulate, upon which it depends, is introduced to supplement the Principle of Indifference, and is in fact the extension of this principle from the probabilities of arguments, when we know nothing about the arguments, to the probabilities that the probabilities of arguments have certain values, when we know nothing about the probabilities. Laplace’s enunciation is as follows: “Quand la probabilité d’un événement simple est inconnue, on peut lui supposer également toutes les valeurs depuis zéro jusqu’à l’unité. La probabilité de chacune de ces hypothèses tirée de l’événement observé est …&nbsp;une fraction dont le numérateur est la probabilité de l’événement dans cette hypothèse, et dont le dénominateur est la somme des probabilités semblables relatives à toutes les hypothèses….”<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></p>
+<p>Thus when the probability of an event is unknown, we may suppose all possible values of the probability between <span class="math inline">\(0\)</span>&nbsp;and&nbsp;<span class="math inline">\(1\)</span> to be equally likely <em>à&nbsp;priori</em>. The probability, <em>after</em> the event has occurred, that the probability <em>à&nbsp;priori</em> was&nbsp;<span class="math inline">\(\dfrac{1}{r}\)</span> (say), is measured by a fraction of which <span class="math inline">\(\dfrac{1}{r}\)</span>&nbsp;is the numerator and the sums of all the possible <em>à&nbsp;priori</em> values the denominator. The origin of this rule is evident. If we consider the problem in which a ball is drawn from a bag containing an infinite number of black and white balls in unknown proportions, we have hypotheses, corresponding to each of the possible constitutions of the bag, the assumption of which yields in turn every value between <span class="math inline">\(0\)</span>&nbsp;and&nbsp;<span class="math inline">\(1\)</span> as the <em>à&nbsp;priori</em> probability of drawing a white ball. If we could assume that these constitutions are equally probable <em>à&nbsp;priori</em>, we should obtain probabilities for each of them <em>à&nbsp;posteriori</em> according to Laplace’s rule.</p>
+<p><span id="pg373" class="pagenum">373</span> On the analogy of this Laplace assumes in general that, where everything is unknown, we may suppose an infinite number of possibilities, each of which is equally likely, and each of which leads to the event in question with a <em>different</em> degree of probability, so that for every value between <span class="math inline">\(0\)</span>&nbsp;and&nbsp;<span class="math inline">\(1\)</span> there is one and only one hypothetical constitution of things, the assumption of which invests the event with a probability of that value.</p>
+<p><span id="s6" class="paranum"><strong>6.</strong></span> It might be an almost sufficient criticism of the above to point out that these assumptions are entirely baseless. But the theory has taken so important a place in the development of probability that it deserves a detailed treatment.</p>
+<p>What, in the first place, does Laplace mean by an <em>unknown</em> probability? He does not mean a probability, whose value is in fact unknown <em>to us</em>, because we are unable to draw conclusions which <em>could be drawn</em> from the <em>data</em>; and he seems to apply the term to any probability whose value, according to the argument of <a href="./ch03.html">Chapter&nbsp;III</a>., is numerically indeterminate. Thus he assumes that <em>every</em> probability has a numerical value and that, in those cases where there seems to be no numerical value, this value is not non-existent but unknown; and he proceeds to argue that where the numerical value is unknown, or as I should say where there is <em>no</em> such value, every value between <span class="math inline">\(0\)</span>&nbsp;and&nbsp;<span class="math inline">\(1\)</span> is equally probable. With the possible interpretations of the term ‘unknown probability,’ and with the theory that every probability can be measured by one of the real numbers between <span class="math inline">\(0\)</span>&nbsp;and&nbsp;<span class="math inline">\(1\)</span>, I have dealt, as carefully as I can, in <a href="./ch03.html">Chapter&nbsp;III</a>. If the view taken there is correct, Laplace’s theory breaks down immediately. But even if we were to answer these questions, not as they have been answered in <a href="./ch03.html">Chapter&nbsp;III</a>., but in a manner favourable to Laplace’s theory, it remains doubtful whether we could legitimately attribute a value to the probability of an unknown probability’s having such and such a value. If a probability is unknown, surely the probability, relative to the same evidence, that this probability has a given value, is also unknown; and we are involved in an infinite regress.</p>
+<p><span id="s7" class="paranum"><strong>7.</strong></span> This point leads on to the second objection; Laplace’s theory requires the employment of both of two inconsistent methods. Let us consider a number of alternatives <span class="math inline">\(a_1\)</span>,&nbsp;<span class="math inline">\(a_2\)</span>,&nbsp;etc., having probabilities <span class="math inline">\(p_1\)</span>,&nbsp;<span class="math inline">\(p_2\)</span>,&nbsp;etc.; if we do not know anything about&nbsp;<span class="math inline">\(a_1\)</span>, we do not know the value of its probability&nbsp;<span class="math inline">\(p_1\)</span>, and we <span id="pg374" class="pagenum">374</span> must consider the various possible values of&nbsp;<span class="math inline">\(p_1\)</span>, namely <span class="math inline">\(b_1\)</span>,&nbsp;<span class="math inline">\(b_2\)</span>,&nbsp;etc., the probabilities of these possible values being <span class="math inline">\(q_1\)</span>,&nbsp;<span class="math inline">\(q_2\)</span>,&nbsp;etc.&nbsp;respectively. There is no reason why this process should ever stop. For as we do not know anything about&nbsp;<span class="math inline">\(b_1\)</span>, we do not know the value of its probability&nbsp;<span class="math inline">\(q_1\)</span>, and we must consider the various possible values of&nbsp;<span class="math inline">\(q_1\)</span> namely <span class="math inline">\(c_1\)</span>,&nbsp;<span class="math inline">\(c_2\)</span>,&nbsp;etc., the probabilities of these possible values being <span class="math inline">\(r_1\)</span>,&nbsp;<span class="math inline">\(r_2\)</span>,&nbsp;etc., respectively; and so on. This method consists in supposing that, when we do not know anything about an alternative, we must consider all the possible values of the probability of the alternative; these possible values can form in their turn a set of alternatives, and so on. But this method <em>by itself</em> can lead to no final conclusion. Laplace superimposes on it, therefore, his other method of determining the probabilities of alternatives about which we know nothing,—namely, the Principle of Indifference. According to this method, when we know nothing about a set of alternatives, we suppose the probabilities of each of them to be <em>equal</em>. In some parts of his writings—and this is true also of most of his followers—he applies this method from the beginning. If, that is to say, we know nothing about&nbsp;<span class="math inline">\(a_1\)</span>, since <span class="math inline">\(a_1\)</span>&nbsp;and its contradictory form a pair of exhaustive alternatives two in number, the probability of these alternatives is <em>equal</em> and each is&nbsp;<span class="math inline">\(\dfrac{1}{2}\)</span>. But in the reasoning which leads up to the Law of Succession he chooses to apply this method at the second stage, having used the other method at the first stage. If, that is to say, we know nothing about&nbsp;<span class="math inline">\(a_1\)</span>, its probability&nbsp;<span class="math inline">\(p_1\)</span> may have any of the values <span class="math inline">\(b_1\)</span>,&nbsp;<span class="math inline">\(b_2\)</span>,&nbsp;etc.&nbsp;where <span class="math inline">\(b_1\)</span>&nbsp;is any fraction between <span class="math inline">\(0\)</span>&nbsp;and&nbsp;<span class="math inline">\(1\)</span>; and, as we know nothing about the probabilities <span class="math inline">\(q_1\)</span>,&nbsp;<span class="math inline">\(q_2\)</span>,&nbsp;etc.&nbsp;of these alternatives <span class="math inline">\(b_1\)</span>,&nbsp;<span class="math inline">\(b_2\)</span>,&nbsp;etc., we may by the Principle of Indifference suppose them to be <em>equal</em>. This account may seem rather confused; but it is not easy to give a lucid account of so confused a doctrine.</p>
+<p><span id="s8" class="paranum"><strong>8.</strong></span> Turning aside from these considerations, let us examine the theory, for a moment, from another side. When we reach the Rule of Succession, it will be seen that the hypothetical <em>à&nbsp;priori</em> probabilities are treated as if they were possible <em>causes</em> of the event. It is assumed, that is to say, that the number of possible sets of antecedent conditions is proportional to the number of real numbers between <span class="math inline">\(0\)</span>&nbsp;and&nbsp;<span class="math inline">\(1\)</span>; and that these fall into equal groups, each group corresponding to one of the real numbers <span id="pg375" class="pagenum">375</span> between <span class="math inline">\(0\)</span>&nbsp;and&nbsp;<span class="math inline">\(1\)</span>, this number measuring the degree of probability with which we could predict the event, if we knew that an antecedent condition belonging to that group was fulfilled. It is then assumed that all of these possible antecedent conditions are <em>à&nbsp;priori</em> equally likely. The argument has arisen by false analogy from the problem in which a ball is drawn from an urn containing an infinite number of black and white balls. But for the assumption that we have <em>in general</em> the kind of knowledge which is necessary about the possible antecedents, no reasonable foundation has been suggested.</p>
+<p>De&nbsp;Morgan endeavoured to deal with the difficulty in much the same way in the following passage:<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> “In determining the chance which exists (under known circumstances) for the happening of an event a number of times which lies between certain limits, we are involved in a consideration of some difficulty, namely, the <em>probability of a probability</em>, or, as we have called it, the presumption of a probability. To make this idea more clear, remember that any state of probability may be immediately made the expression of the result of a set of circumstances, which being introduced into the question, the difficulty disappears. The word presumption refers distinctly to an act of the mind, or a state of the mind, while in the word probability we feel disposed rather to think of the external arrangements on the knowledge of which the strength of our presumption ought to depend, than of the presumption itself.” The point of this explanation lies in the assumption that “any state of probability may be immediately made the expression of the result of a set of circumstances.” It cannot be allowed that this is generally true;<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a> and even in those cases in which it is true we are thrown back on the <em>à&nbsp;priori</em> probabilities of the various sets of circumstances which need not be, as De&nbsp;Morgan assumes, either equal or exhaustive alternatives.</p>
+<p><span id="s9" class="paranum"><strong>9.</strong></span> The proof of the Rule of Succession, which is based upon this theory of unknown probabilities, is, briefly, as follows:</p>
+<p>If <span class="math inline">\(x\)</span>&nbsp;stands for the <em>à&nbsp;priori</em> probability of an event in given conditions, then the probability that the event will occur <span class="math inline">\(m\)</span>&nbsp;times and fail <span class="math inline">\(n\)</span>&nbsp;times in these conditions is&nbsp;<span class="math inline">\(x^m(1-x)^n\)</span>. If, however, <span class="math inline">\(x\)</span>&nbsp;is unknown, all values of it between <span class="math inline">\(0\)</span>&nbsp;and&nbsp;<span class="math inline">\(1\)</span> <span id="pg376" class="pagenum">376</span> are <em>à&nbsp;priori</em> equally probable. It follows from these two sets of considerations that, if the event has been observed to occur <span class="math inline">\(m\)</span> times out of <span class="math inline">\(m+n\)</span>, the probability <em>à posteriori</em> that <span class="math inline">\(x\)</span> lies between <span class="math inline">\(x\)</span> and <span class="math inline">\(x+dx\)</span> is proportional to <span class="math inline">\(x^m(1-x)^ndx\)</span>, and is equal, therefore, to <span class="math inline">\(Ax^m(1-x)^ndx\)</span> where <span class="math inline">\(A\)</span> is a constant. Since the event has in fact occurred, and since <span class="math inline">\(x\)</span> must have one of its possible values, <span class="math inline">\(A\)</span> is determined by the equation <span class="math display">\[\int_0Ax^m(1-x)^ndx=1\quad\therefore A=\dfrac{\Gamma(m+n+2)}{\Gamma(m+1)\Gamma(n+1)}.\]</span> Hence the probability that the event will occur at the <span class="math inline">\((m+n+1)\)</span>th trial, when we know that it has occurred <span class="math inline">\(m\)</span> times in <span class="math inline">\(m+n\)</span> trials, is <span class="math display">\[A\int_0^1 x^{m+1}(1-x)^ndx.\]</span> If we substitute the value of A found above, this is equal to <span class="math inline">\(\dfrac{m+1}{m+n+2}\)</span>.<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a></p>
+<p>The class of problem to which the theorem is supposed to apply is the following: There are certain conditions such that we are ignorant <em>à&nbsp;priori</em> as to whether they do or do not lead to the occurrence of a particular event; on <span class="math inline">\(m\)</span> out of <span class="math inline">\(m+n\)</span> occasions, however, on which these conditions have been observed, the event has occurred; what is the probability in the light of this experience that the event will occur on the next occasion? The answer to all such problems is <span class="math inline">\(\dfrac{m+1}{m+n+2}\)</span>. In the cases where <span class="math inline">\(n=0\)</span>, <em>i.e.</em>&nbsp;when the event has invariably occurred, the formula <span id="pg377" class="pagenum">377</span> yields the result <span class="math inline">\(\dfrac{m + 1}{m + 2}\)</span>. In the case where the conditions have been observed once only and the event has occurred on that occasion, the result is&nbsp;<span class="math inline">\(\dfrac{2}{3}\)</span>. If the conditions have <em>never</em> been met with at all, the probability of the event is&nbsp;<span class="math inline">\(\dfrac{1}{2}\)</span>. And even in the case where on the only occasion on which the conditions were observed, the event did <em>not</em> occur, the probability is&nbsp;<span class="math inline">\(\dfrac{1}{3}\)</span>.</p>
+<p>Some of the flaws in this proof have been already explained. One minor objection may be pointed out in addition. It is assumed that, if <span class="math inline">\(x\)</span>&nbsp;is the <em>à&nbsp;priori</em> probability of the event’s happening once, then <span class="math inline">\(x^n\)</span>&nbsp;is the <em>à&nbsp;priori</em> probability of its happening <span class="math inline">\(n\)</span>&nbsp;times in succession, whereas by the theorem’s own showing the knowledge that the event has happened once modifies the probability of its happening a second time; its successive occurrences are not, therefore, independent. If the <em>à&nbsp;priori</em> probability of the event is&nbsp;<span class="math inline">\(\dfrac{1}{2}\)</span>, and if, after it has been observed once, the probability that it will occur a second time is&nbsp;<span class="math inline">\(\dfrac{2}{3}\)</span>, then it follows that the <em>à&nbsp;priori</em> probability of its occurring twice is not <span class="math inline">\(\dfrac{1}{2} × \dfrac{1}{2}\)</span>, but <span class="math inline">\(\dfrac{1}{2} × \dfrac{2}{3}\)</span>, <em>i.e.</em>&nbsp;<span class="math inline">\(\dfrac{1}{3}\)</span>; and in general the <em>à&nbsp;priori</em> probability of its happening n times in succession is not <span class="math inline">\(\left(\dfrac{1}{2}\right)^n\)</span> but&nbsp;<span class="math inline">\(\dfrac{1}{n+1}\)</span>.</p>
+<p><span id="s10" class="paranum"><strong>10.</strong></span> But refinements of disproof are hardly needed. The principle’s conclusion is inconsistent with its premisses. We begin with the assumption that the <em>à&nbsp;priori</em> probability of an event, about which we have no information and no experience, is unknown, and that all values between 0 and 1 are equally probable. We end with the conclusion that the <em>à&nbsp;priori</em> probability of such an event is&nbsp;<span class="math inline">\(\dfrac{1}{2}\)</span>. It has been pointed out in <a href="#s7">§&nbsp;7</a> that this contradiction was latent, as soon as the Principle of Indifference was superimposed on the principle of unknown probabilities.</p>
+<p>The theorem’s conclusions, moreover, are a <em>reductio ad absurdum</em> of the reasoning upon which it is based. Who could suppose that the probability of a purely hypothetical event, of <span id="pg378" class="pagenum">378</span> whatever complexity, in favour of which no positive argument exists, the like of which has <em>never</em> been observed, and which has failed to occur on the one occasion on which the hypothetical conditions were fulfilled, is no less than&nbsp;<span class="math inline">\(\dfrac{1}{3}\)</span>? Or if we do suppose it, we are involved in contradictions,—for it is easy to imagine more than three <em>incompatible</em> events which satisfy these conditions.</p>
+<p><span id="s11" class="paranum"><strong>11.</strong></span> The theorem was first suggested by the problem of the urn which contains black and white balls in unknown proportions: <span class="math inline">\(m\)</span> white and <span class="math inline">\(n\)</span> black balls have been successively drawn and replaced; what is the probability that the next draw will yield a white ball? It is supposed that all compositions of the urn are equally probable, and the proof then proceeds precisely as in the case of the more general rule of succession. The rule of succession has been, sometimes, directly deduced from the case of the urn, by assimilating the occurrence of the event to the drawing of a white ball and its non-occurrence to the drawing of a black ball.</p>
+<p>On the hypothesis that all compositions of the urn are equally probable, an hypothesis to which in general there is nothing corresponding, and on the further hypothesis that the number of balls is infinite, this solution is correct.<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a> But the rule of succession does not apply, as it is easy to demonstrate, even to the case of balls drawn from an urn, if the number of balls is finite.<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a></p>
+<p><span id="s12" class="paranum"><strong>12.</strong></span> If the Rule of Succession is to be adopted by adherents of the Frequency Theory of Probability,<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a> it is necessary that they should make some modification in the preliminary reasoning on which it is based. By Dr.&nbsp;Venn, however, the rule has been <span id="pg379" class="pagenum">379</span> explicitly rejected on the ground that it does not accord with experience.<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a> But Professor Karl Pearson, who accepts it, has made the necessary restatement,<a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a> and it will be worth while to examine the reasoning when it is put in this form. Professor Pearson’s proof of the Rule of Succession is as follows:</p>
+<p>“I start, as most mathematical writers have done, with ‘the equal distribution of ignorance,’ or I assume the truth of Bayes’ Theorem. I hold this theorem not as rigidly demonstrated, but I think with Edgeworth<a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a> that the hypothesis of the equal distribution of ignorance is, within the limits of practical life, justified by our experience of statistical ratios, which <em>à&nbsp;priori</em> are unknown, <em>i.e.</em>&nbsp;such ratios do not tend to cluster markedly round any particular value. ‘Chances’ lie between <span class="math inline">\(0\)</span>&nbsp;and&nbsp;<span class="math inline">\(1\)</span>, but our experience does not indicate any tendency of actual chances to cluster round any particular value in this range. The ultimate basis of the theory of statistics is thus not mathematical but observational. Those who do not accept the hypothesis of the equal distribution of ignorance and its justification in observation are compelled to produce definite evidence of the clustering of chances, or to drop all application of past experience to the judgment of probable future statistical ratios….</p>
+<p>“Let the chance of a given event occurring be supposed to lie between <span class="math inline">\(x\)</span>&nbsp;and&nbsp;<span class="math inline">\(x + dx\)</span>, then if on <span class="math inline">\(n = p + q\)</span> trials an event has been observed to occur <span class="math inline">\(p\)</span>&nbsp;times and fail <span class="math inline">\(q\)</span>&nbsp;times, the probability that the true chance lies between <span class="math inline">\(x\)</span>&nbsp;and&nbsp;<span class="math inline">\(x + dx\)</span> is, on the equal distribution of our ignorance, <span class="math display">\[P_z = \frac{x^p (1-x)^q\, dx}{\int^1_0 x^p (1-x)^q\, dx}.\]</span></p>
+<p>“This is Bayes’ Theorem….<a href="#fn16" class="footnote-ref" id="fnref16" role="doc-noteref"><sup>16</sup></a></p>
+<p><span id="pg380" class="pagenum">380</span> “Now suppose that a second trial of <span class="math inline">\(m=r + s\)</span> instances be made, then the probability that the given event will occur <span class="math inline">\(r\)</span>&nbsp;times and fail&nbsp;<span class="math inline">\(s\)</span>, is on the <em>à&nbsp;priori</em> chance being between <span class="math inline">\(x\)</span>&nbsp;and&nbsp;<span class="math inline">\(x+dx\)</span> <span class="math display">\[= P_x\frac{\Gamma m}{\Gamma r\Gamma s}n^r(1-x)^s,\]</span> and accordingly the total chance&nbsp;<span class="math inline">\(C_r\)</span>, whatever <span class="math inline">\(x\)</span>&nbsp;may be of the event occurring <span class="math inline">\(r\)</span>&nbsp;times in the second series, is <span class="math display">\[C_r = \frac{\Gamma m}{\Gamma r\Gamma s}\,
+  \dfrac{\int_0^1 x^{p+r}(1-x)^{q+s}\, dx}
+        {\int_0^1 x^p(1-x)^{q}\, dx}.\]</span></p>
+<p>This is, with a slight correction, Laplace’s extension of Bayes’ Theorem.”<a href="#fn17" class="footnote-ref" id="fnref17" role="doc-noteref"><sup>17</sup></a></p>
+<p><span id="s13" class="paranum"><strong>13.</strong></span> This argument can be restated as follows. Of all the objects which satisfy&nbsp;<span class="math inline">\(\phi(x)\)</span>, let us suppose that a proportion&nbsp;<span class="math inline">\(p\)</span> also satisfy&nbsp;<span class="math inline">\(f(x)\)</span>. In this case <span class="math inline">\(p\)</span>&nbsp;measures the probability that any object, of which we know only that it is&nbsp;<span class="math inline">\(\phi\)</span>, is in fact also&nbsp;<span class="math inline">\(f\)</span>. Now if we do not know the value of&nbsp;<span class="math inline">\(p\)</span> and have no relevant information which bears upon it, we can assume <em>à&nbsp;priori</em> that all values of&nbsp;<span class="math inline">\(p\)</span> between <span class="math inline">\(0\)</span>&nbsp;and&nbsp;<span class="math inline">\(1\)</span> are equally likely. This assumption, which is termed the ‘equal distribution of ignorance,’ is justified by our experience of statistical ratios. Our experience, that is to say, leads us to suppose that of all the theories, which could be propounded, there are just as many which are always true as there are which are always false, just as many which are true once in fifty times as there are which are true once in three times, and so on. Professor Pearson challenges those who do not accept this assumption to produce definite evidence to the contrary.</p>
+<p>The challenge is easily met. It would not be difficult to produce <span class="math inline">\(10,000\)</span> positive theories which are always false corresponding to every one which is always true, and <span class="math inline">\(10,000\)</span> correlations of positive <span id="pg381" class="pagenum">381</span> qualities which hold less often than once in three times for every one we can name which holds more often than once in three times. And the converse is the case for negative theories and correlations between negative qualities; for corresponding to every positive theory which is true there is a negative theory which is false, and so on. Thus experience, if it shows anything, shows that there is a very marked clustering of statistical ratios in the neighbourhoods of zero and unity,—of those for positive theories and for correlations between positive qualities in the neighbourhood of zero, and of those for negative theories and for correlations between negative qualities in the neighbourhood of unity. Moreover, we are seldom in so complete a state of ignorance regarding the nature of the theory or correlation under investigation as not to know whether or not it is a positive theory or a correlation between positive qualities. In general, therefore, whenever our investigation is a practical one, experience, if it tells us anything, tells us not only that the statistical ratios cluster in the neighbourhood of zero and unity, but in which of these two neighbourhoods the ratio in this particular case is most likely <em>à&nbsp;priori</em> to be found. If we seek to discover what proportion of the population suffer from a certain disease, or have red hair, or are called Jones, it is preposterous to suppose that the proportion is as likely <em>à&nbsp;priori</em> to exceed as to fall short of (say) fifty per cent. As Professor Pearson applies this method to investigations where it is plain that the qualities involved are positive, he seems to maintain that experience shows that there are as many positive attributes which are shared by more than half of any population as there are which are shared by less than half.</p>
+<p>It is also worthwhile to point out that it is formally impossible that it should be true of all characters, simple and complex, that they are as likely to have any one frequency as any other. For let us take a character <span class="math inline">\(c\)</span> which is compound of two characters <span class="math inline">\(a\)</span>&nbsp;and&nbsp;<span class="math inline">\(b\)</span>, between which there is no association, and let us suppose that a has a frequency&nbsp;<span class="math inline">\(x\)</span> in the population in question and that <span class="math inline">\(b\)</span>&nbsp;has a frequency&nbsp;<span class="math inline">\(y\)</span>, so that, in the absence of association, the frequency&nbsp;<span class="math inline">\(z\)</span> of&nbsp;<span class="math inline">\(c\)</span> is equal to&nbsp;<span class="math inline">\(xy\)</span>. Then it is easy to show that, if all values of <span class="math inline">\(x\)</span>&nbsp;and&nbsp;<span class="math inline">\(y\)</span> between <span class="math inline">\(0\)</span>&nbsp;and&nbsp;<span class="math inline">\(1\)</span> are equally probable, all values of&nbsp;<span class="math inline">\(z\)</span> between <span class="math inline">\(0\)</span>&nbsp;and&nbsp;<span class="math inline">\(1\)</span> are <em>not</em> equally probable. For the value&nbsp;<span class="math inline">\(\dfrac{1}{2}\)</span> is more probable than any other, and the possible values of&nbsp;<span class="math inline">\(z\)</span> <span id="pg382" class="pagenum">382</span> become increasingly improbable as they differ more widely from&nbsp;<span class="math inline">\(\dfrac{1}{2}\)</span>.</p>
+<p>It may be added that the conclusions, which Professor Pearson himself derives from this method, provide a <em>reductio ad absurdum</em> of the arguments upon which they rest. He considers, for example, the following problem: A sample of&nbsp;<span class="math inline">\(100\)</span> of a population shows <span class="math inline">\(10\)</span>&nbsp;per cent affected with a certain disease. What percentage may be reasonably expected in a second sample of&nbsp;<span class="math inline">\(100\)</span>? By approximation he reaches the conclusion that the percentage of the character in the second sample is as likely to fall inside as outside the limits, <span class="math inline">\(7.85\)</span>&nbsp;and&nbsp;<span class="math inline">\(13.71\)</span>. Apart from the preceding criticisms of the reasoning upon which this depends, it does not seem reasonable upon general grounds that we should be able on so little evidence to reach so certain a conclusion. The argument does not require, for example, that we have any knowledge of the manner in which the samples are chosen, of the positive and negative analogies between the individuals, or indeed anything at all beyond what is given in the above statement. The method is, in fact, much too powerful. It invests any positive conclusion, which it is employed to <em>support</em>, with far too high a degree of probability. Indeed this is so foolish a theorem that to entertain it is discreditable.</p>
+<p><span id="s14" class="paranum"><strong>14.</strong></span> The Rule of Succession has played a very important part in the development of the theory of probability. It is true that it has been rejected by Boole<a href="#fn18" class="footnote-ref" id="fnref18" role="doc-noteref"><sup>18</sup></a> on the ground that the hypotheses on which it is based are arbitrary, by Venn<a href="#fn19" class="footnote-ref" id="fnref19" role="doc-noteref"><sup>19</sup></a> on the ground that it does not accord with experience, by Bertrand<a href="#fn20" class="footnote-ref" id="fnref20" role="doc-noteref"><sup>20</sup></a> because it is ridiculous, and doubtless by others also. But it has been very widely accepted,—by De&nbsp;Morgan,<a href="#fn21" class="footnote-ref" id="fnref21" role="doc-noteref"><sup>21</sup></a> by Jevons,<a href="#fn22" class="footnote-ref" id="fnref22" role="doc-noteref"><sup>22</sup></a> by Lotze,<a href="#fn23" class="footnote-ref" id="fnref23" role="doc-noteref"><sup>23</sup></a> by Czuber,<a href="#fn24" class="footnote-ref" id="fnref24" role="doc-noteref"><sup>24</sup></a> and by Professor Pearson,<a href="#fn25" class="footnote-ref" id="fnref25" role="doc-noteref"><sup>25</sup></a>—to name some representative writers of successive schools and periods. And, in any case, it <span id="pg383" class="pagenum">383</span> is of interest as being one of the most characteristic results of a way of thinking in probability introduced by Laplace, and never thoroughly discarded to this day. Even amongst those writers who have rejected or avoided it, this rejection has been due more to a distrust of the particular applications of which the law is susceptible than to fundamental objections against almost every step and every presumption upon which its proof depends.</p>
+<p>Some of these particular applications have certainly been surprising. The law, as is evident, provides a numerical measure of the probability of any simple induction, provided only that our ignorance of its conditions is sufficiently complete, and, although, when the number of cases dealt with is small, its results are incredible, there is, when the number dealt with is large, a certain plausibility in the results it gives. But even in these cases paradoxical conclusions are not far out of sight. When Laplace proves that, account being taken of the experience of the human race, the probability of the sun’s rising to-morrow is <span class="math inline">\(1,826,214\)</span> to&nbsp;<span class="math inline">\(1\)</span>, this large number may seem in a kind of way to represent our state of mind about the matter. But an ingenious German, Professor Bobek,<a href="#fn26" class="footnote-ref" id="fnref26" role="doc-noteref"><sup>26</sup></a> has pushed the argument a degree further, and proves by means of these same principles that the probability of the sun’s rising every day for the next <span class="math inline">\(4000\)</span> years, is not more, approximately, than two-thirds,—a result less dear to our natural prejudices.</p>
+
+
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>For the exact references see <a href="./bibliography.html">Bibliography</a>.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Leibniz’s actual expressions (in a letter to Bernoulli, December&nbsp;3, 1703) are as follows: Utilissima est aestimatio probabilitatum, quanquam in exemplis juridicis politicisque plerumque non tam subtili calculo opus est, quam accurata omnium circumstantiarum enumeratione. Cum empirice aestimamus probabilitates per experimenta successuum, quaeris an ea via tandem aestimatio perfecte obtineri possit. Idque a Te repertum scribis. Difficultas in eo mihi inesse videtur, quod contingentia seu quae infinitis pendent circumstantiis, per finita experimenta determinari non possunt; natura quidem suas habet consuetudines, natas ex reditu causarum, sed non nisi ὡς ἐπὶ τὸ πολύ. Novi morbi inundant subinde humanum genus, quodsi ergo de mortibus quotcunque experimenta feceris, non ideo naturae rerum limites posuisti, ut pro futuro variare non possit. Etsi autem empirice non posset haberi perfecta aestimatio, non ideo minus empirica aestimatio in praxi utilis et sufficiens foret.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>The relevant passages are on pp.&nbsp;224–227 of the <em>Ars Conjectandi</em>.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>For an account of the treatments of this topic both by Laplace and by Poisson, see Todhunter’s <em>History</em>, pp.&nbsp;554–557. Both of them also obtain a formula slightly different from that given above by a method analogous to the first part of the proof of Laplace’s Rule of Succession; <em>i.e.</em>&nbsp;by an application of the inverse principle of probability to the assumption that the probability of the probability’s lying within any interval is proportional to the length of the interval. This discrepancy has given rise to some discussion. See Todhunter, <em>loc.&nbsp;cit.</em>; De&nbsp;Morgan, <em>On a Question in the Theory of Probabilities</em>; Monro, <em>On the Inversion of Bernoulli’s Theorem in Probabilities</em>; and Czuber, <em>Entwicklung</em>, pp.&nbsp;83,&nbsp;84. But this is not the important distinction between the two mathematical methods by which this question has been approached, and this minor point, which is of historical interest mainly, I forbear to enter into.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p><em>Logic of Chance</em>, p&nbsp;190.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p><em>Essai philosophique</em>, p.&nbsp;16.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p><em>Cabinet Encyclopaedia</em>, p.&nbsp;87.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>For instance, it is not true even in the standard instance of balls drawn from an urn containing black and white in unknown proportions, unless the number of balls is infinite.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>The theorem is sometimes enunciated by contemporary writers in a much more guarded form, <em>e.g.</em>&nbsp;by Czuber, <em>Wahrscheinlichkeitsrechnung</em>, vol.&nbsp;i.&nbsp;p.&nbsp;197, and by Bachelier, <em>Calcul des probabilités</em>, p.&nbsp;487. Bachelier, instead of assuming that the <em>à&nbsp;priori</em> probabilities of all possible values of the probability of the event are equal, writes <span class="math inline">\(\hat\omega(y)dy\)</span> as the <em>à&nbsp;priori</em> probability that the probability is&nbsp;<span class="math inline">\(y\)</span>, so that after <span class="math inline">\(m\)</span>&nbsp;occurrences in <span class="math inline">\(m+n\)</span>&nbsp;trials the probability that the probability lies between <span class="math inline">\(y\)</span>&nbsp;and&nbsp;<span class="math inline">\(y+dy\)</span> is <span class="math inline">\(\dfrac{y^m(1-y)^n\hat\omega(y)dy}{\int y^m(1-y)^n\hat\omega(y)dy}\)</span>. If one has no idea of <span class="math inline">\(\hat\omega\)</span> <em>à&nbsp;priori</em>, he suggests that the simplest hypothesis is to put <span class="math inline">\(\hat\omega=1\)</span>, which leads, as above, to Laplace’s Law of Succession. He also proposes the hypothesis <span class="math inline">\(\hat\omega(y)=a+a_1y+a_2y^2+\ldots\)</span>, in which case the denominator is a series of Eulerian integrals. There is a discussion of the Law of Succession, and of the contradictions and paradoxes to which it leads, by E.&nbsp;T. Whittaker and others in Part&nbsp;VI. vol.&nbsp;viii.&nbsp;(1920) of the <em>Transactions of the Faculty of Actuaries in Scotland</em>.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>This second condition is often omitted (<em>e.g.</em>&nbsp;Bertrand, <em>Calcul des probabilités</em>, p.&nbsp;172).<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p>The correct solution for the case of a finite number of balls, on the hypothesis that each possible ratio is equally likely, is as follows: The probability of a black ball at a further trial, after black balls have been successively withdrawn and replaced <span class="math inline">\(p\)</span>&nbsp;times, is <span class="math inline">\(\dfrac{1}{n}\,\dfrac{s_{p+1}}{s_p}\)</span> where there are <span class="math inline">\(n\)</span>&nbsp;balls and <span class="math inline">\(s_r\)</span>&nbsp;represents the sum of the <span class="math inline">\(r\)</span>th&nbsp;powers of the first <span class="math inline">\(n\)</span>&nbsp;natural numbers. This reduces to <span class="math inline">\(\dfrac{p+1}{p+2}\)</span>—the solution usually given,—when <span class="math inline">\(n\)</span>&nbsp;is infinite. More generally, if <span class="math inline">\(p\)</span>&nbsp;black balls and <span class="math inline">\(q\)</span>&nbsp;white balls have been drawn and replaced, the chance that the next ball will be black is <span class="math display">\[\frac{1}{n}\,
+  \frac{ \sum^{r=n}_{r=0} r^{p+1}(n-r)^q}{\sum^{r=n}_{r=0} r^p (n-r)^q}.\]</span><a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p>See <a href="./ch08.html">Chapter&nbsp;VIII</a>.<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p><em>Logic of Chance</em>, p.&nbsp;197.<a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn14"><p>“On the Influence of Past Experience on Future Expectation,” <em>Phil.&nbsp;Mag.</em>&nbsp;1907, pp.&nbsp;365–378. The quotations given below are taken from this article.<a href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn15"><p>This reference is, no doubt, to Edgeworth’s “Philosophy of Chance” (<em>Mind</em>, 1884, p.&nbsp;230), when he wrote: “The assumption that any probability-constant about which we know nothing in particular is as likely to have one value as another is grounded upon the rough but solid experience that such constants do, as a matter of fact, as often have one value as another.” See also <a href="./ch07.html">Chapter&nbsp;VII</a>. <a href="./ch07.html#s6">§&nbsp;6</a>, above.<a href="#fnref15" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn16"><p>Professor Pearson’s use of this title for the above formula is not, I think, historically correct. Bayes’ Theorem is the Inverse Principle of Probability itself, and not this extension of it.<a href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn17"><p>The rest of the article is concerned with the determination of the probable error when Laplace’s Rule of Succession is used not simply to yield the probability of a single additional occurrence, but to predict the probable limits within which the frequency will lie in a considerable series of additional trials. Professor Pearson’s method applies more rigorous methods of approximation to the fundamental formulae given above than have been sometimes used. As my main purpose in this chapter is to dispute the general validity of the fundamental formulae, it is not worth while to consider these further developments here. If the validity of the fundamental formula were to be granted, Professor Pearson’s methods of approximation would, I think, be satisfactory.<a href="#fnref17" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn18"><p><em>Laws of Thought</em>, p.&nbsp;369.<a href="#fnref18" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn19"><p><em>Logic of Chance</em>, p.&nbsp;197.<a href="#fnref19" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn20"><p><em>Calcul des probabilités</em>, p.&nbsp;174.<a href="#fnref20" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn21"><p>Article in <em>Cabinet Encyclopaedia</em>, p.&nbsp;64.<a href="#fnref21" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn22"><p><em>Principles of Science</em>, p.&nbsp;297.<a href="#fnref22" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn23"><p><em>Logic</em>, pp.&nbsp;373,&nbsp;374; Lotze propounds a “simple deduction” “as convincing” to him “as the more obscure analysis, by which it is usually obtained.” The proof is among the worst ever conceived, and may be commended to those who seek instances of the profound credulity of even considerable thinkers.<a href="#fnref23" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn24"><p><em>Wahrscheinlichkeitsrechnung</em>, vol.&nbsp;i.&nbsp;p.&nbsp;199,—though much more guardedly and with more qualifications than in the form discussed above.<a href="#fnref24" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn25"><p><em>Loc.&nbsp;cit.</em><a href="#fnref25" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn26"><p><em>Lehrbuch der Wahrscheinlichkeitsrechnung</em>, p.&nbsp;208.<a href="#fnref26" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch29.html" class="pagination-link" aria-label="Chapter XXIX: The Use of *à priori* Probabilities for the Prediction of Statistical Frequency—the Theorems of Bernoulli, Poisson, and Tchebycheff">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Chapter XXIX: The Use of <em>à priori</em> Probabilities for the Prediction of Statistical Frequency—the Theorems of Bernoulli, Poisson, and Tchebycheff</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch31.html" class="pagination-link" aria-label="Chapter XXXI: The Inversion of Bernoulli’s Theorem">
+        <span class="nav-page-text">Chapter XXXI: The Inversion of Bernoulli’s Theorem</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

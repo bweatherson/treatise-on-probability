@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Chapter XXII: The Justification of these Methods – A Treatise on Probability</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch23.html" rel="next">
+<link href="./ch21.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script>
+  // Let \text{...} inside equations understand text-mode macros (~, \textit, etc.)
+  window.MathJax = {
+    loader: { load: ['[tex]/textmacros'] },
+    tex: { packages: { '[+]': ['textmacros'] } }
+  };
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch18.html">Part III: Induction and Analogy</a></li><li class="breadcrumb-item"><a href="./ch22.html">Chapter XXII: The Justification of these Methods</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">A Treatise on Probability</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About this edition</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I: Fundamental Ideas</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter I: The Meaning of Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter II: Probability in Relation to the Theory of Knowledge</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter III: The Measurement of Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter IV: The Principle of Indifference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter V: Other Methods of Determining Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VI: The Weight of Arguments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VII: Historical Retrospect</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VIII: The Frequency Theory of Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter IX: The Constructive Theory of Part I. Summarized</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II: Fundamental Theorems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter X: Introductory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XI: The Theory of Groups, with special reference to Logical Consistence, Inference, and Logical Priority</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XII: The Definitions and Axioms of Inference and Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIII: The Fundamental Theorems of Necessary Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIV: The Fundamental Theorems of Probable Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XV: Numerical Measurement and Approximation of Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVI: Observations on the Theorems of Chapter XIV. and their Developments, including Testimony</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVII: Some Problems in Inverse Probability, including Averages</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III: Induction and Analogy</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVIII: Introduction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIX: The Nature of Argument by Analogy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XX: The Value of Multiplication of Instances, or Pure Induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch21.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXI: The Nature of Inductive Argument Continued</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch22.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Chapter XXII: The Justification of these Methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch23.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIII: Some Historical Notes on Induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notes-part3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes on Part III</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV: Some Philosophical Applications of Probability</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch24.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIV: The Meanings of Objective Chance, and of Randomness</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch25.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXV: Some Problems arising out of the Discussion of Chance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch26.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVI: The Application of Probability to Conduct</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V: The Foundations of Statistical Inference</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch27.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVII: The Nature of Statistical Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch28.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVIII: The Law of Great Numbers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch29.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIX: The Use of <em>à priori</em> Probabilities for the Prediction of Statistical Frequency—the Theorems of Bernoulli, Poisson, and Tchebycheff</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch30.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXX: The Mathematical use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Laplace</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch31.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXI: The Inversion of Bernoulli’s Theorem</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch32.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXII: The Inductive use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Lexis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch33.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXIII: Outline of a Constructive Theory</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bibliography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bibliography</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./subject-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Index</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch18.html">Part III: Induction and Analogy</a></li><li class="breadcrumb-item"><a href="./ch22.html">Chapter XXII: The Justification of these Methods</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Chapter XXII: The Justification of these Methods</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><span id="pg251" class="pagenum">251</span> <span id="s1" class="paranum"><strong>1.</strong></span> <span class="smallcaps">The</span> general line of thought to be followed in this chapter may be indicated, briefly, at the outset.</p>
+<p>A system of facts or propositions, as we ordinarily conceive it, may comprise an indefinite number of members. But the ultimate constituents or indefinables of the system, which all the members of it are about, are less in number than these members themselves. Further, there are certain laws of necessary connection between the members, by which it is meant (I do not stop to consider whether <em>more</em> than this is meant) that the truth or falsity of every member can be inferred from a knowledge of the laws of necessary connection together with a knowledge of the truth or falsity of some (but not all) of the members.</p>
+<p>The ultimate constituents together with the laws of necessary connection make up what I shall term the <em>independent variety</em> of the system. The more numerous the ultimate constituents and the necessary laws, the greater is the system’s independent variety. It is not necessary for my present purpose, which is merely to bring before the reader’s mind the sort of conception which is in mine, that I should attempt a complete definition of what I mean by a system.</p>
+<p>Now it is characteristic of a system, as distinguished from a collection of heterogeneous and independent facts or propositions, that the number of its premisses, or, in other words, the amount of independent variety in it, should be less than the number of its members. But it is not an obviously essential characteristic of a system that its premisses or its independent variety should be actually finite. We must distinguish, therefore, between systems which may be termed finite and infinite respectively, the terms <em>finite</em> and <em>infinite</em> referring not to <span id="pg252" class="pagenum">252</span> the number of members in the system but to the amount of independent variety in it.</p>
+<p>The purpose of the discussion, which occupies the greater part of this chapter, is to maintain that, if the premisses of our argument permit us to assume that the facts or propositions, with which the argument is concerned, belong to a <em>finite</em> system, then probable knowledge can be validly obtained by means of an inductive argument. I now proceed to approach the question from a slightly different standpoint, the controlling idea, however, being that which is outlined above.</p>
+<p><span id="s2" class="paranum"><strong>2.</strong></span> What is our actual course of procedure in an inductive argument? We have before us, let us suppose, a set of <span class="math inline">\(n\)</span>&nbsp;instances which have <span class="math inline">\(r\)</span>&nbsp;known qualities, <span class="math inline">\(a_1a_2\ldots a_r\)</span> in common, these <span class="math inline">\(r\)</span>&nbsp;qualities constituting the known positive analogy. From these qualities three (say) are picked out, namely, <span class="math inline">\(a_1\)</span>,&nbsp;<span class="math inline">\(a_2\)</span>,&nbsp;<span class="math inline">\(a_3\)</span> and we inquire with what probability <em>all</em> objects having these three qualities have also certain other qualities which we have picked out, namely, <span class="math inline">\(a_{r-1}\)</span>,&nbsp;<span class="math inline">\(a_r\)</span>. We wish to determine, that is to say, whether the qualities <span class="math inline">\(a_{r-1}\)</span>,&nbsp;<span class="math inline">\(a_r\)</span> are <em>bound up</em> with the qualities <span class="math inline">\(a_1\)</span>,&nbsp;<span class="math inline">\(a_2\)</span>,&nbsp;<span class="math inline">\(a_3\)</span>. In thus approaching this question we seem to suppose that the qualities of an object are bound together in a limited number of <em>groups</em>, a sub-class of each group being an infallible symptom of the coexistence of certain other members of it also.</p>
+<p>Three possibilities are open, any of which would prove destructive to our generalisation. It may be the case (1)&nbsp;that <span class="math inline">\(a_{r-1}\)</span>&nbsp;or&nbsp;<span class="math inline">\(a_r\)</span> is independent of all the other qualities of the instances—they may not overlap, that is to say, with any other groups; or (2)&nbsp;that <span class="math inline">\(a_1a_2a_3\)</span>&nbsp;do not belong to the same groups as&nbsp;<span class="math inline">\(a_{r-1}a_r\)</span>; or (3)&nbsp;that <span class="math inline">\(a_1a_2a_3\)</span>, while they belong to the same group as&nbsp;<span class="math inline">\(a_{r-1}a_r\)</span>, are not sufficient to specify this group uniquely—they belong, that is to say, to other groups also which do not include <span class="math inline">\(a_{r-1}\)</span>&nbsp;and&nbsp;<span class="math inline">\(a_r\)</span>. The precautions we take are directed towards reducing the likelihood, so far as we can, of each of these possibilities. We distrust the generalisation if the terms typified by&nbsp;<span class="math inline">\(a_{r-1}a_r\)</span> are numerous and comprehensive, because this increases the likelihood that some at least of them fall under heading&nbsp;(1), and also because it increases the likelihood of&nbsp;(3). We trust it if the terms typified by&nbsp;<span class="math inline">\(a_1a_2a_3\)</span> are numerous and comprehensive, because this decreases the likelihood both of&nbsp;(2) and of&nbsp;(3). If <span id="pg253" class="pagenum">253</span> we find a new instance which agrees with the former instances in <span class="math inline">\(a_1a_2a_3a_{r-1}a_r\)</span> but not in&nbsp;<span class="math inline">\(a_4\)</span>, we welcome it, because this disposes of the possibility that it is&nbsp;<span class="math inline">\(a_4\)</span>, alone or in combination, that is bound up with&nbsp;<span class="math inline">\(a_{r-1}a_r\)</span>. We desire to increase our knowledge of the properties, lest there be some positive analogy which is escaping us, and when our knowledge is incomplete we multiply instances, which we do not know to increase the negative analogy for certain, in the hope that they may do so.</p>
+<p>If we sum up the various methods of Analogy, we find, I think, that they are all capable of arising out of an underlying assumption, that if we find two sets of qualities in coexistence there is a finite probability that they belong to the same group, and a finite probability also that the first set specifies this group uniquely. Starting from this assumption, the object of the methods is to increase the finite probability and make it large. Whether or not anything of this sort is explicitly present to our minds when we reason scientifically, it seems clear to me that we do act exactly as we should act, if this were the assumption from which we set out.</p>
+<p>In most cases, of course, the field is greatly simplified from the first by the use of our pre-existing knowledge. Of the properties before us we generally have good reason, derived from prior analogies, for supposing some to belong to the same group and others to belong to different groups. But this does not affect the theoretical problem confronting us.</p>
+<p><span id="s3" class="paranum"><strong>3.</strong></span> What kind of ground could justify us in assuming the existence of these finite probabilities which we seem to require? If we are to obtain them, not directly, but by means of argument, we must somehow base them upon a finite number of exhaustive alternatives.</p>
+<p>The following line of argument seems to me to represent, on the whole, the kind of assumption which is obscurely present to our minds. We suppose, I think, that the almost innumerable apparent properties of any given object all arise out of a finite number of generator properties, which we may call&nbsp;<span class="math inline">\(\phi_1\phi_2\phi_3\ldots\)</span>. Some arise out of <span class="math inline">\(\phi_1\)</span>&nbsp;alone, some out of&nbsp;<span class="math inline">\(\phi_1\)</span> in conjunction with&nbsp;<span class="math inline">\(\phi_2\)</span>, and so on. The properties which arise out of <span class="math inline">\(\phi_1\)</span>&nbsp;alone form one group; those which arise out of&nbsp;<span class="math inline">\(\phi_1\phi_2\)</span> in conjunction form another group, and so on. Since the number of generator properties is finite, the number of groups also is finite. If a set of apparent <span id="pg254" class="pagenum">254</span> properties arise (say) out of three generator properties&nbsp;<span class="math inline">\(\phi_1\phi_2\phi_3\)</span>, then this set of properties may he said to specify the group&nbsp;<span class="math inline">\(\phi_1\phi_2\phi_3\)</span>. Since the total number of apparent properties is assumed to be greater than that of the generator properties, and since the number of groups is finite, it follows that, if two sets of apparent properties are taken, there is, in the absence of evidence to the contrary, a finite probability that the second set will belong to the group specified by the first set.</p>
+<p>There is, however, the possibility of a plurality of generators. The first set of apparent properties may specify more than one group,—there is more than one group of generators, that is to say, which are competent to produce it; and some only of these groups may contain the second set of properties. Let us, for the moment, rule out this possibility.</p>
+<p>When we argue from an analogy, and the instances have two groups of characters in common, namely <span class="math inline">\(\phi\)</span>&nbsp;and&nbsp;<span class="math inline">\(f\)</span>, either <span class="math inline">\(f\)</span>&nbsp;belongs to the group&nbsp;<span class="math inline">\(\phi\)</span> or it arises out of generators partly distinct from those out of which <span class="math inline">\(\phi\)</span>&nbsp;arises. For the reason already explained there is a finite probability that <span class="math inline">\(f\)</span>&nbsp;and&nbsp;<span class="math inline">\(\phi\)</span> belong to the same group. If this is the case, <em>i.e.</em>&nbsp;if the generalisation&nbsp;<span class="math inline">\(g(\phi f)\)</span> is valid, then <span class="math inline">\(f\)</span>&nbsp;will certainly be true of all other cases in which <span class="math inline">\(\phi\)</span>&nbsp;is true; if this is not the case, then <span class="math inline">\(f\)</span>&nbsp;will not always be true when <span class="math inline">\(\phi\)</span>&nbsp;is true. We have, therefore, the preliminary conditions necessary for the application of pure induction. If <span class="math inline">\(x_r\)</span>,&nbsp;etc., are the instances,</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}c}
+&amp; \displaystyle g/h = p_0, \text{ where $p_0$ is finite}, \\
+&amp; \displaystyle x_r/gh = 1, \text{ etc.}, \\
+\text{and} &amp; \displaystyle x_r/x_1x_2\ldots x_{r-1}\bar{g}h = 1 - \epsilon, \text{ where $\epsilon$ is finite}.
+\end{array}\]</span></p>
+<p>And hence, by the argument of <a href="./ch20.html">Chapter&nbsp;XX</a>., the probability of a generalisation, based on such evidence as this, is capable, under suitable conditions, of tending towards certainty as a limit, when the number of instances is increased.</p>
+<p>If <span class="math inline">\(\phi\)</span>&nbsp;is complex and includes a number of characters which are not always found together, it must include a number of separate generator properties and specify a large group; hence the initial probability that <span class="math inline">\(f\)</span>&nbsp;belongs to this group is relatively large. If, on the other hand, <span class="math inline">\(f\)</span>&nbsp;is complex, there will be, for the same reasons <em>mutatis mutandis</em>, a relatively smaller initial probability than otherwise that <span class="math inline">\(f\)</span>&nbsp;belongs to any other given group.</p>
+<p><span id="pg255" class="pagenum">255</span> When the argument is mainly by analogy, we endeavour to obtain evidence which makes the initial probability&nbsp;<span class="math inline">\(p_0\)</span> relatively high; when the analogy is weak and the argument depends for its strength upon pure induction, <span class="math inline">\(p_0\)</span>&nbsp;is small and&nbsp;<span class="math inline">\(p_m\)</span>, which is based upon numerous instances, depends for its magnitude upon their number. But an argument from induction must always involve some element of analogy, and, on the other hand, few arguments from analogy can afford to ignore altogether the strengthening influence of pure induction.</p>
+<p><span id="s4" class="paranum"><strong>4.</strong></span> Let us consider the manner in which the methods of analogy increase the initial likelihood that two characters belong to the same group. The numerous characters of an object which are known to us may be represented by <span class="math inline">\(a_1a_2\ldots a_n\)</span>. We select two sets of these, <span class="math inline">\(a_r\)</span>&nbsp;and&nbsp;<span class="math inline">\(a_s\)</span>, and seek to determine whether <span class="math inline">\(a_s\)</span>&nbsp;always belongs to the group specified by&nbsp;<span class="math inline">\(a_r\)</span>. Our previous knowledge will enable us, in general, to rule out many of the object’s characters as being irrelevant to the groups specified by <span class="math inline">\(a_r\)</span>&nbsp;and&nbsp;<span class="math inline">\(a_s\)</span>, although this will not be possible in the most fundamental inquiries. We may also know that certain characters are always associated with <span class="math inline">\(a_r\)</span>&nbsp;or with&nbsp;<span class="math inline">\(a_s\)</span>. But there will be left a residuum of whose connection with <span class="math inline">\(a_r\)</span>&nbsp;or&nbsp;<span class="math inline">\(a_s\)</span> we are ignorant. These characters, whose relevance is in doubt, may be represented by <span class="math inline">\(a_{r+1}\ldots a_{s-1}\)</span>. If the analogy is perfect, these characters are eliminated altogether. Otherwise, the argument is weakened in proportion to the comprehensiveness of these doubtful characters. For it may be the case that some of <span class="math inline">\(a_{r+1}\ldots a_{s-1}\)</span> are necessary as well as&nbsp;<span class="math inline">\(a_r\)</span>, in order to specify all the generators which are required to produce&nbsp;<span class="math inline">\(a_s\)</span>.</p>
+<p><span id="s5" class="paranum"><strong>5.</strong></span> We may possibly be justified in neglecting certain of the characters <span class="math inline">\(a_{r+1}\ldots a_{s-1}\)</span> by <em>direct</em> judgments of irrelevance. There are certain properties of objects which we rule out from the beginning as wholly or largely independent and irrelevant to all, or to some, other properties. The principal judgments of this kind, and those alone about which we seem to feel much confidence, are concerned with absolute position in time and space, this class of judgments of irrelevance being summed up, I have suggested, in the Principle of the Uniformity of Nature. We judge that <em>mere</em> position in time and space cannot possibly affect, as a determining cause, any other characters; and this belief appears so strong and certain, although it is hard to see <span id="pg256" class="pagenum">256</span> how it can be based on experience, that the judgment by which we arrive at it seems perhaps to be direct. A further type of instance in which some philosophers seem to have trusted direct judgments of relevance in these matters arises out of the relation between mind and matter. They have believed that no mental event can possibly be a <em>necessary</em> condition for the occurrence of a material event.</p>
+<p>The Principle of the Uniformity of Nature, as I interpret it, supplies the answer, if it is correct, to the criticism that the instances, on which generalisations are based, are all alike in being past, and that any generalisation, which is applicable to the future, must be based, for this reason, upon imperfect analogy. We judge directly that the resemblance between instances, which consists in their being past, is in itself irrelevant, and does not supply a valid ground for impugning a generalisation.</p>
+<p>But these judgments of irrelevance are not free from difficulty, and we must be suspicious of using them. When I say that position is irrelevant, I do not mean to deny that a generalisation, the premiss of which specifies position, may be true, and that the same generalisation without this limitation might be false. But this is because the generalisation is incompletely stated; it happens that objects so specified have the required characters, and hence their position supplies a sufficient criterion. Position may be relevant as a sufficient condition but never as a <em>necessary</em> condition, and the inclusion of it can only affect the truth of a generalisation when we have left out some other essential condition. A generalisation which is true of one instance must be true of another which <em>only</em> differs from the former by reason of its position in time or space.</p>
+<p><span id="s6" class="paranum"><strong>6.</strong></span> Excluding, therefore, the possibility of a plurality of generators, we can justify the method of perfect analogy, and other inductive methods in so far as they can be made to approximate to this, by means of the assumption that the objects in the field, over which our generalisations extend, do not have an infinite number of independent qualities; that, in other words, their characteristics, however numerous, cohere together in groups of invariable connection, which are finite in number. This does not limit the number of entities which are only <em>numerically</em> distinct. In the language used at the beginning of this chapter, the use of inductive methods can be <span id="pg257" class="pagenum">257</span> justified if they are applied to what we have reason to suppose a finite system.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p><span id="s7" class="paranum"><strong>7.</strong></span> Let us now take account of a possible plurality of generators. I mean by this the possibility that a given character can arise in more than one way, can belong to more than one distinct group, and can arise out of more than one generator. <span class="math inline">\(\phi\)</span>&nbsp;might, for instance, be sometimes due to a generator&nbsp;<span class="math inline">\(\alpha_1\)</span>, and <span class="math inline">\(\alpha_1\)</span>&nbsp;might invariably produce&nbsp;<span class="math inline">\(f\)</span>. But we could not generalise from <span class="math inline">\(\phi\)</span>&nbsp;to&nbsp;<span class="math inline">\(f\)</span>, if <span class="math inline">\(\phi\)</span>&nbsp;might be due in other cases to a different generator&nbsp;<span class="math inline">\(\alpha_2\)</span> which would <em>not</em> be competent to produce&nbsp;<span class="math inline">\(f\)</span>.</p>
+<p>If we were dealing with inductive correlation, where we do not claim universality for our conclusions, it would be sufficient for us to assume that the number of distinct generators, to which a given property&nbsp;<span class="math inline">\(\phi\)</span> can be due, is always finite. To obtain validity for universal generalisations it seems necessary to make the more comprehensive and less plausible assumption that a finite probability always exists that there is <em>not</em>, in any given case, a plurality of causes. With this assumption we have a valid argument from pure induction on the same lines, nearly, as before.</p>
+<p><span id="s8" class="paranum"><strong>8.</strong></span> We have thus two distinct difficulties to deal with, and we require for the solution of each a separate assumption. The point may be illustrated by an example in which only one of the difficulties is present. There are few arguments from analogy of which we are better assured than the existence of other people. We feel indeed so well assured of their existence that it has been thought sometimes that our knowledge of them must be in some way direct. But analogy does not seem to me unequal to the proof. We have numerous experiences in our own person of acts which are associated with states of consciousness, and we infer that similar acts in others are likely to be associated with similar states of consciousness. But this argument from analogy is superior in one respect to nearly all other empirical arguments, and this superiority may possibly explain the great confidence which we feel in it. We do seem in this case to have direct knowledge, such as we have in no other case, that our states of consciousness are, sometimes at least, causally connected with some of our acts. We do not, as in other cases, <span id="pg258" class="pagenum">258</span> merely observe invariable sequence or coexistence between consciousness and act; and we do believe it to be vastly improbable in the case of some at least of our own physical acts that they could have occurred without a mental act to support them. Thus, we seem to have a special assurance of a kind not usually available for believing that there is <em>sometimes</em> a necessary connection between the conclusion and the condition of the generalisation; we doubt it only from the possibility of a plurality of causes.</p>
+<p>The objection to this argument on the ground that the analogy is always imperfect, in that all the observed connections of consciousness and act are alike in being <em>mine</em>, seems to me to be invalid on the same ground as that on which I have put on one side objections to future generalisations, which are based on the fact that the instances which support them are all alike in being <em>past</em>. If direct judgments of irrelevance are ever permissible, there seems some ground for admitting one here.</p>
+<p><span id="s9" class="paranum"><strong>9.</strong></span> As a logical foundation for Analogy, therefore, we seem to need some such assumption as that the amount of variety in the universe is limited in such a way that there is no one object so complex that its qualities fall into an infinite number of independent groups (<em>i.e.</em>&nbsp;groups which might exist independently as well as in conjunction); or rather that none of the objects about which we generalise are as complex as this; or at least that, though some objects may be infinitely complex, we sometimes have a finite probability that an object about which we seek to generalise is not infinitely complex.</p>
+<p>To meet a possible plurality of causes some further assumption is necessary. If we were content with Inductive Correlations and sought to prove merely that there was a probability in favour of <em>any</em> instance of the generalisation in question, without inquiring whether there was a probability in favour of <em>every</em> instance, it would be sufficient to suppose that, while there may be more than one sufficient cause of a character, there is not an infinite number of distinct causes competent to produce it. And this involves no new assumption; for if the aggregate variety of the system is finite, the possible plurality of causes must also be finite. If, however, our generalisation is to be universal, so that it breaks down if there is a single exception to it, we must obtain, by some means or other, a finite probability that the set of characters, <span id="pg259" class="pagenum">259</span> which condition the generalisation, are <em>not</em> the possible effect of more than one distinct set of fundamental properties. I do not know upon what ground we could establish a finite probability to this effect. The necessity for this seemingly arbitrary hypothesis strongly suggests that our conclusions should be in the form of inductive correlations, rather than of universal generalisations. Perhaps our generalisations should always run: ‘It is probable that any given&nbsp;<span class="math inline">\(\phi\)</span> is&nbsp;<span class="math inline">\(f\)</span>,’ rather than, ‘It is probable that all&nbsp;<span class="math inline">\(\phi\)</span> are&nbsp;<span class="math inline">\(f\)</span>.’ Certainly, what we commonly seem to hold with conviction is the belief that the sun will rise <em>to-morrow</em>, rather than the belief that the sun will <em>always</em> rise so long as the conditions explicitly known to us are fulfilled. This will be matter for further discussion in Part&nbsp;V., when Inductive Correlation is specifically dealt with.</p>
+<p><span id="s10" class="paranum"><strong>10.</strong></span> There is a vagueness, it may be noticed, in the number of instances, which would be required on the above assumptions to establish a given numerical degree of probability, which corresponds to the vagueness in the degree of probability which we do actually attach to inductive conclusions. We assume that the necessary number of instances is finite, but we do not know what the number is. We know that the probability of a well-established induction is great, but, when we are asked to name its degree, we cannot. Common sense tells us that some inductive arguments are stronger than others, and that some are very strong. But how much stronger or how strong we cannot express. The probability of an induction is only numerically definite when we are able to make definite assumptions about the number of independent equiprobable influences at work. Otherwise, it is non-numerical, though bearing relations of greater and less to numerical probabilities according to the approximate limits within which our assumption as to the possible number of these causes lies.</p>
+<p><span id="s11" class="paranum"><strong>11.</strong></span> Up to this point I have supposed, for the sake of simplicity, that it is necessary to make our assumptions as to the limitation of independent variety in an absolute form, to assume, that is to say, the finiteness of the system, to which the argument is applied, <em>for certain</em>. But we need not in fact go so far as this.</p>
+<p>If our conclusion is&nbsp;<span class="math inline">\(C\)</span> and our empirical evidence is&nbsp;<span class="math inline">\(E\)</span>, then, in order to justify inductive methods, our premisses must include, in addition to&nbsp;<span class="math inline">\(E\)</span>, a general hypothesis&nbsp;<span class="math inline">\(H\)</span> such that&nbsp;<span class="math inline">\(C/H\)</span>, the <span id="pg260" class="pagenum">260</span> <em>à&nbsp;priori</em> probability of our conclusion, has a finite value. The effect of&nbsp;<span class="math inline">\(E\)</span> is to increase the probability of&nbsp;<span class="math inline">\(C\)</span> above its initial <em>à&nbsp;priori</em> value, <span class="math inline">\(C/HE\)</span>&nbsp;being greater than&nbsp;<span class="math inline">\(C/H\)</span>. But the method of strengthening&nbsp;<span class="math inline">\(C/H\)</span> by the addition of evidence&nbsp;<span class="math inline">\(E\)</span> is valid quite apart from the particular content of&nbsp;<span class="math inline">\(H\)</span>. If, therefore, we have another general hypothesis&nbsp;<span class="math inline">\(H'\)</span> and other evidence&nbsp;<span class="math inline">\(E'\)</span>, such that <span class="math inline">\(H/H'\)</span> has a finite value, we can, without being guilty of a circular argument, use evidence&nbsp;<span class="math inline">\(E'\)</span> by the same method as before to strengthen the probability&nbsp;<span class="math inline">\(H/H'\)</span>. If we call&nbsp;<span class="math inline">\(H\)</span>, namely, the absolute assertion of the finiteness of the system under consideration, the <em>inductive hypothesis</em>, and the process of strengthening&nbsp;<span class="math inline">\(C/H\)</span> by the addition&nbsp;<span class="math inline">\(E\)</span> the <em>inductive method</em>, it is not circular to use the inductive method to strengthen the inductive hypothesis itself, relative to some more primitive and less far-reaching assumption. If, therefore, we have any reason&nbsp;(<span class="math inline">\(H'\)</span>) for attributing <em>à&nbsp;priori</em> a finite probability to the Inductive Hypothesis&nbsp;(<span class="math inline">\(H\)</span>), then the actual conformity of experience <em>à&nbsp;posteriori</em> with expectations based on the assumption of&nbsp;<span class="math inline">\(H\)</span> can be utilised by the inductive method to attribute an enhanced value to the probability of&nbsp;<span class="math inline">\(H\)</span>. To this extent, therefore, we can support the Inductive Hypothesis by experience. In dealing with any particular question we can take the Inductive Hypothesis, not at its <em>à&nbsp;priori</em> value, but at the value to which experience in general has raised it. What we require <em>à&nbsp;priori</em>, therefore, is not the certainty of the Inductive Hypothesis, but a finite probability in its favour.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p>Our assumption, in its most limited form, then, amounts to this, that we have a finite <em>à&nbsp;priori</em> probability in favour of the Inductive Hypothesis as to there being some limitation of independent variety (to express shortly what I have already explained in detail) in the objects of our generalisation. Our experience might have been such as to diminish this probability <em>à&nbsp;posteriori</em>. It has, in fact, been such as to increase it. It is because there has been so much repetition and uniformity in our experience that we place great confidence in it. To this extent the popular opinion that Induction depends upon experience for its validity is justified and does not involve a circular argument.</p>
+<p><span id="pg261" class="pagenum">261</span> <span id="s12" class="paranum"><strong>12.</strong></span> I think that this assumption is adequate to its purpose and would justify our ordinary methods of procedure in inductive argument. It was suggested in the previous chapter that our theory of Analogy ought to be as applicable to mathematical as to material generalisations, if it is to justify common sense. The above assumptions of the limitation of independent variety sufficiently satisfy this condition. There is nothing in these assumptions which gives them a peculiar reference to material objects. We believe, in fact, that all the properties of numbers can be derived from a <em>limited</em> number of laws, and that the same set of laws governs all numbers. To apply empirical methods to such things as numbers renders it necessary, it is true, to make an assumption about the nature of numbers. But it is the same kind of assumption as we have to make about material objects, and has just about as much, or as little, plausibility. There is no new difficulty.</p>
+<p>The assumption, also, that the system of Nature is finite is in accordance with the analysis of the underlying assumption of scientists, given at the close of the previous chapter. The hypothesis of atomic uniformity, as I have called it, while not formally equivalent to the hypothesis of the limitation of independent variety, amounts to very much the same thing. If the fundamental laws of connection changed altogether with variations, for instance, in the shape or size of bodies, or if the laws governing the behaviour of a complex had no relation whatever to the laws governing the behaviour of its parts when belonging to other complexes, there could hardly be a limitation of independent variety in the sense in which this has been defined. And, on the other hand, a limitation of independent variety seems necessarily to carry with it some degree of atomic uniformity. The underlying conception as to the character of the System of Nature is in each case the same.</p>
+<p><span id="s13" class="paranum"><strong>13.</strong></span> We have now reached the last and most difficult stage of the discussion. The logical part of our inquiry is complete, and it has left us, as it is its business to leave us, with a question of epistemology. Such is the premiss or assumption which our logical processes need to work upon. What right have we to make it? It is no sufficient answer in philosophy to plead that the assumption is after all a very little one.</p>
+<p>I do not believe that any conclusive or perfectly satisfactory <span id="pg262" class="pagenum">262</span> answer to this question can be given, so long as our knowledge of the subject of epistemology is in so disordered and undeveloped a condition as it is in at present. No proper answer has yet been given to the inquiry—of what sorts of things are we capable of direct knowledge? The logician, therefore, is in a weak position, when he leaves his own subject and attempts to solve a particular instance of this general problem. He needs guidance as to what <em>kind</em> of reason we could have for such an assumption as the use of inductive argument appears to require.</p>
+<p>On the one hand, the assumption may be absolutely <em>à&nbsp;priori</em> in the sense that it would be equally applicable to all possible objects. On the other hand, it may be seen to be applicable to some classes of objects only. In this Case it can only arise out of some degree of particular knowledge as to the nature of the objects in question, and is to this extent dependent on experience. But if it is experience which in this sense enables us to know the assumption as true of certain amongst the objects of experience, it must enable us to know it in some manner which we may term direct and not as the result of an inference.</p>
+<p>Now an assumption, that <em>all</em> systems of fact are finite (in the sense in which I have defined this term), cannot, it seems perfectly plain, be regarded as having absolute, universal validity in the sense that such an assumption is self-evidently applicable to every kind of object and to all possible experiences. It is not, therefore, in quite the same position as a self-evident <em>logical</em> axiom, and does not appeal to the mind in the same way. The most which can be maintained is that this assumption is true of <em>some</em> systems of fact, and, further, that there are some objects about which, as soon as we understand their nature, the mind is able to apprehend directly that the assumption in question <em>is</em> true.</p>
+<p>In <a href="./ch02.html">Chapter&nbsp;II</a>. <a href="./ch02.html#s7">§&nbsp;7</a>, I wrote: “By some mental process of which it is difficult to give an account, we are able to pass from direct acquaintance with things to a knowledge of propositions about the things of which we have sensations or understand the meaning.” Knowledge, so obtained, I termed direct knowledge. From a sensation of yellow and from an understanding of the meaning of ‘yellow’ and of ‘colour,’ we could, I suggested, have direct knowledge of the fact or proposition ‘yellow is a colour;’ we might also know that colour cannot exist without extension, or that two colours cannot be perceived at the same <span id="pg263" class="pagenum">263</span> time in the same place. Other philosophers might use terms differently and express themselves otherwise; but the substance of what I was there trying to say is not very disputable. But when we come to the question as to what kinds of propositions we can come to know in this manner, we enter upon an unexplored field where no certain opinion is discoverable.</p>
+<p>In the case of logical terms, it seems to be generally agreed that if we understand their meaning we can know directly propositions about them which go far beyond a mere expression of this meaning;—propositions of the kind which some philosophers have termed <em>synthetic</em>. In the case of non-logical or empirical entities, it seems sometimes to be assumed that our direct knowledge must be confined to what may be regarded as an expression or description of the meaning or sensation apprehended by us. If this view is correct the Inductive Hypothesis is not the kind of thing about which we can have direct knowledge as a result of our acquaintance with objects.</p>
+<p>I suggest, however, that this view is incorrect, and that we are capable of direct knowledge about empirical entities which goes beyond a mere expression of our understanding or sensation of them. It may be useful to give the reader two examples, more familiar than the Inductive Hypothesis, where, as it appears to me, such knowledge is commonly assumed. The first is that of the causal irrelevance of mere position in time and space, commonly called the Uniformity of Nature. We do believe, and yet have no adequate inductive reason whatever for believing, that mere position in time and space cannot make any difference. This belief arises directly, I think, out of our acquaintance with the objects of experience and our understanding of the concepts of ‘time’ and ‘space.’ The second is that of the Law of Causation. We believe that every object in time has a ‘necessary’ connection<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> with some set of objects at a previous time. This belief also, I think, arises in the same way. It is to be noticed that neither of these beliefs clearly arises, in spite of the directness which may be claimed for them, out of any one single experience. In a way analogous to these, the validity of assuming the Inductive Hypothesis, as applied to a particular class of objects, appears to me to be justified.</p>
+<p>Our justification for using inductive methods in an argument <span id="pg264" class="pagenum">264</span> about numbers arises out of our perceiving directly, when we understand the meaning of a number, that they are of the required character.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> And when we perceive the nature of our phenomenal experiences, we have a direct assurance that in their case also the assumption is legitimate. We are capable, that is to say, of direct synthetic knowledge about the nature of the objects of our experience. On the other hand, there may be some kinds of objects, about which we have no such assurance and to which inductive methods are not reasonably applicable. It may be the case that some metaphysical questions are of this character and that those philosophers have been right who have refused to apply empirical methods to them.</p>
+<p><span id="s14" class="paranum"><strong>14.</strong></span> I do not pretend that I have given any perfectly adequate reason for accepting the theory I have expounded, or any such theory. The Inductive Hypothesis stands in a peculiar position in that it seems to be neither a self-evident logical axiom nor an object of direct acquaintance; and yet it is just as difficult, as though the inductive hypothesis were either of these, to remove from the organon of thought the inductive method which can only be based on it or on something like it.</p>
+<p>As long as the theory of knowledge is so imperfectly understood as now, and leaves us so uncertain about the grounds of many of our firmest convictions, it would be absurd to confess to a special scepticism about this one. I do not think that the foregoing argument has disclosed a reason for such scepticism. We need not lay aside the belief that this conviction gets its invincible certainty from some valid principle darkly present to our minds, even though it still eludes the peering eyes of philosophy.</p>
+
+
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>Mr.&nbsp;C.&nbsp;D. Broad, in two articles “On the Relation between Induction and Probability” (<em>Mind</em>, 1918 and&nbsp;1920), has been following a similar line of thought.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>I have implicitly assumed in the above argument that if <span class="math inline">\(H'\)</span>&nbsp;supports&nbsp;<span class="math inline">\(H\)</span>, it strengthens an argument which <span class="math inline">\(H\)</span> would strengthen. This is not <em>necessarily</em> the case for the reasons given on pp.&nbsp;<a href="./ch05.html#ref-68">68</a>&nbsp;and&nbsp;<a href="./ch14.html#ref-147">147</a>. In these passages the necessary conditions for the above are elucidated. I am, therefore, assuming that in the case now in question these conditions actually are fulfilled.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>I do not propose to define the meaning of this.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Since numbers are logical entities, it may be thought less unorthodox to make such an assumption in their case.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch21.html" class="pagination-link" aria-label="Chapter XXI: The Nature of Inductive Argument Continued">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Chapter XXI: The Nature of Inductive Argument Continued</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch23.html" class="pagination-link" aria-label="Chapter XXIII: Some Historical Notes on Induction">
+        <span class="nav-page-text">Chapter XXIII: Some Historical Notes on Induction</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

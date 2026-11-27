@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Chapter XIV: The Fundamental Theorems of Probable Inference – A Treatise on Probability</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch15.html" rel="next">
+<link href="./ch13.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script>
+  // Let \text{...} inside equations understand text-mode macros (~, \textit, etc.)
+  window.MathJax = {
+    loader: { load: ['[tex]/textmacros'] },
+    tex: { packages: { '[+]': ['textmacros'] } }
+  };
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch10.html">Part II: Fundamental Theorems</a></li><li class="breadcrumb-item"><a href="./ch14.html">Chapter XIV: The Fundamental Theorems of Probable Inference</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">A Treatise on Probability</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About this edition</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I: Fundamental Ideas</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter I: The Meaning of Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter II: Probability in Relation to the Theory of Knowledge</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter III: The Measurement of Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter IV: The Principle of Indifference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter V: Other Methods of Determining Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VI: The Weight of Arguments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VII: Historical Retrospect</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VIII: The Frequency Theory of Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter IX: The Constructive Theory of Part I. Summarized</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II: Fundamental Theorems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter X: Introductory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XI: The Theory of Groups, with special reference to Logical Consistence, Inference, and Logical Priority</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XII: The Definitions and Axioms of Inference and Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIII: The Fundamental Theorems of Necessary Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Chapter XIV: The Fundamental Theorems of Probable Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XV: Numerical Measurement and Approximation of Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVI: Observations on the Theorems of Chapter XIV. and their Developments, including Testimony</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVII: Some Problems in Inverse Probability, including Averages</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III: Induction and Analogy</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVIII: Introduction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIX: The Nature of Argument by Analogy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XX: The Value of Multiplication of Instances, or Pure Induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch21.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXI: The Nature of Inductive Argument Continued</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch22.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXII: The Justification of these Methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch23.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIII: Some Historical Notes on Induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notes-part3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes on Part III</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV: Some Philosophical Applications of Probability</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch24.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIV: The Meanings of Objective Chance, and of Randomness</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch25.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXV: Some Problems arising out of the Discussion of Chance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch26.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVI: The Application of Probability to Conduct</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V: The Foundations of Statistical Inference</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch27.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVII: The Nature of Statistical Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch28.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVIII: The Law of Great Numbers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch29.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIX: The Use of <em>à priori</em> Probabilities for the Prediction of Statistical Frequency—the Theorems of Bernoulli, Poisson, and Tchebycheff</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch30.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXX: The Mathematical use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Laplace</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch31.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXI: The Inversion of Bernoulli’s Theorem</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch32.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXII: The Inductive use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Lexis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch33.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXIII: Outline of a Constructive Theory</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bibliography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bibliography</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./subject-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Index</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul class="collapse">
+  <li><a href="#appendix-on-symbolic-treatments-of-probability" id="toc-appendix-on-symbolic-treatments-of-probability" class="nav-link active" data-scroll-target="#appendix-on-symbolic-treatments-of-probability">Appendix: On Symbolic Treatments of Probability</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch10.html">Part II: Fundamental Theorems</a></li><li class="breadcrumb-item"><a href="./ch14.html">Chapter XIV: The Fundamental Theorems of Probable Inference</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Chapter XIV: The Fundamental Theorems of Probable Inference</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><span id="pg144" class="pagenum">144</span> <span id="s1" class="paranum"><strong>1.</strong></span> <span class="smallcaps">I shall</span> give proofs in this chapter of most of the fundamental theorems of Probability, with very little comment. The bearing of some of them will be discussed more fully in <a href="./ch16.html">Chapter&nbsp;XVI</a>.</p>
+<p><span id="s2" class="paranum"><strong>2.</strong></span> <em>The Addition Theorems</em>:</p>
+<p>(24) <span class="math inline">\((a + b)/h = a/h + b/h - ab/h\)</span>.</p>
+<p>In&nbsp;IX. write <span class="math inline">\((a + b)\)</span> for&nbsp;<span class="math inline">\(a\)</span>, and <span class="math inline">\(\bar{a}b\)</span> for&nbsp;<span class="math inline">\(b\)</span>.</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}c@{\qquad}l}
+\text{Then} &amp; \displaystyle (a + b) \bar{a}b/h + (a + b) \overline{\bar{a}b}/h = (a + b)/h, &amp;  \\
+\text{whence} &amp; \displaystyle \bar{a}b/h + (a + b)(a + \bar{b})/h = (a + b)/h &amp; \text{by~(iii.),} \\
+&amp; \displaystyle \bar{a}/bh \cdot  b/h + a/h = (a + b)/h &amp; \text{by (iii.)\ and~IX.}
+\end{array}\]</span></p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}r@{}l}
+\text{That is to say,} &amp; \displaystyle (a + b)/h &amp; \displaystyle{}= a/h + (1 - a/bh) \cdot  b/h, \\
+&amp;  &amp; \displaystyle{}= a/h + b/h - ab/h.
+\end{array}\]</span></p>
+<p>In accordance with the principles of <a href="./ch12.html">Chapter&nbsp;XII</a>. <a href="./ch12.html#s6">§&nbsp;6</a>, this should be written, strictly, in the form <span class="math inline">\(a/h + (b/h - ab/h)\)</span>, or in the form <span class="math inline">\(b/h + (a/h - ab/h)\)</span>. The argument is valid, since the probability <span class="math inline">\((b/h - ab/h)\)</span> is equal to <span class="math inline">\(\bar{a}b/h\)</span>, as appears from the preceding proof, and, therefore, exists. This important theorem gives the probability of ‘<span class="math inline">\(a\)</span>&nbsp;or&nbsp;<span class="math inline">\(b\)</span>’ relative to a given hypothesis in terms of the probabilities of ‘<span class="math inline">\(a\)</span>,’&nbsp;‘<span class="math inline">\(b\)</span>,’ and ‘<span class="math inline">\(a\)</span>&nbsp;and&nbsp;<span class="math inline">\(b\)</span>’ relative to the same hypothesis.</p>
+<p>(24.1) If <span class="math inline">\(ab/h = 0\)</span>, <em>i.e.</em>&nbsp;if <span class="math inline">\(a\)</span>&nbsp;and&nbsp;<span class="math inline">\(b\)</span> are exclusive alternatives relative to the hypothesis, then <span class="math display">\[(a + b)/h = a/h + b/h.\]</span> This is the ordinary rule for the addition of the probabilities of exclusive alternatives.</p>
+<p>(24.2) <span class="math inline">\(ab/h + \bar{a}b/h = b/h\)</span>,</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}r@{}l@{\qquad}l}
+\text{since} &amp;  &amp; \displaystyle{}ab + \bar{a}b \equiv b &amp; \text{by (iii.),} \\
+\text{and} &amp;  &amp; \displaystyle{}a\bar{a}b/h = 0 &amp; \text{by (19)~and~(8).}
+\end{array}\]</span></p>
+<p>(24.3) <span class="math inline">\((a + b)/h = a/h + b\bar{a}/h\)</span>. This follows from (24)&nbsp;and&nbsp;(24.2).</p>
+<p><span id="pg145" class="pagenum">145</span> <span class="math display">\[\begin{array}{l@{\qquad}r@{}l}
+\text{(24.4)} &amp; \displaystyle (a + b + c)/h &amp; \displaystyle{}= (a + b)/h + c/h - (ac + bc)/h \\
+&amp;  &amp; \displaystyle{}= a/h + b/h + c/h \\
+&amp;  &amp; \displaystyle{}\qquad - ab/h - bc/h - ca/h + abc/h.
+\end{array}\]</span></p>
+<p>(24.5) And in general <span class="math display">\[\begin{multline*}
+(p_1 + p_2 + \ldots + p_n)/h
+  = \sum p_r/h - \sum p_s p_t/h
+  + \sum p_rp_sp_t/h \ldots \\
+  + (-1)^n - 1 p_1p_2 \ldots p_n/h.
+\end{multline*}\]</span></p>
+<p>(24.6) If <span class="math inline">\(p_s p_t/h = 0\)</span> for all pairs of values of <span class="math inline">\(s\)</span>&nbsp;and&nbsp;<span class="math inline">\(t\)</span>, it follows by repeated application of&nbsp;X. that <span class="math display">\[(p_1 + p_2 + \ldots + p_n)/h = \sum_1^np_r/h.\]</span></p>
+<p>(24.7) If <span class="math inline">\(p_s p_t/h = 0\)</span>, etc., and <span class="math inline">\((p_1 + p_2 + \ldots + p_n)/h = 1\)</span>, <em>i.e.</em>&nbsp;if <span class="math inline">\(p_1p_2 \ldots p_n\)</span> form, relatively to&nbsp;<span class="math inline">\(h\)</span>, a set of exclusive and exhaustive alternatives, then <span class="math display">\[\sum_1^n p_r/h = 1.\]</span></p>
+<p>(25) If <span class="math inline">\(p_1p_2 \ldots p_n\)</span> form, relative to&nbsp;<span class="math inline">\(h\)</span>, a set of exclusive and exhaustive alternatives, <span class="math display">\[a/h = \sum_1^n p_r a/h.\]</span> Since <span class="math inline">\((p_1 + p_2 + \ldots + p_n)/h = 1\)</span> by hypothesis, <span class="math display">\[\therefore (p_1 + p_2 + \ldots + p_n)/ah = 1\quad
+  \text{ by~(9) if $ah$ is not inconsistent;}\]</span> and since <span class="math inline">\(p_s p_t/h = 0\)</span> by hypothesis, <span class="math display">\[\therefore p_s p_t/ah = 0\quad
+  \text{by~(9), if $ah$ is not inconsistent.}\]</span></p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}r@{}l@{\qquad}l}
+\text{Hence} &amp; \displaystyle \sum_1^n p_r/ah &amp; \displaystyle{}= (p_1 + p_2 + \ldots + p_n)/ah &amp; \text{by~(24.6)} \\
+&amp;  &amp; \displaystyle{}=1 &amp;  \\
+\text{Also} &amp; \displaystyle p_r a/h &amp; \displaystyle{}= p_r/ah \cdot  a/h. &amp;  \\
+\text{Summing} &amp; \displaystyle \sum_1^n p_r a/h &amp; \displaystyle{}= a/h \cdot  \sum_1^n p_r/ah, &amp;
+\end{array}\]</span></p>
+<p><span class="math display">\[\therefore a/h = \sum_1^n p_r a/h,\quad \text{if $ah$ is not inconsistent}.\]</span></p>
+<p>If <span class="math inline">\(ah\)</span> is inconsistent, <em>i.e.</em>&nbsp;if <span class="math inline">\(a/h = 0\)</span> (for <span class="math inline">\(h\)</span>&nbsp;is by hypothesis consistent), the result follows at once by&nbsp;(8).</p>
+<p>(25.1) If <span class="math inline">\(p_ra/h = X_r\)</span>, the above may be written <span class="math display">\[p_r/ah = \frac{X_r}{\sum_1^n X_r}.\]</span></p>
+<p><span id="pg146" class="pagenum">146</span> (26) <span class="math inline">\(a/h = (a + \bar{h})/h\)</span>.</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}r@{}l@{\qquad}l}
+\text{For} &amp; \displaystyle (a + \bar{h})/h &amp; \displaystyle{}= a/h + \bar{h}/h - a\bar{h}/h &amp; \text{by~(24),} \\
+&amp;  &amp; \displaystyle{}= a/h &amp; \text{by (13.1)~and~(8).}
+\end{array}\]</span></p>
+<p>(26.1) This may be written <span class="math display">\[a/h = (h\supset a)/h.\]</span></p>
+<p>(27) If <span class="math inline">\((a + b)/h = 0\)</span>, <span class="math inline">\(a/h = 0\)</span>.</p>
+<p><span class="math display">\[\begin{array}{c@{\qquad}l}
+\displaystyle a/h + [b/h - ab/h] = 0, &amp; \text{by~(24) and hypothesis} \\
+\displaystyle \therefore a/h = 0      . &amp; \text{by~(5)}
+\end{array}\]</span></p>
+<p>(27.1) If <span class="math inline">\(a/h = 0\)</span> and <span class="math inline">\(b/h = 0\)</span>, <span class="math inline">\((a + b)/h = 0\)</span>. This follows from&nbsp;(24).</p>
+<p>(28) If <span class="math inline">\(a/h = 1\)</span>, <span class="math inline">\((a + \bar{b})/h = 1\)</span>,</p>
+<p><span class="math display">\[\begin{array}{c@{\qquad}l}
+\displaystyle (a + \bar{b})/h = a/h + \bar{b}\bar{a}/h , &amp; \text{by~(24.3)}
+\end{array}\]</span></p>
+<p>whence <span class="math inline">\((a +\bar{b})/h = a/h = 1\)</span> by (1.1)&nbsp;and&nbsp;(8), together with the hypothesis. That is to say, a certain proposition is implied by every proposition.</p>
+<p>(28.1) If <span class="math inline">\(a/h = 0\)</span>, <span class="math inline">\((\bar{a}+ b)/h = 1\)</span> by substituting&nbsp;<span class="math inline">\(\bar{a}\)</span> for&nbsp;<span class="math inline">\(a\)</span> and&nbsp;<span class="math inline">\(b\)</span> for&nbsp;<span class="math inline">\(\bar{b}\)</span> in&nbsp;(28). That is to say, a certainly false proposition implies every proposition.</p>
+<p>(29) If <span class="math inline">\(a/(h_1 + h_2) = 1\)</span>, <span class="math inline">\(a/h_1 = 1\)</span>, <span class="math inline">\(a/h_2 = 1\)</span>.</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}c@{\qquad}l}
+&amp; \displaystyle \bar{a}/(h_1 + h_2) = 0, &amp;  \\
+\text{and} &amp; \displaystyle \therefore \bar{a}(h_1 + h_2)/h_1 = 0 &amp; \text{by~(15).} \\
+\text{Hence} &amp; \displaystyle \bar{a}h_1/h_1 = 0 &amp; \text{by~(27),}
+\end{array}\]</span></p>
+<p>whence the result.</p>
+<p>(29.1) <span class="math inline">\(If a/h_1 = 1\)</span> and <span class="math inline">\(a/h_2 = 1\)</span>, <span class="math inline">\(a/(h_1 + h_2) = 1\)</span>.</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}c@{\qquad}l}
+\text{As in~(20)} &amp; \displaystyle \bar{a}h_1/(h_1 + h_2) = 0 \text{ and } \bar{a}h_2/(h_1 + h_2) = 0. &amp;  \\
+\text{Hence} &amp; \displaystyle \bar{a}(h_1 + h_2)/(h_1 + h_2) = 0 &amp; \text{by~(27.1),}
+\end{array}\]</span></p>
+<p>whence the result.</p>
+<p>(29.2) If <span class="math inline">\(a/(h_1 + h_2) = 0\)</span>, <span class="math inline">\(a/h_1 = 0\)</span>. This follows from&nbsp;(29).</p>
+<p>(29.3) If <span class="math inline">\(a/h_1 = 0\)</span> and <span class="math inline">\(a/h_2 = 0\)</span>, <span class="math inline">\(a/(h_1 + h_2) = 0\)</span>. This follows from&nbsp;(29.1).</p>
+<p><span id="s3" class="paranum"><strong>3.</strong></span> <em>Irrelevance and Independence</em>:</p>
+<p>(30) If <span class="math inline">\(a/h_1h_2 = a/h_1\)</span>, then <span class="math inline">\(a/h_1\bar{h}_2 = a/h_1\)</span>, if <span class="math inline">\(h_1\bar{h}_2\)</span> is not inconsistent.</p>
+<p><span class="math display">\[\begin{array}{r@{}l@{\qquad}l}
+\displaystyle a/h_1 &amp; \displaystyle{}= ah_2/h_1 + a\bar{h}_2/h_1 &amp; \text{by~(24.2),} \\
+&amp; \displaystyle{}= a/h_1h_2 \cdot  h_2/h_1 + a/h_1\bar{h}_2 \cdot  \bar{h}_2/h_1, &amp;  \\
+&amp; \displaystyle{}= a/h_1 \cdot  h_2/h_1 + a/h_1\bar{h}_2 \cdot  \bar{h}_2/h_1, &amp;
+\end{array}\]</span></p>
+<p><span class="math display">\[\therefore a/h_1 \cdot  \bar{h}_2/h_1 = a/h_1\bar{h}_2 \cdot  \bar{h}_2/h_1,\]</span> whence <span class="math inline">\(a/h_1 = a/h_1\bar{h}_2\)</span>, unless <span class="math inline">\(\bar{h}_2/h_1 = 0\)</span>, <em>i.e.</em>&nbsp;if <span class="math inline">\(h_1\bar{h}_2\)</span> is not inconsistent.</p>
+<p><span id="pg147" class="pagenum">147</span> Thus, if a proposition is irrelevant to an argument, then the contradictory of the proposition is also irrelevant.</p>
+<p>(31)&nbsp;If <span class="math inline">\(a_2/a_1h = a_2/h\)</span> and&nbsp;<span class="math inline">\(a_2h\)</span> is not inconsistent, <span class="math inline">\(a_1/a_2h = a_1/h\)</span>.</p>
+<p>This follows by (iv.&nbsp;<em>c</em>), since <span class="math inline">\(a_2/a_1h \cdot  a_1/h = a_1/a_2h \cdot  a_2/h\)</span> by&nbsp;X. If, that is to say, <span class="math inline">\(a_1\)</span>&nbsp;is irrelevant to the argument&nbsp;<span class="math inline">\(a_2/h\)</span> (see&nbsp;XIV.), and <span class="math inline">\(a_2\)</span>&nbsp;is not inconsistent with&nbsp;<span class="math inline">\(h\)</span>: then <span class="math inline">\(a_2\)</span>&nbsp;is irrelevant to the argument&nbsp;<span class="math inline">\(a_1/h\)</span>; and <span class="math inline">\(a_1/h\)</span>&nbsp;and&nbsp;<span class="math inline">\(a_2/h\)</span> are independent (see&nbsp;XIII.).</p>
+<p><span id="s4" class="paranum"><strong>4.</strong></span><span id="ref-147"></span> <em>Theorems of Relevance:</em></p>
+<p>(32)&nbsp;If <span class="math inline">\(a/hh_1 &gt; a/h\)</span>, <span class="math inline">\(h_1/ah &gt; h_1/h\)</span>.<br>
+<span class="math inline">\(ah\)</span>&nbsp;is consistent since, otherwise, <span class="math inline">\(a/hh_1 = a/h = 0\)</span>.</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}c@{\qquad}l}
+\text{Therefore} &amp; \displaystyle a/h \cdot  h_1/ah = a/hh_1 \cdot  h_1/h &amp; \text{by~X.,} \\
+&amp; \displaystyle &gt; a/h \cdot  h_1/h &amp; \text{by hypothesis;} \\
+\text{so that} &amp; \displaystyle h_1/ah &gt; h_1/h. &amp;
+\end{array}\]</span></p>
+<p>Thus if <span class="math inline">\(h_1\)</span>&nbsp;is favourably relevant to the argument&nbsp;<span class="math inline">\(a/h\)</span>, <span class="math inline">\(a\)</span>&nbsp;is favourably relevant to the argument&nbsp;<span class="math inline">\(h_1/h\)</span>.</p>
+<p>This constitutes a formal demonstration of the generally accepted principle that if a hypothesis helps to explain a phenomenon, the fact of the phenomenon supports the reality of the hypothesis.</p>
+<p>In the following theorems <span class="math inline">\(p\)</span>&nbsp;will be said to be more favourable to&nbsp;<span class="math inline">\(a/h\)</span>, than <span class="math inline">\(q\)</span>&nbsp;is to&nbsp;<span class="math inline">\(b/h\)</span>, if <span class="math inline">\(\dfrac{a/ph}{a/h} &gt; \dfrac{b/qh}{b/h}\)</span>, <em>i.e.</em>&nbsp;if, in the language of <a href="#s8">§&nbsp;8</a> below, the coefficient of influence of&nbsp;<span class="math inline">\(p\)</span> on&nbsp;<span class="math inline">\(a/h\)</span> is greater than the coefficient of influence of&nbsp;<span class="math inline">\(q\)</span> on&nbsp;<span class="math inline">\(b/h\)</span>.</p>
+<p>(33) If <span class="math inline">\(x\)</span>&nbsp;is favourable to&nbsp;<span class="math inline">\(a/h\)</span>, and <span class="math inline">\(h_1\)</span>&nbsp;is not more favourable to&nbsp;<span class="math inline">\(a/hx\)</span> than <span class="math inline">\(x\)</span>&nbsp;is to&nbsp;<span class="math inline">\(a/hh_1\)</span>, then <span class="math inline">\(h_1\)</span>&nbsp;is favourable to&nbsp;<span class="math inline">\(a/h\)</span>.</p>
+<p>For <span class="math inline">\(a/hh_1 = a/h \cdot  \dfrac{a/hx}{a/h} \cdot  \dfrac{a/hh_1x}{a/hx} \cdot  \dfrac{a/hh_1}{a/hh_1x}\)</span>; and by hypothesis the second term on the right is greater than unity and the product of the third and fourth terms is greater than or equal to unity.</p>
+<p>(33.1) <em>A&nbsp;fortiori</em>, if <span class="math inline">\(x\)</span>&nbsp;is favourable to&nbsp;<span class="math inline">\(a/h\)</span> and not favourable to&nbsp;<span class="math inline">\(a/hh_1\)</span>, and if <span class="math inline">\(h_1\)</span>&nbsp;is not unfavourable to&nbsp;<span class="math inline">\(a/hx\)</span>, then <span class="math inline">\(h_1\)</span>&nbsp;is favourable to&nbsp;<span class="math inline">\(a/h\)</span>.</p>
+<p>(34) If <span class="math inline">\(x\)</span>&nbsp;is favourable to&nbsp;<span class="math inline">\(a/h\)</span>, and <span class="math inline">\(h_1\)</span>&nbsp;is not less favourable to&nbsp;<span class="math inline">\(x/ha\)</span> than <span class="math inline">\(x\)</span>&nbsp;is to&nbsp;<span class="math inline">\(h_1/ha\)</span>, then <span class="math inline">\(h_1\)</span>&nbsp;is favourable to&nbsp;<span class="math inline">\(a/h\)</span>.</p>
+<p>This follows by the same reasoning as&nbsp;(33), since by an application of the Multiplication Theorem <span id="pg148" class="pagenum">148</span> <span class="math display">\[\frac{a/hh_1x}{a/hx} \cdot  \frac{a/hh_1}{a/hh_1x}
+=\frac{x/hh_1a}{x/ha} \cdot  \frac{h_1/ha}{h_1/hax}.\]</span></p>
+<p>(35)&nbsp;If <span class="math inline">\(x\)</span> is favourable to&nbsp;<span class="math inline">\(a/h\)</span>, but not more favourable to it than <span class="math inline">\(h_1x\)</span>&nbsp;is, and not less favourable to it than to&nbsp;<span class="math inline">\(a/hh_1\)</span>, then <span class="math inline">\(h_1\)</span> is favourable to&nbsp;<span class="math inline">\(a/h\)</span>.</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}c}
+\text{For} &amp; \displaystyle a/hh_1
+= a/h \cdot  \left\{\frac{a/h}{a/hx} \cdot  \frac{a/hh_1x}{a/h}\right\}
+      \cdot  \left\{\frac{a/hx}{a/h} \cdot  \frac{a/hh_1}{a/hh_1x}\right\}.
+\end{array}\]</span></p>
+<p>This result is a little more substantial than the two preceding. By judging the influence of <span class="math inline">\(x\)</span>&nbsp;and&nbsp;<span class="math inline">\(h_1x\)</span> on the arguments <span class="math inline">\(a/h\)</span>&nbsp;and&nbsp;<span class="math inline">\(a/hh_1\)</span>, we can infer the influence of&nbsp;<span class="math inline">\(h_1\)</span> by itself on the argument&nbsp;<span class="math inline">\(a/h\)</span>.</p>
+<p><span id="s5" class="paranum"><strong>5.</strong></span> <em>The Multiplication Theorems:</em></p>
+<p>(36)&nbsp;If <span class="math inline">\(a_1/h\)</span>&nbsp;and&nbsp;<span class="math inline">\(a_2/h\)</span> are independent, <span class="math inline">\(a_1a_2/h=a_1/h \cdot  a_2/h\)</span>.</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}c@{\qquad}l}
+\text{For} &amp; \displaystyle a_1a_2/h
+= a_1/a_2h \cdot  a_2/h=a_2/a_1h \cdot  a_1/h &amp; \text{by X.,}
+\end{array}\]</span></p>
+<p>and since <span class="math inline">\(a_1/h\)</span> and <span class="math inline">\(a_2/h\)</span> are independent,</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}c@{\qquad}l}
+&amp; \displaystyle a_1/a_2h=a_1/h \text{ and } a_2/a_1h=a_2/h &amp; \text{by XIII.} \\
+\text{Therefore} &amp; \displaystyle a_1a_2/h=a_1/h\cdot  a_2/h. &amp;
+\end{array}\]</span></p>
+<p>Hence, when <span class="math inline">\(a_1/h\)</span>&nbsp;and&nbsp;<span class="math inline">\(a_2/h\)</span> are independent, we can arrive at the probability of <span class="math inline">\(a_1\)</span>&nbsp;and&nbsp;<span class="math inline">\(a_2\)</span> jointly on the same hypothesis by simple multiplication of the probabilities <span class="math inline">\(a_1/h\)</span>&nbsp;and&nbsp;<span class="math inline">\(a_2/h\)</span> taken separately.</p>
+<p>(37)&nbsp;If <span class="math inline">\(p_1/h=p_2/p_1h=p_3/p_1p_2h=\ldots\)</span>, <span class="math display">\[p_1p_2p_3\ldots p_n/h=\left\{p_1/h\right\}^n.\]</span></p>
+<p>For <span class="math inline">\(p_1p_2p_3\ldots /h=p_1/h \cdot  p_2/p_1h \cdot  p_3/p_1p_2h\ldots\)</span> by repeated applications of&nbsp;X.</p>
+<p><span id="s6" class="paranum"><strong>6.</strong></span> <em>The Inverse Principle:</em></p>
+<p>(38)&nbsp;<span class="math inline">\(\dfrac{a_1/bh}{a_2/bh}=\dfrac{b/a_1h}{b/a_2h}\cdot  \dfrac{a_1/h}{a_2/h}\)</span>, provided <span class="math inline">\(bh\)</span>, <span class="math inline">\(a_1h\)</span>, and&nbsp;<span class="math inline">\(a_2h\)</span> are each consistent.</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}c@{\qquad}l}
+\text{For} &amp; \displaystyle a_1/bh \cdot  b/h=b/a_1h \cdot  a_1/h, &amp;  \\
+\text{and} &amp; \displaystyle a_2/bh \cdot  b/h=b/a_2h \cdot  a_2/h &amp; \text{by X.,}
+\end{array}\]</span></p>
+<p>whence the result follows, since <span class="math inline">\(b/h\neq 0\)</span>, unless <span class="math inline">\(bh\)</span> is inconsistent.</p>
+<p>(38.1)&nbsp;If <span class="math inline">\(a_1/h=p_1\)</span>,<span class="math inline">\(a_2/h=p_2\)</span>,<span class="math inline">\(b/a_1h=q_1\)</span>,<span class="math inline">\(b/a_2h=q_2\)</span>,and <span class="math inline">\(a_1/bh+a_2/bh=1\)</span> then it easily follows that</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}r@{}l}
+&amp; \displaystyle a_1/bh &amp; \displaystyle{}= \frac{p_1q_1}{p_1q_1+p_2q_2}, \\
+\text{and} &amp; \displaystyle  
+a_2/bh &amp; \displaystyle{}= \frac{p_2q_2}{p_1q_1+p_2q_2}.
+\end{array}\]</span></p>
+<p><span id="pg149" class="pagenum">149</span> (38.2)&nbsp;If <span class="math inline">\(a_1/h=a_2/h\)</span> the above reduces to</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}r@{}l}
+&amp; \displaystyle a_1/bh &amp; \displaystyle{}=\frac{q_1}{q_1+q_2}, \\
+\text{and} &amp; \displaystyle a_2/bh &amp; \displaystyle{}=\frac{q_2}{q_1+q_2},
+\end{array}\]</span></p>
+<p>since <span class="math inline">\(a_1/h\neq 0\)</span>, unless <span class="math inline">\(a_1h\)</span> is inconsistent.</p>
+<p>The proposition is easily extended to the cases in which the number of&nbsp;<span class="math inline">\(a\)</span>’s is greater than two.</p>
+<p>It will be worth while to translate this theorem into familiar language. Let <span class="math inline">\(b\)</span>&nbsp;represent the occurrence of an event&nbsp;<span class="math inline">\(B\)</span>, <span class="math inline">\(a_1\)</span>&nbsp;and&nbsp;<span class="math inline">\(a_2\)</span> the hypotheses of the existence of two possible causes <span class="math inline">\(A_1\)</span>&nbsp;and&nbsp;<span class="math inline">\(A_2\)</span> of&nbsp;<span class="math inline">\(B\)</span>, and <span class="math inline">\(h\)</span>&nbsp;the general data of the problem. Then <span class="math inline">\(p_1\)</span>&nbsp;and&nbsp;<span class="math inline">\(p_2\)</span> are the <em>à&nbsp;priori</em> probabilities of the existence of <span class="math inline">\(A_1\)</span>&nbsp;and&nbsp;<span class="math inline">\(A_2\)</span> respectively, when it is not known whether or not the event&nbsp;<span class="math inline">\(B\)</span> has occurred; <span class="math inline">\(q_1\)</span>&nbsp;and&nbsp;<span class="math inline">\(q_2\)</span> the probabilities that each of the causes <span class="math inline">\(A_1\)</span>&nbsp;and&nbsp;<span class="math inline">\(A_2\)</span>, if it exists, will be followed by the event&nbsp;<span class="math inline">\(B\)</span>. Then <span class="math inline">\(\dfrac{p_1q_1}{p_1q_1+p_2q_2}\)</span> and <span class="math inline">\(\dfrac{p_2q_2}{p_1q_1+p_2q_2}\)</span> are the probabilities of the existence of <span class="math inline">\(A_1\)</span>&nbsp;and&nbsp;<span class="math inline">\(A_2\)</span> respectively <em>after</em> the event, <em>i.e.</em>&nbsp;when, in addition to our other data, we know that the event&nbsp;<span class="math inline">\(B\)</span> has occurred. The initial condition, that <span class="math inline">\(bh\)</span> must not be inconsistent, simply ensures that the problem is a possible one, <em>i.e.</em>&nbsp;that the occurrence of the event&nbsp;<span class="math inline">\(B\)</span> is on the initial data at least possible.</p>
+<p>The reason why this theorem has generally been known as the Inverse Principle of Probability is obvious. The causal problems to which the Calculus of Probability has been applied are naturally divided into two classes—the direct in which, given the cause, we deduce the effect; the indirect or inverse in which, given the effect, we investigate the cause. The Inverse Principle has been usually employed to deal with the latter class of problem.</p>
+<p><span id="s7" class="paranum"><strong>7.</strong></span> <em>Theorems on the Combination of Premisses:</em></p>
+<p>The Multiplication Theorems given above deal with the combination of <em>conclusions</em>; given <span class="math inline">\(a/h_1\)</span>&nbsp;and&nbsp;<span class="math inline">\(a/h_2\)</span> we considered the relation of&nbsp;<span class="math inline">\(a_1a_2/h\)</span> to these probabilities. In this paragraph the corresponding problem of the combination of <em>premisses</em> will be <span id="pg150" class="pagenum">150</span> treated; given <span class="math inline">\(a/h_1\)</span>&nbsp;and&nbsp;<span class="math inline">\(a/h_2\)</span> we shall consider the relation of&nbsp;<span class="math inline">\(a/h_1h_2\)</span> to these probabilities.</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}r@{}l@{\qquad}l}
+\text{(39)} &amp; \displaystyle a/h_1h_2h &amp; \displaystyle{}= \frac{ah_1h_2/h}{h_1h_2/h}
+   = \frac{ah_1h_2/h}{ah_1h_2/h + \bar ah_1h_2/h} &amp; \text{by X. and (24.2)} \\
+&amp;  &amp; \displaystyle{}= \frac{u}{u + v}, &amp;
+\end{array}\]</span></p>
+<p>where <span class="math inline">\(u\)</span> is the <em>à&nbsp;priori</em> probability of the conclusion&nbsp;<span class="math inline">\(a\)</span> and both hypotheses <span class="math inline">\(h_1\)</span>&nbsp;and&nbsp;<span class="math inline">\(h_2\)</span> jointly, and <span class="math inline">\(v\)</span>&nbsp;is the <em>à&nbsp;priori</em> probability of the contradictory of the conclusion and both hypotheses <span class="math inline">\(h_1\)</span>&nbsp;and&nbsp;<span class="math inline">\(h_2\)</span> jointly.</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}r@{}l}
+\text{(40)} &amp; \displaystyle a/h_1h_2 = \frac{ah_1/h_2}{ah_1/h_2+\bar ah_1/h_2} &amp; \displaystyle{}=
+       \frac{h_1/ah_2\cdot q}{h_1/ah_2\cdot q+h_1/\bar ah_2\cdot (1-q)}, \\
+&amp;  &amp; \displaystyle{}= \frac{h_2/ah_1\cdot p}{h_2/ah_1\cdot p + h_2/\bar ah_1\cdot (1-p)},
+\end{array}\]</span></p>
+<p>where <span class="math inline">\(p=a/h_1\)</span> and <span class="math inline">\(q=a/h_2\)</span>.</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}r@{}l}
+\text{(40.1)~If $p = \frac{1}{2}$,} &amp; \displaystyle a/h_1h_2 &amp; \displaystyle{}= \frac{h_2/ah_1}{h_2/ah_1+h_2/\bar ah_1}, \\
+\text{and increases with} &amp;  &amp; \displaystyle{}\phantom{=~} \frac{h_2/ah_1}{h_2/\bar ah_1}.
+\end{array}\]</span></p>
+<p>These results are not very valuable and show the need of an original method of reduction. This is supplied by Mr.&nbsp;W.&nbsp;E. Johnson’s <em>Cumulative Formula</em>, which is at present unpublished but which I have his permission to print below.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p><span id="s8" class="paranum"><strong>8.</strong></span> It is first of all necessary to introduce a new symbol. Let us write</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}c@{\qquad}l}
+\text{XV.} &amp; \displaystyle a/bh = \{a^hb\}a/h &amp; \text{Def.}
+\end{array}\]</span></p>
+<p>We may call <span class="math inline">\(\{a^hb\}\)</span> <em>the coefficient of influence</em> of <span class="math inline">\(b\)</span> upon&nbsp;<span class="math inline">\(a\)</span> on hypothesis&nbsp;<span class="math inline">\(h\)</span>.</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}r@{}l@{\qquad}l}
+\text{XVI.} &amp; \displaystyle \{a^hb\} \cdot  \{ab^hc\} &amp; \displaystyle{}=\{a^hb^hc\} &amp; \text{Def.} \\
+\text{and similarly} &amp; \displaystyle \{a^hb\} \cdot  \{ab^hcd^he\} &amp; \displaystyle{}=\{a^hb^hcd^he\}. &amp;
+\end{array}\]</span></p>
+<p>These coefficients thus belong by definition to a general class of operators, which we may call <em>separative factors</em>.</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}c}
+\text{(41)} &amp; \displaystyle ab/h=\{a^hb\} \cdot  a/h \cdot  b/h, \\
+\text{since} &amp; \displaystyle ab/h=a/bh \cdot  b/h.
+\end{array}\]</span></p>
+<p><span id="pg151" class="pagenum">151</span> Thus we may also call <span class="math inline">\(\{a^{h}b\}\)</span> <em>the coefficient of dependence</em> between <span class="math inline">\(a\)</span>&nbsp;and&nbsp;<span class="math inline">\(b\)</span> on hypothesis&nbsp;<span class="math inline">\(h\)</span>.</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}r@{}l@{\qquad}l}
+\text{(41.1)} &amp; \displaystyle abc/h &amp; \displaystyle{}= \{a^{h}b^{h}c\} \cdot  a/h \cdot  b/h \cdot  c/h. &amp;  \\
+\text{For} &amp; \displaystyle abc/h &amp; \displaystyle{}= \{ab^{h}c\}ab/h \cdot  c/h &amp; \text{by (41),} \\
+&amp;  &amp; \displaystyle{}= \{ab^{h}c\} \cdot  \{a^{h}b\} \cdot  a/h \cdot  b/h \cdot  c/h &amp; \text{by (41).}
+\end{array}\]</span></p>
+<p>(41.2)&nbsp;And in general</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}r@{}l}
+&amp; \displaystyle abcd \ldots /h = \{a^{h}b^{h}c^{h}d^{h} \ldots \} &amp; \displaystyle{}{} \cdot  a/h \cdot  b/h \cdot  c/h \cdot  d/h \ldots \\
+\text{(42)} &amp; \displaystyle \{a^{h}b\} &amp; \displaystyle{}= \{b^{h}a\}, \\
+\text{since} &amp; \displaystyle a/bh \cdot  b/h &amp; \displaystyle{}= b/ah \cdot  a/h. \\
+\text{(42.1)} &amp; \displaystyle \{a^{h}b^{h}c\} &amp; \displaystyle{}= {a^{h}c^{h}b}, \\
+\text{since} &amp; \displaystyle a/h \cdot  b/h \cdot  c/h &amp; \displaystyle{}= a/h \cdot  c/h \cdot  b/h.
+\end{array}\]</span></p>
+<p>(42.2)&nbsp;And in general we have <em>a commutative rule</em>, by which the order of the terms may be always commuted—</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}r@{}l}
+\text{\textit{e.g.}} &amp; \displaystyle \{a^{h}bc^{h} def^{h} g\} &amp; \displaystyle{}= \{bc^{h}a^{h}g^{h} def\} \\
+&amp; \displaystyle \{a^{h}bc^{h} def^{h} g\} &amp; \displaystyle{}= \{a^{h}cb^{h} fed^{h} g\}.
+\end{array}\]</span></p>
+<p>(43)&nbsp;As a multiplier the separative factor operates so as to separate the terms that may be associated (or joined) in the multiplicand.</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}r@{}l}
+\text{Thus} &amp;  &amp; \displaystyle{}\{ab^{h}cd^{h}e\} \cdot  \{a^{h}b\} = \{a^{h}b^{h}cd^{h}e\}, \\
+\text{for} &amp; \displaystyle abcde/h &amp; \displaystyle{}=  \{ab^{h}cd^{h}e\} \cdot  ab/h \cdot  cd/h \cdot  e/h \\
+&amp;  &amp; \displaystyle{}=  \{ab^{h}cd^{h}e\} \cdot  \{a^{h}b\} \cdot  a/h \cdot  b/h \cdot  cd/h \cdot  e/h, \\
+\text{and also} &amp; \displaystyle abcde/h &amp; \displaystyle{}=  \{a^{h}b^{h}cd^{h}e\} \cdot  a/h \cdot  b/h \cdot  cd/h \cdot  e/h.
+\end{array}\]</span></p>
+<p>Similarly (for example)</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}c}
+&amp; \displaystyle \{abc^{h}d^{h}ef\} \cdot  \{ab^{h}c\} \cdot  \{a^{h}b\}
+  = \{a^{h}b^{h}c^{h}d^{h}ef\}. \\
+\text{(44)} &amp; \displaystyle \{a^{h}b\} \cdot  \{ab\} = \{a^{h}b\}. \\
+\text{For} &amp; \displaystyle ab/h = \{ab\}ab/h.
+\end{array}\]</span></p>
+<p>By a symbolic convention, therefore, we may put <span class="math inline">\(\{ab\} = 1\)</span>.</p>
+<p>(44.1)&nbsp;If <span class="math inline">\(\{a^{h}b\} = 1\)</span>, it follows that <span class="math inline">\(a/h\)</span>&nbsp;and&nbsp;<span class="math inline">\(b/h\)</span> are independent arguments; and conversely.</p>
+<p>(45)&nbsp;Rule of Repetition <span class="math inline">\(\{aa^{h}b\} = \{a^{h}b\}\)</span>.</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}c@{\qquad}l}
+\text{For} &amp; \displaystyle aab/h = ab/h &amp; \text{by (vi.)\ and (12).}
+\end{array}\]</span></p>
+<p>(46) <em>The Cumulative Formula:</em> <span class="math display">\[\begin{multline*}
+x/ah  :  x'/ah  :  x''/ah  :  \ldots \\
+= x/h \cdot  a/xh  :  x'/h \cdot  a/x'h  :  x''/h \cdot  a/x''h  :  \ldots   \qquad\text{by (38).}
+\end{multline*}\]</span> Take <span class="math inline">\(n + 1\)</span> propositions <span class="math inline">\(a, b, c \ldots\)</span> Then by repetition <span class="math display">\[\begin{multline*}
+x/ah \cdot  x/bh \cdot  x/ch \ldots : x'/a \cdot  x'/b
+\cdot  x'/c \ldots  :  x''/a \cdot  x''/b \cdot  x''/c \ldots :  \ldots \\
+\shoveleft{ = (x/h)^{n + 1} a/xh \cdot  b/xh \ldots :  (x'/h)^{n + 1}a/x'h \cdot  b/x'h \ldots} \\
+: (x''/h)^{n + 1} a/x''h \cdot  b/x''h \ldots
+\end{multline*}\]</span> which may be written <span id="pg152" class="pagenum">152</span> <span class="math display">\[\begin{multline*}
+\prod^{n+1} x/ah :  \prod^{n+1} x'/ah : \prod^{n+1} x''/ah: \ldots {}\\
+  = (x/h)^{n+1}     \prod^{n+1}  a/xh : (x'/h)^{n+1} \prod^{n+1} a/x'h: \ldots
+\end{multline*}\]</span> Now <span class="math display">\[\begin{multline*}
+x/habc \ldots: x'/habc \ldots: x''/habc \ldots \\
+  = x/h \cdot  (abc \ldots) /xh : x'/h \cdot   (abc \ldots) /x'h: \ldots \text{by (38),}
+\end{multline*}\]</span> and</p>
+<p><span class="math display">\[\begin{array}{c@{\qquad}l}
+\displaystyle abc \ldots /xh = \{a^{xh}b^{xh}c \ldots\} \prod^{n+1}a/xh &amp; \text{\; by (41.2),}
+\end{array}\]</span></p>
+<p><span class="math display">\[\begin{multline*}
+\therefore
+(x/h)^{n} \cdot  x/habc \ldots :
+(x'/h)^{n} \cdot  x'/habc \ldots:
+(x''/h)^{n} \cdot  x''/habc \ldots: \ldots \\
+  = \{a^{xh}b^{xh}c \ldots\} x/ah \cdot  x/bh \cdot  x/ch \ldots:
+    \{a^{x'h}b^{x'h}c \ldots\} x'/ah \cdot  x'/bh \\
+                         {} \cdot  x'/ch \ldots : \ldots
+\end{multline*}\]</span> which may be written <span class="math display">\[(x/h)^{n}\cdot  x/habc \ldots \propto\{a^{xh}b^{xh}c \ldots\}\cdot  x/ah\cdot  x/bh\cdot  x/ch\ldots\]</span> where variations of&nbsp;<span class="math inline">\(x\)</span> are involved.</p>
+<p>The cumulative formula is to be applied when, having accumulated the evidence <span class="math inline">\(a, b, c \ldots\)</span>, we desire to know the comparative probabilities of the various possible inferences <span class="math inline">\(x, x' \ldots\)</span> which may be drawn, and already know determinately the force of each of the items <span class="math inline">\(a, b, c \ldots\)</span> separately as evidence for <span class="math inline">\(x, x' \ldots\)</span>.</p>
+<p>Besides the factors <span class="math inline">\(x/ah\)</span>, <span class="math inline">\(x/bh\)</span>, etc., we require to know two other sets of values, viz.: (1)&nbsp;<span class="math inline">\(x/h\)</span>, etc., <em>i.e.</em>&nbsp;the <em>à&nbsp;priori</em> probabilities of&nbsp;<span class="math inline">\(x\)</span>, etc., and (2)&nbsp;<span class="math inline">\(\{a^{xh}b^{xh}c \ldots\}\)</span>, etc., <em>i.e.</em>&nbsp;the coefficients of dependence between <span class="math inline">\(a\)</span>,&nbsp;<span class="math inline">\(b\)</span>, and&nbsp;<span class="math inline">\(c\ldots\)</span> on hypotheses&nbsp;<span class="math inline">\(xh\)</span>, etc. It may be remarked that the values <span class="math inline">\(\{a^{xh}b^{xh}c \ldots\}\)</span>, <span class="math inline">\(\{a^{x'h}b^{x'h}c \ldots\} \ldots\)</span> are not in any way related, even when <span class="math inline">\(x' \equiv \bar{x}\)</span>.</p>
+<p>What corresponds to the cumulative formula has been employed, sometimes, by mathematicians in a simplified form which is, except under special conditions, incorrect. First, it has been tacitly assumed that <span class="math inline">\(\{a^{xh}b^{xh}c \ldots\}\)</span>, <span class="math inline">\(\{a^{x'h}b^{x'h}c \ldots\} \ldots\)</span> are all unity: so that <span class="math display">\[(x/h)^{n}x/habc \ldots \propto x/ah \cdot  x/bh \cdot  x/ch \ldots\]</span> Secondly, the factor <span class="math inline">\((x/h)^{n}\)</span> has been omitted, so that <span class="math display">\[x/habc \ldots \propto x/ah \cdot  x/bh \cdot  x/ch \ldots\]</span></p>
+<p>It is this second incorrect statement of the formula which leads to the fallacious rule for the combination of the testimonies of independent witnesses ordinarily given in the text-books.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p>(46.1). If <span class="math inline">\(abc \ldots /xh = \{a^{xh}b^{xh}c \ldots\} a/xh \cdot   b/xh \cdot  c/xh \ldots\)</span></p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}c}
+\text{then} &amp; \displaystyle x/habc \ldots \propto \{a^{xh}b^{xh}c \ldots\} x/ah \cdot  x/bh \cdot  x/ch \ldots.
+\end{array}\]</span></p>
+<p><span id="pg153" class="pagenum">153</span> This result is exceedingly interesting. Mr.&nbsp;Johnson is the first to arrive at the simple relation, expressed above, between the direct and the inverse formulæ: viz.&nbsp;that the <em>same</em> coefficient is required for correcting the simple formulæ of multiplication in both cases. As he remarks, however, while the direct formula gives the required probability directly by multiplication, the inverse formula gives only the <em>comparative</em> probability.</p>
+<p>(46.2) If <span class="math inline">\(x, x', x'' \ldots\)</span> are exclusive and exhaustive alternatives,</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}c@{\qquad}l}
+&amp; \displaystyle x/habc\ldots = \frac
+  {(x/h)^{-n} \cdot  \{a^{xh}b^{xh}c \ldots\}\prod\limits^{n-1} x/ah}
+  {\sum\left[(x'/h)^{-n}\cdot \{a^{x'h}b^{x'h}c \ldots\}\prod\limits^{n-1}x'/ah\right]}, &amp;  \\
+\text{since} &amp; \displaystyle x/habc \ldots\propto (x/h)^{-n}\{a^{xh}b^{xh}c \ldots\}\prod\limits^{n-1}x/ah, &amp;  \\
+\text{and} &amp; \displaystyle \sum x'/habc \ldots = 1 &amp; \text{by (24.7).}
+\end{array}\]</span></p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}r@{}l}
+\text{(47).} &amp; \displaystyle \frac{x/habc \ldots}{x/h} &amp; \displaystyle{}= \frac{a/h \cdot  b/h \cdot  c/h \ldots}{abc \ldots/h} \\
+&amp;  &amp; \displaystyle{}\qquad{} \cdot  \frac{abc \ldots /xh}{a/xh \cdot  b/xh \cdot  c/xh \ldots}
+  \cdot  \left[\frac{x/ah}{x/h} \cdot  \frac{x/bh}{x/h} \ldots\right].
+\end{array}\]</span></p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}c}
+\text{For} &amp; \displaystyle abc \ldots x/h = x/h \cdot  abc \ldots/xh,
+\end{array}\]</span></p>
+<p><span class="math display">\[\begin{multline*}
+\therefore \frac{abc \ldots x/h}{abc \ldots/h\cdot  x/h}
+  = \frac{abc \ldots /xh}{abc \ldots /h}
+  = \frac{a/h \cdot  b/h \cdot  c/h \ldots}{abc \ldots /h} \\
+  {} \cdot  \frac{abc \ldots /xh}{a/xh \cdot  b/xh \cdot  c/xh\ldots}
+     \cdot  \left[\frac{a/xh}{a/h} \cdot  \frac{b/xh}{b/h}\ldots\right],
+\end{multline*}\]</span> whence the result, since <span class="math inline">\(\dfrac{a/xh}{a/h} = \dfrac{x/ah}{x/h}\)</span>, etc.</p>
+<p>(47.1) The above formula may be written in the condensed form <span class="math display">\[\{abc \ldots ^{h}x\}
+  = \frac{1}{\{a^{h}b^{h}c^{h} \ldots\}}\cdot
+    \{a^{xh}b^{xh}c^{xh} \ldots\} \cdot
+    [\{a^{h}x\} \cdot  \{b^{h}x\} \cdot  \{c^{h}x\} \ldots].\]</span></p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}c}
+\text{(48.)} &amp; \displaystyle \frac{\{x/h\}^{n}x/habc \ldots}{\{\bar{x}/h\}^{n}\bar{x}/habc \ldots}
+  = \frac{\{a^{xh}b^{xh}c^{xh} \ldots\}}
+         {\{a^{\bar{x}h}b^{\bar{x}h}c^{\bar{x}h} \ldots\}}
+  \cdot  \frac{x/ah \cdot  x/bh \cdot  x/ch \ldots}
+             {\bar{x}/ah \cdot  \bar{x}/bh \cdot  \bar{x}/ch \ldots}.
+\end{array}\]</span></p>
+<p>This follows at once from&nbsp;(46.2), since <span class="math inline">\(x\)</span>&nbsp;and&nbsp;<span class="math inline">\(\bar{x}\)</span> are exclusive and exhaustive alternatives. (It is assumed that <span class="math inline">\(xh\)</span>,&nbsp;<span class="math inline">\(\bar{x}h\)</span>, and&nbsp;<span class="math inline">\(ah\)</span>, etc., are not inconsistent.)</p>
+<p><span id="pg154" class="pagenum">154</span> This formula gives <span class="math inline">\(x/habc \ldots\)</span> in terms of <span class="math inline">\(x/ah\)</span>, <span class="math inline">\(x/bh\)</span>, etc., together with the three values <span class="math inline">\(x/h\)</span>, <span class="math inline">\(\{a^{xh}b^{xh}c^{xh} \ldots\}\)</span>, and <span class="math inline">\(\{a^{\bar{x}h}b^{\bar{x}h}c^{\bar{x}h} \ldots\}\)</span>.</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}c}
+\text{(48.1)} &amp; \displaystyle \dfrac{x/habcd \ldots}{\bar{x}/habcd \ldots} : \dfrac{x/hbcd \ldots}{\bar{x}/hbcd \ldots}
+= \dfrac{\{a^{xh}bcd \ldots\} \cdot  x/ah}{\{a^{\bar{x}h}bcd \ldots\} \cdot  \bar{x}/ah} : \dfrac{x/h}{\bar{x}/h}.
+\end{array}\]</span></p>
+<p>This gives the effect on the odds (<span class="math inline">\(\text{prob.\ } x : \text{prob.\ } \bar{x}\)</span>) of the extra knowledge&nbsp;<span class="math inline">\(a\)</span>.</p>
+<p>(49) When several data co-operate as evidence in favour of a proposition, they continually strengthen their own mutual probabilities, on the assumption that when the proposition is known to be true or to be false the data jointly are not counterdependent.</p>
+<p><em>I.e.</em>&nbsp;if <span class="math inline">\(\{a^{xh}b^{xh}c \ldots\}\)</span> and <span class="math inline">\(\{a^{\bar{x}h}b^{\bar{x}h}c \ldots\}\)</span> are not less than unity, and <span class="math inline">\(x/kh &gt; x/h\)</span> where <span class="math inline">\(k\)</span> is any of the data <span class="math inline">\(a, b, c \ldots\)</span>, then <span class="math inline">\(\{a^hb^hc^hd \ldots\}\)</span> beginning with unity, continually increases, as the number of its terms is increased.</p>
+<p><span class="math display">\[\begin{array}{r@{}l@{\qquad}l}
+\displaystyle abc \ldots/h &amp; \displaystyle{}= xabc \ldots/h + \bar{x}abc \ldots/h &amp; \text{by (24.2).} \\
+&amp; \displaystyle{}= x/h \cdot  abc \ldots/xh + \bar{x}/h \cdot  abc \ldots/\bar{x}h. &amp;  \\
+&amp; \displaystyle{}\geq x/h \cdot  \prod a/xh \cdot  b/xh \ldots
+    + \bar{x}h\prod a/\bar{x}h \cdot  b/\bar{x}h \ldots &amp;
+\end{array}\]</span></p>
+<p>(since <span class="math inline">\(\{a^{xh}b^{xh}c \ldots\}\)</span> and <span class="math inline">\(\{a^{\bar{x}h}b^{\bar{x}h}c \ldots\}\)</span> are not less than unity),</p>
+<p><span class="math display">\[\begin{align*}
+&amp; \geq x/h \cdot
+  \prod\left[\frac{ax/h}{x/h}
+       \cdot  \frac{bx/h}{x/h} \ldots\right]
+  + \bar{x}/h \cdot
+  \prod \left[\frac{a\bar{x}/h}{\bar{x}/h}
+        \cdot  \frac{b\bar{x}/h}{\bar{x}/h} \ldots\right],
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{multline*}
+\therefore \frac{abc \ldots/h}{\prod[a/h \cdot  b/h \ldots]}
+  \geq x/h \cdot  \prod\left[\frac{x/ah}{x/h}
+       \cdot  \frac{x/bx}{x/h} \ldots\right] \\ + \bar{x}/h \cdot  \prod\Big[\frac{\bar{x}/ah}{\bar{x}/h}
+       \cdot  \frac{\bar{x}/bh}{\bar{x}/h} \ldots\Big].
+\end{multline*}\]</span></p>
+<p>We can show that each additional piece of evidence <span class="math inline">\(a, b, c \ldots\)</span> increases the value of this expression. For let <span class="math inline">\(x/h \cdot  G + \bar{x}/h \cdot  G'\)</span> be its value when all the evidence up to&nbsp;<span class="math inline">\(k\)</span> exclusive is taken, so that <span class="math display">\[x/kh \cdot  G + \bar{x}/kh \cdot  G'\]</span> is its value when <span class="math inline">\(k\)</span>&nbsp;is taken. Now <span class="math inline">\(G &gt; G'\)</span> since <span class="math inline">\(x/ah &gt; x/h\)</span>, etc., and <span class="math inline">\(\bar{x}/ah &lt; \bar{x}/h\)</span>, etc., by the hypothesis that the evidence favours&nbsp;<span class="math inline">\(x\)</span>; and for the same reason <span class="math inline">\(x/kh - x/h\)</span>, which is equal to <span class="math inline">\(\bar{x}/h - \bar{x}/kh\)</span>, is positive.</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}r@{}l}
+&amp; \displaystyle \therefore G(x/kh - x/h) &amp; \displaystyle{}&gt; G'(\bar{x}/h - \bar{x}/kh), \\
+\text{\textit{i.e.}} &amp; \displaystyle x/kh \cdot  G + \bar{x}/kh \cdot  G' &amp; \displaystyle{}&gt; x/h \cdot  G + \bar{x}/h \cdot  G',
+\end{array}\]</span></p>
+<p>whence the result.</p>
+<p><span id="pg155" class="pagenum">155</span> (49.1) The above proposition can be generalised for the case of exclusive alternatives <span class="math inline">\(x, x', x'' \ldots\)</span> (in place of <span class="math inline">\(x\)</span>,&nbsp;<span class="math inline">\(\bar{x}\)</span>).</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}r@{}l}
+\text{For $\{a^h b^h c^h \ldots\}$} &amp;  &amp; \displaystyle{} \\
+&amp;  &amp; \displaystyle{}= x/h . \{a^{xh} b^{xh} c \ldots\} \{a^h x\} \{b^h x\} \{c^h x\} \ldots \\
+&amp;  &amp; \displaystyle{}+ x'/h . \{a^{x'h} b^{x'h} c \ldots\} \{a^h x'\} \{b^h x'\} \{c^h x'\} \ldots \\
+&amp;  &amp; \displaystyle{}+ x''/h . \{a^{x''h} b^{x''h} c \ldots\} \{a^h x''\} \{b^h x''\} \{c^h x''\} \ldots + \ldots;
+\end{array}\]</span></p>
+<p>from which, it follows that, if <span class="math inline">\(\{a^{xh} b^{xh} c \ldots\} \text{etc.} \nless 1\)</span>, and if <span class="math inline">\(\{a^hx - 1\}\)</span>, <span class="math inline">\(\{b^h x - 1\}\)</span>, <span class="math inline">\(\{c^h x - 1\}\)</span>, etc., have the same sign, then <span class="math inline">\(\{a^h b^h c \ldots\}\)</span> is increasing (with the number of letters) from unity.</p>
+<p>Mr.&nbsp;Johnson describes this result as a generalisation of the corrected “middle term fallacy” (see <a href="./ch05.html">Chap.&nbsp;V</a>. <a href="./ch05.html#s4">§&nbsp;4</a>).</p>
+<section id="appendix-on-symbolic-treatments-of-probability" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="appendix-on-symbolic-treatments-of-probability">Appendix: On Symbolic Treatments of Probability</h2>
+<p><span class="smallcaps">The</span> use of the symbol&nbsp;<span class="math inline">\(0\)</span> for impossibility and <span class="math inline">\(1\)</span>&nbsp;for certainty was first introduced by Leibnitz in a very early pamphlet, entitled <em>Specimen certitudinis seu demonstrationum in jure, exhibitum in doctrina conditionum</em>, published in 1665 (<em>vide</em> Couturat, <em>Logique de Leibnitz</em>, p.&nbsp;553). Leibnitz represented intermediate degrees of probability by the sign&nbsp;<span class="math inline">\(\frac{1}{2}\)</span>, meaning, however, by this symbol a <em>variable</em> between <span class="math inline">\(0\)</span>&nbsp;and&nbsp;<span class="math inline">\(1\)</span>.</p>
+<p>Several modern writers have made some attempt at a symbolic treatment of Probability. But with the exception of Boole, whose methods I have discussed in detail in Chapters <a href="./ch15.html">XV</a>., <a href="./ch16.html">XVI</a>., and <a href="./ch17.html">XVII</a>., no one has worked out anything very elaborate.</p>
+<p>Mr.&nbsp;McColl published a number of brief notes on Probability of considerable interest—see especially his <em>Symbolic Logic</em>, <em>Sixth Paper on the Calculus of Equivalent Statements</em>, and <em>On the Growth and Use of a Symbolical Language</em>. The conception of probability as a relation between propositions underlies his symbolism, as it does mine.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> The probability of <span class="math inline">\(a\)</span>, relative to the <em>à&nbsp;priori</em> premiss&nbsp;<span class="math inline">\(h\)</span>, he writes&nbsp;<span class="math inline">\(\dfrac{a}{\epsilon}\)</span>; and the probability, given <span class="math inline">\(b\)</span>&nbsp;in addition to the <em>à&nbsp;priori</em> premiss, he writes&nbsp;<span class="math inline">\(\dfrac{a}{b}\)</span>. Thus <span class="math inline">\(\dfrac{a}{\epsilon} = \dfrac{a}{h}\)</span>, and <span class="math inline">\(\dfrac{a}{b} = a/bh\)</span>. The difference <span class="math inline">\(\dfrac{a}{b} - \dfrac{a}{\epsilon}\)</span>, <em>i.e.</em>&nbsp;the change in the probability of&nbsp;<span class="math inline">\(a\)</span> brought about by the addition of&nbsp;<span class="math inline">\(b\)</span> to the evidence, he calls ‘the dependence of the statement <span class="math inline">\(a\)</span> upon the statement&nbsp;<span class="math inline">\(b\)</span>,’ <span id="pg156" class="pagenum">156</span> and denotes it by&nbsp;<span class="math inline">\(\delta\dfrac{a}{b}\)</span>. Thus <span class="math inline">\(\delta\dfrac{a}{b}=0\)</span>, where, in my terminology, <span class="math inline">\(b\)</span> is <em>irrelevant</em> to&nbsp;<span class="math inline">\(a\)</span> on evidence&nbsp;<span class="math inline">\(h\)</span>. The multiplication and addition formulæ he gives as follows: <span class="math inline">\(\dfrac{ab}{\epsilon} = \dfrac{a}{\epsilon}\cdot \dfrac{b}{a}
+                      = \dfrac{b}{\epsilon}\cdot \dfrac{a}{b}\)</span>.</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}c}
+&amp; \displaystyle \frac{a+b}{\epsilon}
+  = \frac{a}{\epsilon} + \frac{b}{\epsilon} - \frac{ab}{\epsilon}. \\
+\text{Also} &amp; \displaystyle \delta\frac{a}{b}
+  = \frac{A}{B}\delta \frac{b}{a}, \text{ where } A = \frac{a}{\epsilon}.
+\end{array}\]</span></p>
+<p>It is surprising how little use he succeeds in making of these good results. He arrives, however, at the inverse formula in the shape— <span class="math display">\[\frac{c_r}{v}
+  = \frac{\dfrac{c_r}{\epsilon}\dfrac{v}{c_r}}
+         {\sum_{r=1}^{r=n}\dfrac{c_r}{\epsilon}\cdot \dfrac{v}{c_r}},\]</span> where <span class="math inline">\(c_{1} \ldots c_{n}\)</span> are a series of mutually exclusive causes of the event&nbsp;<span class="math inline">\(v\)</span> and include all possible causes of it; reaching it as a generalisation of the proposition <span class="math display">\[\frac{a}{b} = \frac{\dfrac{a}{\epsilon}\cdot \dfrac{b}{a}}
+                   {\dfrac{a}{\epsilon}\cdot \dfrac{b}{a}+\dfrac{\bar{a}}{\epsilon}\cdot \dfrac{b}{\bar{a}}}\]</span></p>
+<p>In a paper entitled “Operations in Relative Number with Applications to the Theory of Probabilities,”<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> Mr.&nbsp;B.&nbsp;I. Gilman attempted a symbolic treatment based on a frequency theory similar to Venn’s, but made more precise and more consistent with itself: “Probability has to do, not with individual events, but with classes of events; and not with one class, but with a pair of classes,—the one containing, the other contained. The latter being the one with which we are principally concerned, we speak, by an ellipsis, of its probability without mentioning the containing class; but in reality probability is a ratio, and to define it we must have both correlates given.” But Mr.&nbsp;Gilman’s symbolic treatment leads to very little. More recently R.&nbsp;Laemmel, in his <em>Untersuchungen über die Ermittlung von Wahrscheinlichkeiten</em>, made a beginning on somewhat similar lines; but in his case also the symbolic treatment leads to no substantial results.</p>
+<p>Apart from the writers mentioned above, there are a few who have incidentally made use of a probability symbol. It will be sufficient to cite Czuber.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> He denotes the probability of an event&nbsp;<span class="math inline">\(E\)</span> <span id="pg157" class="pagenum">157</span> by&nbsp;<span class="math inline">\(W(E)\)</span>, and the probability of the event&nbsp;<span class="math inline">\(E\)</span> given the occurrence of an event&nbsp;<span class="math inline">\(F\)</span> by&nbsp;<span class="math inline">\(W_{F}(E)\)</span>. He uses this symbol to give <span class="math inline">\(W_{F}(E) = W_{\bar{F}}(E)\)</span> as the criterion of the independence of the events <span class="math inline">\(E\)</span>&nbsp;and&nbsp;<span class="math inline">\(F\)</span> (<span class="math inline">\(\bar{F}\)</span> denoting the non-occurrence of&nbsp;<span class="math inline">\(F\)</span>); <span class="math inline">\(W_{F}(E)=1\)</span>, as the expression of the fact that <span class="math inline">\(E\)</span> is a necessary consequence of&nbsp;<span class="math inline">\(F\)</span>; and one or two other similar results.</p>
+<p>Finally there is in the <em>Bulletin of the Physico-mathematical Society of Kazan</em> for 1887 a memoir in Russian by Platon S. Porotzki entitled “A Solution of the General Problem of the Theory of Probability by Means of Mathematical Logic.” I have seen it stated that Schröder intended to publish ultimately a symbolic treatment of Probability. Whether he had prepared any manuscript on the subject before his death I do not know.</p>
+
+
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>The substance of propositions (41)&nbsp;to&nbsp;(49) below is derived in its entirety from his notes,—the exposition only is mine.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>See <a href="./ch16.html#ref-180">p.&nbsp;180</a> below.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>I did not come across these notes until my own method was considerably developed. Mr.&nbsp;McColl has been the first to use the fundamental symbol of Probability.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Published in the volume of Johns Hopkins <em>Studies in Logic</em>.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p><em>Wahrscheinlichkeitsrechnung</em>, vol.&nbsp;i.&nbsp;pp.&nbsp;43–48.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch13.html" class="pagination-link" aria-label="Chapter XIII: The Fundamental Theorems of Necessary Inference">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Chapter XIII: The Fundamental Theorems of Necessary Inference</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch15.html" class="pagination-link" aria-label="Chapter XV: Numerical Measurement and Approximation of Probabilities">
+        <span class="nav-page-text">Chapter XV: Numerical Measurement and Approximation of Probabilities</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

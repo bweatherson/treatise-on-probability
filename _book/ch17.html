@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Chapter XVII: Some Problems in Inverse Probability, including Averages – A Treatise on Probability</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch18.html" rel="next">
+<link href="./ch16.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script>
+  // Let \text{...} inside equations understand text-mode macros (~, \textit, etc.)
+  window.MathJax = {
+    loader: { load: ['[tex]/textmacros'] },
+    tex: { packages: { '[+]': ['textmacros'] } }
+  };
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch10.html">Part II: Fundamental Theorems</a></li><li class="breadcrumb-item"><a href="./ch17.html">Chapter XVII: Some Problems in Inverse Probability, including Averages</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">A Treatise on Probability</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About this edition</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I: Fundamental Ideas</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter I: The Meaning of Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter II: Probability in Relation to the Theory of Knowledge</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter III: The Measurement of Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter IV: The Principle of Indifference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter V: Other Methods of Determining Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VI: The Weight of Arguments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VII: Historical Retrospect</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VIII: The Frequency Theory of Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter IX: The Constructive Theory of Part I. Summarized</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II: Fundamental Theorems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter X: Introductory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XI: The Theory of Groups, with special reference to Logical Consistence, Inference, and Logical Priority</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XII: The Definitions and Axioms of Inference and Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIII: The Fundamental Theorems of Necessary Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIV: The Fundamental Theorems of Probable Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XV: Numerical Measurement and Approximation of Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVI: Observations on the Theorems of Chapter XIV. and their Developments, including Testimony</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Chapter XVII: Some Problems in Inverse Probability, including Averages</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III: Induction and Analogy</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVIII: Introduction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIX: The Nature of Argument by Analogy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XX: The Value of Multiplication of Instances, or Pure Induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch21.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXI: The Nature of Inductive Argument Continued</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch22.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXII: The Justification of these Methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch23.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIII: Some Historical Notes on Induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notes-part3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes on Part III</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV: Some Philosophical Applications of Probability</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch24.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIV: The Meanings of Objective Chance, and of Randomness</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch25.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXV: Some Problems arising out of the Discussion of Chance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch26.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVI: The Application of Probability to Conduct</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V: The Foundations of Statistical Inference</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch27.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVII: The Nature of Statistical Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch28.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVIII: The Law of Great Numbers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch29.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIX: The Use of <em>à priori</em> Probabilities for the Prediction of Statistical Frequency—the Theorems of Bernoulli, Poisson, and Tchebycheff</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch30.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXX: The Mathematical use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Laplace</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch31.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXI: The Inversion of Bernoulli’s Theorem</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch32.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXII: The Inductive use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Lexis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch33.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXIII: Outline of a Constructive Theory</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bibliography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bibliography</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./subject-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Index</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch10.html">Part II: Fundamental Theorems</a></li><li class="breadcrumb-item"><a href="./ch17.html">Chapter XVII: Some Problems in Inverse Probability, including Averages</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Chapter XVII: Some Problems in Inverse Probability, including Averages</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><span id="pg186" class="pagenum">186</span> <span id="s1" class="paranum"><strong>1.</strong></span> <span class="smallcaps">The</span> present chapter deals with ‘problems’—that is to say, with applications to particular abstract questions of some of the fundamental theorems demonstrated in <a href="./ch14.html">Chapter&nbsp;XIV</a>. It is without philosophical interest and should probably be omitted by most readers. I introduce it here in order to show the analytical power of the method developed above and its advantage in ease and especially in accuracy over other methods which have been employed.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> <a href="#s2">§&nbsp;2</a> is mainly based upon some problems discussed by Boole. <a href="#s3">§§&nbsp;3</a>–7 deal with the fundamental theory connecting averages and laws of error. <a href="#s8">§§&nbsp;8</a>–11 treat discursively the Arithmetic Average, the Method of Least Squares, and Weighting.</p>
+<p><span id="s2" class="paranum"><strong>2.</strong></span> In the following paragraph solutions are given of some problems posed by Boole in chapter&nbsp;xx.&nbsp;of his <em>Laws of Thought</em>. Boole’s own method of solving them is constantly erroneous,<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> and the difficulty of his method is so great that I do not know of any one but himself who has ever attempted to use it. The term ‘cause’ is frequently used in these examples where it might have been better to use the term ‘hypothesis.’ For by a possible cause of an event no more is here meant than an antecedent occurrence, the knowledge of which is relevant to our anticipation of the event; it does not mean an antecedent from which the event in question <em>must</em> follow.</p>
+<p>(56) The <em>à&nbsp;priori</em> probabilities of two causes <span class="math inline">\(A_1\)</span>&nbsp;and&nbsp;<span class="math inline">\(A_2\)</span> are <span class="math inline">\(c_1\)</span>&nbsp;and&nbsp;<span class="math inline">\(c_2\)</span> respectively. The probability that if the cause&nbsp;<span class="math inline">\(A_1\)</span> <span id="pg187" class="pagenum">187</span> occur, an event&nbsp;<span class="math inline">\(E\)</span> will accompany it (whether as a consequence of&nbsp;<span class="math inline">\(A_1\)</span> or not), is&nbsp;<span class="math inline">\(p_1\)</span>, and the probability that <span class="math inline">\(E\)</span> will accompany&nbsp;<span class="math inline">\(A_2\)</span>, if <span class="math inline">\(A_2\)</span> present itself, is&nbsp;<span class="math inline">\(p_2\)</span>. Moreover, the event&nbsp;<span class="math inline">\(E\)</span> cannot appear in the absence of both the causes <span class="math inline">\(A_1\)</span>&nbsp;and&nbsp;<span class="math inline">\(A_2\)</span>. Required the probability of the event&nbsp;<span class="math inline">\(E\)</span>.</p>
+<p>This problem is of great historical interest and has been called Boole’s ‘Challenge Problem.’ Boole originally proposed it for solution to mathematicians in 1851 in the <em>Cambridge and Dublin Mathematical Journal</em>. A result was given by Cayley<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> in the <em>Philosophical Magazine</em>, which Boole declared to be erroneous.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> He then entered the field with his own solution.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> “Several attempts at its solution,” he says, “have been forwarded to me, all of them by mathematicians of great eminence, all of them admitting of particular verification, yet differing from each other and from the truth.”<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> After calculations of considerable length and great difficulty he arrives at the conclusion that <span class="math inline">\(u\)</span> is the probability of the event&nbsp;<span class="math inline">\(E\)</span> where <span class="math inline">\(u\)</span> is that root of the equation <span class="math display">\[\frac{\left[1 - c_1(1 - p_1) - u\right]\left[1 - c_2(1 - p_2) - u\right]}{1 - u}
+  = \frac{(u - c_1p_1)(u - c_2p_2)}{c_1p_1 + c_2p_2 - u}\]</span> which is not less than <span class="math inline">\(c_1p_1\)</span> and&nbsp;<span class="math inline">\(c_2p_2\)</span> and not greater than <span class="math inline">\(1 - c_1(1 - p_1)\)</span>, <span class="math inline">\(1 - c_2(1 - p_2)\)</span> or <span class="math inline">\(c_1p_1 + c_2p_2\)</span>.</p>
+<p>This solution can easily be seen to be wrong. For in the case where <span class="math inline">\(A_1\)</span>&nbsp;and&nbsp;<span class="math inline">\(A_2\)</span> cannot both occur, the solution is <span class="math inline">\(u = c_1p_1 + c_2p_2\)</span>; whereas Boole’s equations do not reduce to <span id="pg188" class="pagenum">188</span> this simplified form. The mistake which Boole has made is the one general to his system, referred to in <a href="./ch16.html">Chapter&nbsp;XVI</a>., <a href="#s6">§&nbsp;6</a>.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
+<p>The correct solution, which is very simple, can be reached as follows:</p>
+<p>Let <span class="math inline">\(a_1\)</span>,&nbsp;<span class="math inline">\(a_2\)</span>,&nbsp;<span class="math inline">\(e\)</span> assert the occurrences of the two causes and the event respectively, and let <span class="math inline">\(h\)</span> be the <em>data</em> of the problem.</p>
+<p>Then we have <span class="math inline">\(a_1/h = c_1\)</span>, <span class="math inline">\(a_2/h = c_2\)</span>, <span class="math inline">\(e/a_1 h = p_1\)</span>, <span class="math inline">\(e/a_2 h = p_2\)</span>: we require&nbsp;<span class="math inline">\(e/h\)</span>. Let <span class="math inline">\(e/h = u\)</span>, and let <span class="math inline">\(a_1a_2/eh = z\)</span>. Since the event cannot occur in the absence of both the causes, <span class="math display">\[e/\bar{a}_1 \bar{a}_2 h = 0.\]</span> It follows from this that <span class="math inline">\(\bar{a}_1 \bar{a}_2/eh = 0\)</span>, unless <span class="math inline">\(e/h = 0\)</span>,</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}c@{\qquad}l}
+\text{\textit{i.e.}} &amp; \displaystyle (a_1 + a_2)/eh = 1, &amp;  \\
+\text{whence} &amp; \displaystyle a_1/eh + a_2/eh = 1 + a_1 a_2/eh &amp; \text{by~(24).} \\
+\text{Now} &amp; \displaystyle a_1/eh = \frac{c_1 p_1}{u} \text{ and } a_2/eh = \frac{c_2 p_2}{u}, &amp;  \\
+&amp; \displaystyle \therefore u = \frac{c_1 p_1 + c_2 p_2}{1 + z}, &amp;
+\end{array}\]</span></p>
+<p>where <span class="math inline">\(z\)</span> is the probability after the event that <em>both</em> the causes were present.</p>
+<p>If we write <span class="math inline">\(e a_1 a_2/h = y\)</span>,</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}r@{}l}
+&amp; \displaystyle y &amp; \displaystyle{}= a_1 a_2/eh \cdot  e/h = uz \\
+\text{so that} &amp; \displaystyle u &amp; \displaystyle{}= (c_1 p_1 + c_2 p_2) - y.
+\end{array}\]</span></p>
+<p>Boole’s solution fails by attempting to be independent of <span class="math inline">\(y\)</span>&nbsp;or&nbsp;<span class="math inline">\(z\)</span>.</p>
+<p>(56.1) Suppose that we wish to find limits for the solution which are independent of <span class="math inline">\(y\)</span>&nbsp;and&nbsp;<span class="math inline">\(z\)</span>: then, since <span class="math inline">\(y \eqslantless 0\)</span>, <span class="math inline">\(u \eqslantless c_1 p_1 + c_2 p_2\)</span>.</p>
+<p>Again <span class="math display">\[e/h = e\bar{a}_1/h + ea_1/h
+    \eqslantless \bar{a}_1/h + ea_1/h
+    \eqslantless 1 - c_2 + c_2 p_2
+  \quad\text{by (24.2) and~(4).}\]</span> Similarly <span class="math inline">\(e/h \eqslantless -c_2 + c_2p_2\)</span>. From the same equations it appears that <span class="math inline">\(e/h \eqslantless c_1 p_1\)</span> and&nbsp;<span class="math inline">\(c_2 p_2\)</span>.</p>
+<p><span id="pg189" class="pagenum">189</span> <span class="math inline">\(\therefore u\)</span> lies between <span class="math display">\[\text{the greatest of }
+\smash[t]{\left\{
+\begin{aligned}
+&amp; c_1p_1\\
+&amp; c_2p_2
+\end{aligned}
+\right.}
+\text{ and the least of }
+\smash[t]{\left\{
+\begin{aligned}
+&amp;c_1p_1 + c_2p_2\\
+&amp;1 - c_1(1 - p_1)\\
+&amp;1 - c_2(1 - p_2).
+\end{aligned}
+\right.}\]</span></p>
+<p>It will be seen that these numerical limits are the same as the limits obtained by Boole for the roots of his equations.</p>
+<p>(56.2) Suppose that the <em>à&nbsp;priori</em> probabilities of the causes <span class="math inline">\(c_1\)</span>&nbsp;and&nbsp;<span class="math inline">\(c_2\)</span> are to be eliminated. The only limit we then have is <span class="math inline">\(u &lt; p_1 + p_2\)</span>.</p>
+<p>(56.3) Suppose that one of the <em>à&nbsp;priori</em> probabilities&nbsp;<span class="math inline">\(c_2\)</span> is to be eliminated. We then have limits <span class="math inline">\(c_1p_1 \eqslantless u \eqslantless 1 - c_1 + c_1p_1\)</span>. If, therefore, <span class="math inline">\(c_1\)</span>&nbsp;is large, <span class="math inline">\(u\)</span>&nbsp;does not differ widely from&nbsp;<span class="math inline">\(c_1p_1\)</span>.</p>
+<p>(56.4) Suppose <span class="math inline">\(p_2\)</span> is to be eliminated. We then have <span class="math display">\[\begin{align*}
+c_1p_1 \eqslantless u
+  &amp;\eqslantless c_1p_1 + c_2\\
+  &amp;\eqslantless c_1p_1 + 1 - c_1.
+\end{align*}\]</span></p>
+<p>If therefore <span class="math inline">\(c_1\)</span> is large or <span class="math inline">\(c_2\)</span> small, <span class="math inline">\(u\)</span>&nbsp;does not differ widely from&nbsp;<span class="math inline">\(c_1p_1\)</span>.</p>
+<p>(56.5) If <span class="math inline">\(a_1/a_2h = a_1/h\)</span>, <em>i.e.</em>&nbsp;if our knowledge of each of the causes is independent, we have a closer approximation. For <span class="math display">\[\begin{gather*}
+y = ea_1a_2/h
+  = e/a_1a_2h \cdot  a_1/a_2h \cdot  a_2/h
+  = e/a_1a_2h \cdot  c_1c_2, \\
+\therefore u = c_1p_1 + c_2p_2 - c_1c_2 \cdot  e/a_1a_2h, \\
+\therefore u &gt; c_1p_1 + c_2p_2 - c_1c_2.
+\end{gather*}\]</span></p>
+<p>(57) We may now generalise&nbsp;(56) and discuss the case of <span class="math inline">\(n\)</span>&nbsp;causes. If an event can only happen as a consequence of one <em>or more</em> of certain causes <span class="math inline">\(A_1\)</span>,&nbsp;<span class="math inline">\(A_2\)</span>, <span class="math inline">\(\ldots~A_n\)</span>, and if <span class="math inline">\(c_1\)</span> is the <em>à&nbsp;priori</em> probability of the cause <span class="math inline">\(A_1\)</span> and&nbsp;<span class="math inline">\(p_1\)</span> the probability that, if the cause&nbsp;<span class="math inline">\(A_1\)</span> be known to exist, the event&nbsp;<span class="math inline">\(E\)</span> will occur: required the probability of&nbsp;<span class="math inline">\(E\)</span>.</p>
+<p>This is Boole’s problem&nbsp;VI. (<em>Laws of Thought</em>, p.&nbsp;336). As the result of ten pages of mathematics, he finds the solution to be the root lying between certain limits of an equation of the <span class="math inline">\(n\)</span><sup><em>th</em></sup>&nbsp;degree which he cannot solve. I know no other discussion of the problem. The solution is as follows:</p>
+<p><span class="math display">\[\begin{array}{c@{\qquad}l}
+\displaystyle e/h = e\bar{a}_1/h + ea_1/h
+    = e\bar{a}_1/h + e/a_1h \cdot  a_1/h
+    = e\bar{a}_1/h + c_1p_1 &amp; \text{(i.)} \\
+\displaystyle e\bar{a}_1/h
+    = e\bar{a}_1\bar{a}_2/h + e\bar{a}_1/a_2h \cdot  a_2/h
+    = e\bar{a}_1\bar{a}_2/h + c_2 \cdot  e\bar{a}_1/a_2h, &amp;  \\
+\displaystyle e\bar{a}_1/a_2h
+    = e/a_2h - ea_1/a_2h
+    = p_2 - \frac{1}{c_2} \cdot  ea_1a_2/h, &amp;
+\end{array}\]</span></p>
+<p><span id="pg190" class="pagenum">190</span> <span class="math display">\[\begin{gather*}
+\therefore e/h
+  = e\bar{a}_1\bar{a}_2/h + c_1p_1 + c_2p_2 - ea_1a_2/h, \\
+    e\bar{a}_1\bar{a}_2/h
+  = e\bar{a}_1\bar{a}_2\bar{a}_3/h + e\bar{a}_1\bar{a}_2a_3/h,
+\end{gather*}\]</span></p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}r@{}l}
+\text{and} &amp; \displaystyle e\bar{a}_1\bar{a}_2a_3/h &amp; \displaystyle{}= e\bar{a}_1\bar{a}_2/a_3h \cdot  c_3
+   = c_3\left\{e/a_3h - e\overline{\bar{a}_1\bar{a}_2}/a_3/h\right\} \\
+&amp;  &amp; \displaystyle{}= c_3p_3 - e\overline{\bar{a}_1\bar{a}_2}a_3/h,
+\end{array}\]</span></p>
+<p><span class="math display">\[\therefore e/h
+  = e\bar{a}_1\bar{a}_2\bar{a}_3/h + c_1p_1 + c_2p_2 + c_3p_3
+  - e\bar{a}_1a_2/h - e\overline{\bar{a}_1\bar{a}_2}a_3/h.\]</span> In general <span class="math display">\[\begin{align*}
+e\bar{a}_1\bar{a}_2 \ldots \bar{a}_{r-1}/h
+  &amp;= e\bar{a}_1\bar{a}_2 \ldots \bar{a}_{r-1}\bar{a}_r/h
+   + e\bar{a}_1\bar{a}_2 \ldots \bar{a}_{r-1}a_r/h \\
+&amp;= e\bar{a}_1 \ldots \bar{a}_r/h
+   + e\bar{a}_1 \ldots \bar{a}_{r-1}/a_r h \cdot  c_r \\
+&amp;= e\bar{a}_1 \ldots \bar{a}_r/h
+   + c_r \left\{e/a_rh - \overline{e\bar{a}_1 \ldots \bar{a}_{r-1}}/a_rh \right\} \\
+&amp;= e\bar{a}_1 \ldots \bar{a}_r/h + c_rp_r
+   - e\overline{\bar{a}_1 \ldots \bar{a}_{r-1}}a_r/h.
+\end{align*}\]</span> <span class="math display">\[\therefore \text{ finally we have } e/h = e\bar{a}_1 \ldots \bar{a}_n/h + \sum_1^n c_r p_r - \sum_2^n e\overline{\bar{a} \ldots \bar{a}_{r-1}}a_r/h.\]</span> But since the <span class="math inline">\(n\)</span>&nbsp;causes are supposed to be exhaustive</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}c@{\qquad}l}
+&amp; \displaystyle e\bar{a}_1 \ldots \bar{a}_n/h = 0, &amp;  \\
+&amp; \displaystyle \therefore e/h = \sum_1^n c_r p_r - \sum_2^n e\overline{\bar{a}_1 \ldots \bar{a}_{r-1}}a_r/h &amp; \text{(ii.).} \\
+\text{Let} &amp; \displaystyle e\overline{\bar{a}_1 \ldots \bar{a}_{r-1}}a_r/h = n_r; &amp;  \\
+\text{then} &amp; \displaystyle e/h = \sum_1^n c_r p_r - \sum_2^n n_r &amp; \text{(iii.).}
+\end{array}\]</span></p>
+<p>(57.1) If our knowledge of the several causes is independent, if, that is to say, our knowledge of the existence of any one of them is not relevant to the probability of the existence of any other, so that <span class="math inline">\(a_r/a_sh = a_r/h = c_r\)</span>, then <span class="math display">\[\begin{align*}
+e\overline{\bar{a}_1 \ldots \bar{a}_{r-1}}a_r/h
+  &amp;= e\overline{\bar{a}_1 \ldots \bar{a}_{r-1}}/a_rh \cdot  c_r\\
+&amp;= c_r \cdot  e\overline{\bar{a}_1 \ldots \bar{a}_{r-1}}a_rh \{1 - \bar{a}_1 \ldots \bar{a}_{r-1}/a_rh\} \\
+&amp;= c_r \left[1 - \prod_1^{r-1}(1 - c_1) \ldots (1 - c_{r-1})\right]e
+     /\overline{\bar{a}_1 \ldots \bar{a}_{r-1}}a_rh.
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}c}
+\text{Let} &amp; \displaystyle e/\overline{\bar{a}_1 \ldots \bar{a}_{r-1}}a_rh = m_r, \\
+\text{then} &amp; \displaystyle e/h = \sum_{r=1}^{r=n} c_r p_r
+    - \sum_{r=2}^{r=n} c_r \left[1 - \prod_{s=1}^{s=r-1}(1 - c_s)\right]m_r.
+\end{array}\]</span></p>
+<p>These results do not look very promising as they stand, but they lead to some useful approximations on the elimination of <span class="math inline">\(m_r\)</span>&nbsp;and&nbsp;<span class="math inline">\(n_r\)</span> and to some interesting special cases.</p>
+<p><span id="pg191" class="pagenum">191</span> (57.2) From equation&nbsp;(i.)&nbsp;it follows that <span class="math inline">\(e/h \eqslantgtr c_1p_1\)</span> and <span class="math inline">\(e/h \eqslantless 1 - c_1(1 - p_1)\)</span>; and from equation&nbsp;(ii.)&nbsp;that <span class="math inline">\(e/h \eqslantless \sum_1^n c_r p_r\)</span>;</p>
+<p><span class="math inline">\(\therefore e/h\)</span> lies between <span class="math display">\[\text{the greatest of }
+\left\{
+\begin{aligned}
+&amp;c_1p_1 \\
+&amp;\vdots \\
+&amp;c_np_n
+\end{aligned}
+\right.
+\text{ and the least of }
+\left\{
+\begin{aligned}
+&amp;\sum_1^n c_rp_r \\
+&amp;1 - c_1(1 - p_1) \\
+&amp; \vdots \\
+&amp;1 - c_n(1 - p_n).
+\end{aligned}
+\right.\]</span></p>
+<p>(57.3) Further, if the causes are independent it follows from&nbsp;(57.1) that <span class="math display">\[e/h \eqslantgtr \sum_1^n c_r p_r
+  - \sum_2^n c_r {\textstyle\left[1 - \prod_1^{r-1}(1 - c_s)\right]},\]</span> so that <span class="math inline">\(e/h\)</span> lies between <span class="math display">\[\begin{array}{@{}c@{}}\text{the} \\ \text{greatest} \\ \text{of}\end{array}
+\left\{
+\begin{aligned}
+&amp;{\textstyle\sum_1^n c_rp_r - \sum_2^n c_r \bigl[1 - \prod\limits_1^{r-1}(1 - c_s)\bigr]}\\
+&amp;c_1p_1 \\
+&amp;\vdots \\
+&amp;c_np_n
+\end{aligned}
+\right.
+\begin{array}{@{}l@{}}\text{and the} \\ \text{least of}\end{array}
+\left\{
+\begin{aligned}
+&amp;{\textstyle\sum_1^n c_r p_r} \\
+&amp;1 - c_1(1 - p_1)\\
+&amp;\vdots \\
+&amp;1 - c_n(1 - p_n).
+\end{aligned}
+\right.\]</span></p>
+<p>(57.4) Now consider the case in which <span class="math inline">\(p_1 = p_2 = \ldots = p_n = 1\)</span>, <em>i.e.</em>&nbsp;in which any of the causes would be sufficient, and in which the causes are independent. Then <span class="math inline">\(m_r = 1\)</span>; so that <span class="math display">\[\begin{align*}
+e/h &amp;= \sum_{r=1}^{r=n}c_r
+     - \sum_{r=2}^{r=n}c_r \left[1 - \prod_{s=1}^{s=r-1}(1 - c_s)\right] \\
+    &amp;= 1 - (1 - c_1)(1 - c_2) \ldots (1 - c_n).
+\end{align*}\]</span></p>
+<p>(57.5) Let <span class="math inline">\(c_1\)</span>, <span class="math inline">\(c_2 \ldots c_n\)</span> be small quantities so that their squares and products may be neglected.</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}c}
+\text{Then} &amp; \displaystyle e/h = \sum c_rp_r,
+\end{array}\]</span></p>
+<p><em>i.e.</em>&nbsp;the smaller the probabilities of the causes the more do they approach the condition of being mutually exclusive.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></p>
+<p>(57.6) The <em>à&nbsp;posteriori</em> probability of a particular cause&nbsp;<span class="math inline">\(a_r\)</span> after the event has been observed is <span class="math display">\[\begin{align*}
+a_r/eh &amp;= \frac{e/a_rh \cdot  a_r/h}{e/h} \\
+       &amp;= \frac{p_rc_r}{e/h}.
+\end{align*}\]</span></p>
+<p>(This is Boole’s problem&nbsp;IX., p.&nbsp;357).</p>
+<p><span id="pg192" class="pagenum">192</span> (58) The probability of the occurrence of a certain natural phenomenon under given circumstances is&nbsp;<span class="math inline">\(p\)</span>. There is also a probability&nbsp;<span class="math inline">\(a\)</span> of a permanent cause of the phenomenon, <em>i.e.</em>&nbsp;of a cause which would always produce the event under the circumstances supposed. What is the probability that the phenomenon, being observed <span class="math inline">\(n\)</span>&nbsp;times, will occur the&nbsp;<span class="math inline">\(n+1\)</span><sup><em>th</em></sup>?</p>
+<p>This is Boole’s problem&nbsp;X. (<em>Laws of Thought</em>, p.&nbsp;358). Boole arrives by his own method at the same result as that given below. It is necessary first of all to state the assumption somewhat more precisely. If <span class="math inline">\(x_r\)</span>&nbsp;asserts the occurrence of the event at the <span class="math inline">\(r^\text{th}\)</span>&nbsp;trial and <span class="math inline">\(t\)</span>&nbsp;the existence of the ‘permanent cause’ we have</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}c}
+&amp; \displaystyle x_r/h = p,\quad t/h = a,\quad x_r/th = 1, \\
+\text{and we require} &amp; \displaystyle x_{n+1}/x_1 \ldots x_nh = y_{n+1}.
+\end{array}\]</span></p>
+<p>It is also assumed that if there is <em>no</em> permanent cause the probability of&nbsp;<span class="math inline">\(x_s\)</span> is not affected by the observations&nbsp;<span class="math inline">\(x_r\)</span>, etc.,&nbsp;<em>i.e.</em>&nbsp;</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}c}
+&amp; \displaystyle x_s/x_r \ldots x_t\bar{t}h = x_s/\bar{t}h,  \\
+&amp; \displaystyle x_s/\bar{t}h
+  = \frac{x_s\bar{t}/h}{\bar{t}/h}
+  = \frac{x_s/h - x_s t/h}{\bar{t}/h}
+  = \frac{p - a}{1 - a}, \\
+&amp; \displaystyle \begin{aligned}
+x_r/x_1 \ldots x_{r-1}h
+  &amp;= x_r t/x_1 \ldots x_{r-1}h + x_r\bar{t}/x_1 \ldots x_{r-1}h \\
+  &amp;= t/x_1 \ldots x_{r-1}h + x_r/\bar{t}x_1 \ldots x_{r-1}h \cdot  \bar{t}/x_1 \ldots x_{r-1}h \\
+  &amp;= \frac{x_1 \ldots x_{r-1}t/h}{x_1 \ldots x_{r-1}/h}
+   + \frac{p-a}{1-a}
+   \cdot  \frac{x_1 \ldots x_{r-1}/\bar{t}h \cdot  \bar{t}/h}{x_1 \ldots x_{r-1}/h} \\
+&amp;= \frac{a}{y_1y_2 \ldots y_{r-1}}
+   + \frac{p-a}{1-a}
+     \frac{\left(\dfrac{p-a}{1-a}\right)^{r-1}(1-a)}{y_1y_2\ldots y_{r-1}},
+\end{aligned} \\
+\text{\textit{i.e.}} &amp; \displaystyle y_r = \frac{a + (p-a)\left(\dfrac{p-a}{1-a}\right)^{r-1}}{y_1y_2 \ldots y_{r-1}}. \\
+\text{Also} &amp; \displaystyle y_1 = p \text{ and } y_2 = \frac{a + (p-a)\dfrac{p-a}{1-a}}{y_1},
+\end{array}\]</span><a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a></p>
+<p><span id="pg193" class="pagenum">193</span> <span class="math display">\[\begin{array}{l@{\qquad}c}
+\text{so that} &amp; \displaystyle y_{n+1} = \frac{a + (p-a)\left(\dfrac{p-a}{1-a}\right)^n}
+               {a + (p-a)\left(\dfrac{p-a}{1-a}\right)^{n-1}}.
+\end{array}\]</span></p>
+<p>(58.1)&nbsp;If <span class="math inline">\(p=a\)</span>, <span class="math inline">\(y_n=1\)</span>; for if an event can only occur as the result of a permanent cause, a single occurrence makes future occurrences certain under similar conditions.</p>
+<p>(58.2) <span class="math display">\[y_{n+1} - y_n = \frac{a(p-a)\left(\dfrac{p-a}{1-a}\right)^{n-2}\left(1 - \dfrac{p-a}{1-a}\right)}
+               {\left[a + (p-a)\left(\dfrac{p-a}{1-a}\right)^{n-1}\right]\left[a + (p-a)\left(\dfrac{p-1}{1-a}\right)^{n-2}\right]}\]</span> (by easy algebra);</p>
+<p>and <span class="math inline">\(p\)</span> is always <span class="math inline">\(&gt;a\)</span> and&nbsp;<span class="math inline">\(&lt;1\)</span>.</p>
+<p>So that <span class="math inline">\((p-a)\left(\dfrac{p-a}{1-a}\right)^r\)</span> is positive and decreases as <span class="math inline">\(r\)</span>&nbsp;increases, <span class="math display">\[\therefore y_{n+1} &gt; y_n.\]</span></p>
+<p>As <span class="math inline">\(n\)</span> increases <span class="math inline">\(y_n=1-\epsilon\)</span>, where <span class="math display">\[\epsilon = (p-a)\left[1 - \left(\dfrac{p-a}{1-a}\right)\right]\frac{\left(\dfrac{p-a}{1-a}\right)^{n-2}}{a + (p-a)\left(\dfrac{p-a}{1-a}\right)^{n-2}},\]</span> so that for any positive value of&nbsp;<span class="math inline">\(\eta\)</span> however small a value of&nbsp;<span class="math inline">\(n\)</span> can be found such that <span class="math inline">\(\epsilon&lt;\eta\)</span> so long as <span class="math inline">\(a\)</span>&nbsp;is not zero.</p>
+<p>(58.3)&nbsp;<span class="math inline">\(t_n\)</span> the <em>à posteriori</em> probability of a permanent cause after <span class="math inline">\(n\)</span>&nbsp;successful observations is</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}c}
+&amp; \displaystyle t/x_1 \ldots x_nh
+  = \frac{x_1 \ldots x_n/th\cdot  t/h}{x_1 \ldots x_n/h}
+  = \frac{a}{y_1y_2 \ldots y_n}, \\
+\text{\textit{i.e.}} &amp; \displaystyle t_n
+  = \frac{a}{a + (p-a)\left(\dfrac{p-a}{1-a}\right)^n}, \\
+&amp; \displaystyle t_n = 1-\epsilon'\text{, where }
+\epsilon'
+  = \frac{(p-a)\left(\dfrac{p-a}{1-a}\right)^n}
+         {a + (p-a)\left(\dfrac{p-a}{1-a}\right)^n}.
+\end{array}\]</span></p>
+<p><span id="pg194" class="pagenum">194</span> So that <span class="math inline">\(t_n\)</span>&nbsp;approaches the limit unity as <span class="math inline">\(n\)</span>&nbsp;increases, so long as <span class="math inline">\(a\)</span> is not zero.</p>
+<p><span id="s3" class="paranum"><strong>3.</strong></span> The following is a common type of statistical problem.<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a> We are given a series of measurements, or observations, or estimates of the true value of a given quantity; and we wish to determine what function of these measurements will yield us the <em>most probable</em> value of the quantity, on the basis of this evidence. The problem is not determinate unless we have some good ground for making an assumption as to how likely we are in each case to make errors of given magnitudes. But such an assumption, with or without justification, is frequently made.</p>
+<p>The functions of the original measurements which we commonly employ, in order to yield us approximations to the most probable value of the quantity measured, are the various kinds of means or averages—the arithmetic mean, for example, or the median. The relation, which we assume, between errors of different magnitudes and the probabilities that we have made errors of those magnitudes, is called a <em>law of error</em>. Corresponding to each law of error which we might assume, there is some function of the measurements which represents the most probable value of the quantity. The object of the following paragraphs is to discover what laws of error, if we assume them, correspond to each of the simple types of average, and to discover this by means of a systematic method.</p>
+<p><span id="s4" class="paranum"><strong>4.</strong></span> Let us assume that the real value of the quantity is either <span class="math inline">\(b_1, \ldots b_r \ldots b_n\)</span>, and let <span class="math inline">\(a_r\)</span>&nbsp;represent the conclusion that the value is, in fact,&nbsp;<span class="math inline">\(b_r\)</span>. Further let <span class="math inline">\(x_r\)</span>&nbsp;represent the evidence that a measurement has been made of magnitude&nbsp;<span class="math inline">\(y_r\)</span>.</p>
+<p>If a measurement&nbsp;<span class="math inline">\(y_p\)</span> has been made, what is the probability that the real value is&nbsp;<span class="math inline">\(b_s\)</span>? The application of the theorem of inverse probability yields the following result: <span class="math display">\[a_s/x_ph
+  = \frac{x_p/a_sh \cdot  a_s/h}
+         {\sum^{r=n}_{r=1}x_p/a_rh \cdot  a_r/h}\]</span> (the number of possible values of the quantity being&nbsp;<span class="math inline">\(n\)</span>), where <span class="math inline">\(h\)</span>&nbsp;stands for any other relevant evidence which we may have, in addition to the fact that a measurement&nbsp;<span class="math inline">\(x_p\)</span> has been made.</p>
+<p>Next, let us suppose that a number of measurements <span class="math inline">\(y_1 \ldots y_m\)</span> <span id="pg195" class="pagenum">195</span> have been made; what is now the probability that the real value is&nbsp;<span class="math inline">\(b_s\)</span>? We require the value of <span class="math inline">\(a_s/x_1x_2 \ldots x_mh\)</span>. As before, <span class="math display">\[a_s/x_1x_2 \ldots x_mh
+  = \frac{x_1 \ldots x_m/a_sh \cdot  a_s/h}
+         {\sum^{r=x}_{r=1}x_1\ldots x_m/a_rh \cdot  a_r/h}.\]</span></p>
+<p>At this point we must introduce the simplifying assumption that, if we knew the real value of the quantity, the different measurements of it would be <em>independent</em>, in the sense that a knowledge of what errors have actually been made in some of the measurements would not affect in any way our estimate of what errors are likely to be made in the others. We assume, in fact, that <span class="math inline">\(x_r/x_p \ldots x_sa_rh = x_r/a_rh\)</span>. This assumption is exceedingly important. It is tantamount to the assumption that our law of error is unchanged throughout the series of observations in question. The general evidence&nbsp;<span class="math inline">\(h\)</span>, that is to say, which justifies our assumption of the particular law of error which we do assume, is of such a character that a knowledge of the actual errors made in a number of measurements, not more numerous than those in question, are absolutely or approximately irrelevant to the question of what form of law we ought to assume. The law of error which we assume will be based, presumably, on an experience of the relative frequency with which errors of different magnitudes have been made under analogous circumstances in the past. The above assumption will <em>not</em> be justified if the additional experience, which a knowledge of the errors in the new measurements would supply, is sufficiently comprehensive, relatively to our former experience, to be capable of modifying our assumption as to the shape of the law of error, or if it suggests that the circumstances, in which the measurements are being carried out, are not so closely analogous as was originally supposed.</p>
+<p>With this assumption, <em>i.e.</em>&nbsp;that <span class="math inline">\(x_1\)</span>,&nbsp;etc., are independent of one another relatively to evidence <span class="math inline">\(a_r h\)</span>,&nbsp;etc., it follows from the ordinary rule for the multiplication of independent probabilities that</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}c}
+&amp; \displaystyle x_1\ldots x_m/a_sh = \prod \limits^{q=m}_{q=1}x_q/a_s h. \\
+\text{Hence} &amp; \displaystyle a_s/x_1x_2 \ldots x_mh
+  = \frac{a_s/h \cdot  \prod \limits^{q=m}_{q=1}x_q/a_sh}
+         {\sum^{r=n}_{r=1}
+          \left[ \prod \limits^{q=m}_{q=1} x_q/a_rh \cdot  a_r/h \right]}.
+\end{array}\]</span></p>
+<p><span id="pg196" class="pagenum">196</span> The <em>most probable</em> value of the quantity under measurement, given the <span class="math inline">\(m\)</span>&nbsp;measurements <span class="math inline">\(y_1\)</span>,&nbsp;etc.—which is our <em>quaesitum</em>—is therefore that value which makes the above expression a maximum. Since the denominator is the same for all values of&nbsp;<span class="math inline">\(b_s\)</span>, we must find the value which makes the numerator a maximum. Let us assume that <span class="math inline">\(a_1/h = a_2/h = \ldots = a_n/h\)</span>. We assume, that is to say, that we have no reason <em>à&nbsp;priori</em> (<em>i.e.</em>&nbsp;before any measurements have been made) for thinking any one of the possible values of the quantity more likely than any other. We require, therefore, the value of&nbsp;<span class="math inline">\(b_s\)</span> which makes the expression <span class="math inline">\(\prod \limits^{q=m}_{q=1}x_q/a_s h\)</span> a maximum. Let us denote this value by&nbsp;<span class="math inline">\(y\)</span>.</p>
+<p>We can make no further progress without a further assumption. Let us assume that <span class="math inline">\(x_q/a_sh\)</span>—namely, the probability of a measurement&nbsp;<span class="math inline">\(y_q\)</span> assuming the real value to be&nbsp;<span class="math inline">\(b_s\)</span>—is an algebraic function&nbsp;<span class="math inline">\(f\)</span> of <span class="math inline">\(y_q\)</span> and&nbsp;<span class="math inline">\(b_s\)</span>, the same function for all values of <span class="math inline">\(y_q\)</span> and&nbsp;<span class="math inline">\(b_s\)</span> within the limits of the problem.<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a> We assume, that is to say, <span class="math inline">\(x_q/a_sh = f(y_q, b_s)\)</span>, and we have to find the value of&nbsp;<span class="math inline">\(b_s\)</span>, namely&nbsp;<span class="math inline">\(y\)</span>, which makes <span class="math inline">\(\prod \limits^{q=m}_{q=1}f(y_q, y)\)</span> a maximum. Equating to zero the differential coefficient of this expression with respect to&nbsp;<span class="math inline">\(y\)</span>, we have <span class="math inline">\(\sum^{q=m}_{q=1}\dfrac{f'(y_q, y)}{f(y_q, y)} = 0\)</span>,<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a> where <span class="math inline">\(f' = \dfrac{df}{dy}\)</span>. This equation may be written for brevity in the form <span class="math inline">\(\sum \dfrac{f'_q}{f_q} = 0\)</span>.</p>
+<p>If we solve this equation for&nbsp;<span class="math inline">\(y\)</span>, the result gives us the value of the quantity under observation, which is most probable relatively to the measurements we have made.</p>
+<p>The act of differentiation assumes that the possible values of&nbsp;<span class="math inline">\(y\)</span> are so numerous and so uniformly distributed within the range in question, that we may, without sensible error, regard them as continuous.</p>
+<p><span id="s5" class="paranum"><strong>5.</strong></span> This completes the <em>prolegomena</em> of the inquiry. We are <span id="pg197" class="pagenum">197</span> now in a position to discover what laws of error correspond to given assumptions respecting the algebraic relation between the measurements and the most probable value of the quantity, and <em>vice versa</em>. For the law of error determines the form of&nbsp;<span class="math inline">\(f(y_q,y)\)</span>. And the form <span class="math inline">\(f(y_q,y)\)</span> determines the algebraic relation <span class="math inline">\(\sum \dfrac{f'_q}{f_q} = 0\)</span> between the measurements and the most probable value. It may be well to repeat that <span class="math inline">\(f(y_q,y)\)</span> denotes the probability to us that an observer will make a measurement&nbsp;<span class="math inline">\(y_q\)</span> in observing a quantity whose true value we know to be&nbsp;<span class="math inline">\(y\)</span>. A law of error tells us what this probability is for all possible values of <span class="math inline">\(y_q\)</span> and&nbsp;<span class="math inline">\(y\)</span> within the limits of the problem.</p>
+<p>(i.) If the most probable value of the quantity is equal to the arithmetic mean of the measurements, what law of error does this imply? <span class="math display">\[\begin{align*}
+\sum\frac{f'_q}{f_q}
+  &amp;= \begin{array}[t]{@{}l@{}}\text{$0$} \\ \text{must be equivalent to $\sum (y - y_q) = 0$, since the most} \\ \text{probable value~$y$ must equal $\dfrac{1}{m} \sum^{q=m}_{q=1} y_q$.}\end{array} \\
+\therefore \dfrac{f'_q}{f_q}
+  &amp;= \begin{array}[t]{@{}l@{}}\text{$\phi''(y)(y - y_q)$} \\ \text{where $\phi''(y)$ is some function which} \\ \text{is not zero and is independent of~$y_q$.}\end{array}
+\end{align*}\]</span></p>
+<p>Integrating,</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}r@{}l}
+&amp; \displaystyle \log f_q &amp; \displaystyle{}= \begin{array}[t]{@{}l@{}}\text{$\int \phi''(y)(y - y_q)\, dy + \psi(y_q)$} \\ \text{where $\psi(y_q)$ is some function} \\ \text{independent of~$y$.}\end{array} \\
+&amp;  &amp; \displaystyle{}= \phi'(y)(y - y_q) - \phi(y) + \psi(y_q). \\
+\text{So that} &amp; \displaystyle f_q &amp; \displaystyle{}= e^{\phi'(y)(y - y_q) - \phi(y) + \psi(y_q)}.
+\end{array}\]</span></p>
+<p>Any law of error of this type, therefore, leads to the arithmetic mean of the measurements as the most probable value of the quantity measured.</p>
+<p>If we put <span class="math inline">\(\phi(y) = -k^2y^2\)</span> and <span class="math inline">\(\psi(y_q) = -k^2y_q^2 + \log A\)</span>, we obtain <span class="math display">\[\begin{align*}
+f_q &amp;= Ae^{-k^2(y - y_q)^2}, \text{ the form normally assumed}, \\
+    &amp;= Ae^{-k^2z_q^2},
+\end{align*}\]</span> where <span class="math inline">\(z_q\)</span> is the absolute magnitude of the error in the measurement&nbsp;<span class="math inline">\(y_q\)</span>.</p>
+<p>This is, clearly, only one amongst a number of possible solutions. But with one additional assumption we can prove that this is the only law of error which leads to the arithmetic mean. <span id="pg198" class="pagenum">198</span> Let us assume that negative and positive errors of the same absolute amount are equally likely.</p>
+<p>In this case <span class="math inline">\(f_q\)</span> must be of the form <span class="math inline">\(Be^{\theta(y - y_q)^2}\)</span>, <span class="math display">\[\therefore \phi'(y)(y - y_q) - \phi(y) + \psi(y_q) = \theta(y - y_q)^2.\]</span></p>
+<p>Differentiating with respect to&nbsp;<span class="math inline">\(y\)</span>, <span class="math display">\[\phi''(y) = 2\frac{d}{d(y - y_q)^2}\theta (y - y_q)^2.\]</span></p>
+<p>But <span class="math inline">\(\phi''(y)\)</span> is, by hypothesis, independent of&nbsp;<span class="math inline">\(y_q\)</span>.</p>
+<p><span class="math inline">\(\therefore \dfrac{d}{d(y - y_q)^2} \theta(y - y_q)^2 = -k^2\)</span> where <span class="math inline">\(k\)</span>&nbsp;is constant; integrating, <span class="math inline">\(\theta (y - y_q)^2 = -k^2(y - y_q)^2 + \log C\)</span> and we have <span class="math inline">\(f_q = Ae^{-k^2(y - y_q)^2}\)</span> (where <span class="math inline">\(A = BC\)</span>).</p>
+<p>(ii.) What is the law of error, if the geometric mean of the measurements leads to the most probable value of the quantity?</p>
+<p>In this case <span class="math inline">\(\sum \dfrac{f'_q}{f_q}= 0\)</span> must be equivalent to <span class="math inline">\(\prod \limits^{q=m}_{q=1} y_q = y^m\)</span>, <em>i.e.</em>&nbsp;to <span class="math display">\[\sum \log\frac{y_q}{y} = 0.\]</span> Proceeding as before, we find that the law of error is <span class="math display">\[f_q = Ae^{\phi'(y) \log \frac{y_q}{y} + \int \frac{\phi'(y)}{y}\, dy + \psi(y_q)}.\]</span> There is no solution of this which satisfies the condition that negative and positive errors of the same absolute magnitude are equally likely. For we must have <span class="math display">\[\begin{gather*}
+\phi'(y) \log \frac{y_q}{y} + \int \frac{\phi'(y)}{y}\, dy + \psi(y_q) = \phi(y - y_q)^2 \\
+\text{or } \phi''(y) \log \frac{y_q}{y} = \frac{d}{dy} \phi(y - y_q)^2,
+\end{gather*}\]</span> which is impossible.</p>
+<p>The simplest law of error, which leads to the geometric mean, seems to be obtained by putting <span class="math inline">\(\phi'(y) = -ky\)</span>, <span class="math inline">\(\psi(y_q) = 0\)</span>. This gives <span class="math inline">\(f_q = A \left(\dfrac{y}{y_q}\right)^{ky} e^{-ky}\)</span>.</p>
+<p>A law of error, which leads to the geometric mean of the observations as the most probable value of the quantity, has been previously discussed by Sir&nbsp;Donald McAlister (<em>Proceedings of the Royal Society</em>, vol.&nbsp;xxix.&nbsp;(1879) p.&nbsp;365). His investigation depends upon the obvious fact that, if the geometric mean of the <span id="pg199" class="pagenum">199</span> observations yields the most probable value of the quantity, the arithmetic mean of the logarithms of the observations must yield the most probable value of the logarithm of the quantity. Hence, if we suppose that the logarithms of the observations obey the normal law of error (which leads to their arithmetic mean as the most probable value of the logarithms of the quantity), we can by substitution find a law of error for the observations themselves which must lead to the geometric mean of them as the most probable value of the quantity itself.</p>
+<p>If, as before, the observations are denoted by <span class="math inline">\(y_q\)</span>,&nbsp;etc., and the quantity by&nbsp;<span class="math inline">\(y\)</span>, let their logarithms be denoted by <span class="math inline">\(l_q\)</span>,&nbsp;etc., and by&nbsp;<span class="math inline">\(l\)</span>. Then, if <span class="math inline">\(l_q\)</span>,&nbsp;etc., obey the normal law of error, <span class="math inline">\(f(l_q, l) = Ae^{-k^2(l_q - l)^2}\)</span>. Hence the law of error for <span class="math inline">\(y_q\)</span>,&nbsp;etc., is determined by <span class="math display">\[\begin{align*}
+f(y_q, y)
+  &amp;= Ae^{-k^2(\log y_q - \log y)^2}\\
+  &amp;= Ae^{-k^2(\log \frac{y_q}{y})^2},
+\end{align*}\]</span> and the most probable value of&nbsp;<span class="math inline">\(y\)</span> must, clearly, be the geometric mean of <span class="math inline">\(y_q\)</span>,&nbsp;etc.</p>
+<p>This is the law of error which was arrived at by Sir Donald McAlister. It can easily be shown that it is a special case of the generalised form which I have given above of all laws of error leading to the geometric mean. For if we put <span class="math inline">\(\psi(y_q) = -k^2(\log y_q)^2\)</span>, and <span class="math inline">\(\phi'(y) = 2k^2 \log y\)</span>, we have <span class="math display">\[\begin{align*}
+f_q &amp;= Ae^{2k^2 \log y \log \frac{y_q}{y} + \int 2k^2\, \frac{\log y}{y}\, dy - k^2(\log y_q)^2}\\
+    &amp;= Ae^{2k^2 \log y \log y_q - 2k^2 (\log y)^2 + k^2(\log y)^2 - k^2 (\log y_q)^2}\\
+    &amp;= Ae^{-k^2\left(\log \frac{y_q}{y}\right)^2}.
+\end{align*}\]</span></p>
+<p>A similar result has been obtained by Professor J.&nbsp;C. Kapteyn.<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a> But he is investigating frequency curves, not laws of error, and this result is merely incidental to his main discussion. His method, however, is not unlike a more generalised form of Sir Donald McAlister’s. In order to discover the frequency curve of certain quantities&nbsp;<span class="math inline">\(y\)</span>, he supposes that there are certain other quantities&nbsp;<span class="math inline">\(z\)</span>, functions of the quantities&nbsp;<span class="math inline">\(y\)</span>, which are given by <span class="math inline">\(z = F(y)\)</span>, and that the frequency curve of these quantities&nbsp;<span class="math inline">\(z\)</span> is <em>normal</em>. By this device he is enabled in the investigation of a type of skew frequency curve, which is likely to be met with often, to utilise certain statistical constants corresponding to <span id="pg200" class="pagenum">200</span> those which have been already calculated for the normal curve.</p>
+<p>In fact the main advantage both of Sir Donald McAlister’s law of error and of Professor Kapteyn’s frequency curves lies in the possibility of adapting without much trouble to unsymmetrical phenomena numerous expressions which have been already calculated for the normal law of error and the normal curve of frequency.<a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a></p>
+<p>This method of proceeding from arithmetic to geometric laws of error is clearly capable of generalisation. We have dealt with the geometric law which can be derived from the normal arithmetic law. Similarly if we start from the simplest geometric law of error, namely, <span class="math inline">\(f_q = A\left(\dfrac{y}{y_q}\right)^{k^2y} e^{-k^2y}\)</span>, we can easily find, by writing <span class="math inline">\(\log y = l\)</span> and <span class="math inline">\(\log y_q = l_q\)</span>, the corresponding arithmetic law, namely, <span class="math inline">\(f_q = Ae^{k^2el(l - l_q) - k^2el}\)</span>, which is obtained from the generalised arithmetic law by putting <span class="math inline">\(\phi(l) = k^2e^{l}\)</span> and <span class="math inline">\(\psi(l_q) = 0\)</span>. And, in general, corresponding to the arithmetic law <span class="math display">\[f_q = Ae^{\phi'(y)(y - y_q) - \phi(y) + \psi(y_q)},\]</span> we have the geometric law <span class="math display">\[f_q = Ae^{\phi'_l(z) \log \frac{z_q}{z } + \int \frac{\phi_l(z)}{z}\, dz + \psi_l(z_q)},\]</span> where <span class="math display">\[y = \log z,\
+y_q = \log z_q,\
+\int \frac{\phi'_1(z)}{z}\, dz = \phi(\log z) \text{ and } \psi_l(z_q) = \psi(\log z_q).\]</span></p>
+<p>(iii.) What law of error does the harmonic mean imply?</p>
+<p>In this case, <span class="math inline">\(\sum\dfrac{f'_q}{f_q} = 0\)</span> must be equivalent to <span class="math inline">\(\sum\left(\dfrac{1}{y_q} - \dfrac{1}{y}\right) = 0\)</span>.</p>
+<p>Proceeding as before, we find that <span class="math inline">\(f_q = Ae^{\phi'(y)\left[\frac{1}{y_q} - \frac{1}{y}\right] - \int \frac{\phi'(y)}{y^2}\, dy + \psi(y_q)}\)</span>. A simple form of this is obtained by putting <span class="math inline">\(\phi'(y) = -k^2y^2\)</span> and <span class="math inline">\(\psi(y_q) = -k^2y_q\)</span>. Then <span class="math inline">\(f_q = Ae^{\frac{k^2}{y_q} (y - y_q)^2} = Ae^{-k^2\frac{z_q^2}{y_q}}\)</span>. With this law, positive and negative errors of the same absolute magnitude are not equally likely.</p>
+<p>(iv.) If the most probable value of the quantity is equal to the median of the measurements, what is the law of error?</p>
+<p>The median is usually defined as the measurement which <span id="pg201" class="pagenum">201</span> occupies the middle position when the measurements are ranged in order of magnitude. If the number of measurements&nbsp;<span class="math inline">\(m\)</span> is odd, the most probable value of the quantity is the <span class="math inline">\(\dfrac{m+1}{2}\)</span>th, and, if the number is even, all values between the <span class="math inline">\(\dfrac{m}{2}\)</span>th and the <span class="math inline">\(\left(\dfrac{m}{2}+1\right)\)</span>th are equally probable amongst themselves and more probable than any other. For the present purpose, however, it is necessary to make use of another property of the median, which was known to Fechner (who first introduced the median into use) but which seldom receives as much attention as it deserves. <em>If&nbsp;<span class="math inline">\(y\)</span> is the median of a number of magnitudes, the sum of the absolute differences </em>(<em>i.e.</em>&nbsp;<em>the difference always reckoned positive</em>)* between <span class="math inline">\(y\)</span> and each of the magnitudes is a minimum.* The median&nbsp;<span class="math inline">\(y\)</span> of <span class="math inline">\(y_1y_2\ldots y_m\)</span> is found, that is to say, by making <span class="math inline">\(\sum^m_1 |y_q - y|\)</span> a minimum where <span class="math inline">\(|y_q - y|\)</span> is the difference always reckoned positive between <span class="math inline">\(y_q\)</span> and&nbsp;<span class="math inline">\(y\)</span>.</p>
+<p>We can now return to the investigation of the law of error corresponding to the median.</p>
+<p>Write <span class="math inline">\(|y - y_q| = z_q\)</span>. Then since <span class="math inline">\(\sum^m_1 z_q\)</span> is to be a minimum we must have <span class="math inline">\(\sum^m_1 \dfrac{y - y_q}{z_q} = 0\)</span>. Whence, proceeding as before, we have <span class="math display">\[f_q = Ae^{\int \frac{y - y_q}{z_q}\, \phi''(y)\, dy + \psi(y_q).}\]</span></p>
+<p>The simplest case of this is obtained by putting</p>
+<p><span class="math display">\[\begin{array}{l@{\qquad}r@{}l}
+&amp; \displaystyle \phi''(y) &amp; \displaystyle{}= -k^2, \\
+&amp; \displaystyle \psi(y_q) &amp; \displaystyle{}= \frac{y-y_q}{z_q}\, k^2y_q, \\
+\text{whence} &amp; \displaystyle f_q &amp; \displaystyle{}= Ae^{-k^2|y - y_q|} = Ae^{-k^2 z_q}.
+\end{array}\]</span></p>
+<p>This satisfies the additional condition that positive and negative errors of equal magnitude are equally likely. Thus in this important respect the median is as satisfactory as the arithmetic mean, and the law of error which leads to it is as simple. It also resembles the normal law in that it is a function of the error <em>only</em>, and not of the magnitude of the measurement as well.</p>
+<p>The median law of error, <span class="math inline">\(f_q = Ae^{-k^2 z_q}\)</span>, where <span class="math inline">\(z_q\)</span>&nbsp;is the absolute amount of the error always reckoned positive, is of some historical <span id="pg202" class="pagenum">202</span> interest, because it was the earliest law of error to be formulated. The first attempt to bring the doctrine of averages into definite relation with the theory of probability and with laws of error was published by Laplace in 1774 in a memoir “sur la probabilité des causes par les événemens.”<a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a> This memoir was not subsequently incorporated in his <em>Théorie analytique</em>, and does not represent his more mature view. In the <em>Théorie</em> he drops altogether the law tentatively adopted in the memoir, and lays down the main lines of investigation for the next hundred years by the introduction of the <em>normal</em> law of error. The popularity of the normal law, with the arithmetic mean and the method of least squares as its corollaries, has been very largely due to its overwhelming advantages, in comparison with all other laws of error, for the purposes of mathematical development and manipulation. And in addition to these technical advantages, it is probably applicable as a first approximation to a larger and more manageable group of phenomena than any other single law. So powerful a hold indeed did the normal law obtain on the minds of statisticians, that until quite recent times only a few pioneers have seriously considered the possibility of preferring in certain circumstances other means to the arithmetic and other laws of error to the normal. Laplace’s earlier memoir fell, therefore, out of remembrance. But it remains interesting, if only for the fact that a law of error there makes its appearance for the first time.</p>
+<p>Laplace sets himself the problem in a somewhat simplified form: “Déterminer le milieu que l’on doit prendre entre trois observations données d’un même phénomène.” He begins by assuming a law of error <span class="math inline">\(z = \phi(y\)</span>), where <span class="math inline">\(z\)</span>&nbsp;is the probability of an error&nbsp;<span class="math inline">\(y\)</span>; and finally, by means of a number of somewhat arbitrary assumptions, arrives at the result <span class="math inline">\(\phi (y) = \dfrac{m}{2} e^{-my}\)</span>. If this formula is to follow from his arguments, <span class="math inline">\(y\)</span>&nbsp;must denote the <em>absolute</em> error, always taken positive. It is not unlikely that Laplace was led to this result by considerations other than those by which he attempts to justify it.</p>
+<p>Laplace, however, did not notice that his law of error led to the median. For, instead of finding the most probable value, which would have led him straight to it, he seeks the “mean of error”—the value, that is to say, which the true value is as likely <span id="pg203" class="pagenum">203</span> to fall short of as to exceed. This value is, for the median law, laborious to find and awkward in the result. Laplace works it out correctly for the case where the observations are no more than three.</p>
+<p><span id="s6" class="paranum"><strong>6.</strong></span> I do not think that it is possible to find by this method a law of error which leads to the mode. But the following general formulae are easily obtained:</p>
+<p>(v.) If <span class="math inline">\(\sum \theta(y_q, y)\)</span> is the law of relation between the measurements and the most probable value of the quantity, then the law of error <span class="math inline">\(f_q(y_q, y)\)</span> is given by <span class="math inline">\(f_q = Ae^{\int \theta (y_qy)\phi''(y)\, dy + \psi(y_q)}\)</span>. Since <span class="math inline">\(f_q\)</span>&nbsp;lies between <span class="math inline">\(0\)</span>&nbsp;and&nbsp;<span class="math inline">\(1\)</span>, <span class="math inline">\(\int \theta (y_qy)\phi''(y)\, dy + \psi(y_q) + \log A\)</span> must be negative for all values of <span class="math inline">\(y_q\)</span>&nbsp;and&nbsp;<span class="math inline">\(y\)</span> that are physically possible; and, since the values of&nbsp;<span class="math inline">\(y_q\)</span> are between them exhaustive, <span class="math display">\[\sum Ae^{\int \theta (y_qy)\phi''(y)\, dy + \psi(y_q)} = 1,\]</span> where the summation is for all terms that can be formed by giving&nbsp;<span class="math inline">\(y_q\)</span> every value <em>à&nbsp;priori</em> possible.</p>
+<p>(vi.) The most general form of the law of error, when it is assumed that positive and negative errors of the same magnitude are equally probable, is <span class="math inline">\(Ae^{-k^2 f(y - y_q)^2}\)</span>, where the most probable value of the quantity is given by the equation <span class="math display">\[\sum (y - y_q) f'(y - y_q)^2 = 0,\text{ where }
+f'(y - y_q)^2 = \frac{d}{d(y - y_q)^2} f(y - y_q)^2.\]</span> The arithmetic mean is a special case of this obtained by putting <span class="math inline">\(f(y - y_q)^2 = (y - y_q)^2\)</span>; and the median is a special case obtained by putting <span class="math inline">\(f(y - y_q)^2 = +\sqrt{(y - y_q)^2}\)</span>.</p>
+<p>We can obtain other special cases by putting <span class="math display">\[f(y - y_q)^2 = (y - y_q)^4,\]</span> when the law of error is <span class="math inline">\(Ae^{-k^2(y - y_q)^2}\)</span> and the most probable values are the roots of <span class="math inline">\(my^3 - 3y^2\sum y_q + 3y\sum y^2_q - \sum y^3_q = 0\)</span>; and by putting <span class="math inline">\(f(y - y_q)^2 = \log(y - y_q)^2\)</span>, when the law of error is <span class="math inline">\(\dfrac{A}{(y - y_q)} = 0\)</span> and the most probable values the roots of <span class="math inline">\(\sum \dfrac{1}{(y - y_q)} = 0\)</span>. In all these cases the law is a function of the error only.</p>
+<p><span id="s7" class="paranum"><strong>7.</strong></span> These results may be summarised thus. We have assumed:</p>
+<p>(a) That we have no reason, before making measurements, for <span id="pg204" class="pagenum">204</span> supposing that the quantity we measure is more likely to have any one of its possible values than any other.</p>
+<p>(b) That the errors are independent, in the sense that a <em>knowledge</em> of how great an error has been made in one case does not affect our expectation of the probable magnitude of the error in the next.</p>
+<p>(c) That the probability of a measurement of given magnitude, when in addition to the <em>à&nbsp;priori</em> evidence the real value of the quantity is supposed known, is an algebraic function of this given magnitude of the measurement and of the real value of the quantity.</p>
+<p>(d) That we may regard the series of possible values as continuous, without sensible error.</p>
+<p>(e) That the <em>à&nbsp;priori</em> evidence permits us to assume a law of error of the type specified in&nbsp;(c); <em>i.e.</em>&nbsp;that the algebraic function referred to in&nbsp;(c) is known to us <em>à&nbsp;priori</em>.</p>
+<p>Subject to these assumptions, we have reached the following conclusions:</p>
+<p>(1) The most general form of the law of error is <span class="math display">\[f_q = Ae^{\int \phi''(y)\theta (y_qy)\, dy + \psi(y_q)},\]</span> leading to the equation <span class="math inline">\(\sum\theta (y_qy) = 0\)</span>, connecting the most probable value and the actual measurements, where <span class="math inline">\(y\)</span>&nbsp;is the most probable value and <span class="math inline">\(y_q\)</span>,&nbsp;etc., the measurements.</p>
+<p>(2) Assuming that positive and negative errors of the same absolute magnitude are equally likely, the most general form is <span class="math inline">\(f_q = Ae^{-k^2 f(y - y_q)^2}\)</span>, leading to the equation <span class="math inline">\(\sum (y - y_q) f'(y - y_q)^2 = 0\)</span>, where <span class="math inline">\(f'z = \dfrac{d}{dz}fz\)</span>. Of the special cases to which this form gives rise, the most interesting were</p>
+<p>(3) <span class="math inline">\(f_q = Ae^{-k^2(y - y_q)^2} = Ae^{-k^2z_q^2}\)</span>, where <span class="math inline">\(z_q = |y - y_q|\)</span>, leading to the arithmetic mean of the measurements as the most probable value of the quantity; and</p>
+<p>(4) <span class="math inline">\(f_q = Ae^{-k^2z_q}\)</span>, leading to the median.</p>
+<p>(5) The most general form leading to the arithmetic mean is <span class="math inline">\(f_q = Ae^{\phi'(y - y_q) - \phi(y) + \psi(y_q)}\)</span>, with the special cases&nbsp;(3), and</p>
+<p>(6) <span class="math inline">\(f_q = Ae^{k^2e^y (y - y_q) - k^2 e^y}\)</span>.</p>
+<p>(7) The most general form leading to the geometric mean is <span class="math inline">\(f_q = Ae^{\phi'(y)\log \frac{y_q}{y} + \int \frac{\phi'(y)}{y}\, dy + \psi (y_q)}\)</span>, with the special cases:</p>
+<p><span id="pg205" class="pagenum">205</span> (8) <span class="math inline">\(f_q = A\left(\frac{y}{y_q}\right)^{k^2y} e^{-k^2y}\)</span>, and</p>
+<p>(9) <span class="math inline">\(f_q = Ae^{-k^2\left(\log\frac{y_q}{y}\right)^2}\)</span>.</p>
+<p>(10) The most general form leading to the harmonic mean is <span class="math inline">\(f_q = Ae^{\phi'(y)\left[\frac{1}{y_q} - \frac{1}{y}\right] - \int\frac{\phi'(y}{y^2}\,dy + \psi(y_q)}\)</span>, with the special case</p>
+<p>(11) <span class="math inline">\(f_q = Ae^{-k^2\frac{(y - y_q)^2}{y_q}} = Ae^{-k^2\frac{z_q^2}{y_q}}\)</span>.</p>
+<p>(12) The most general form leading to the median is <span class="math display">\[f_q = Ae^{\phi'(y)\frac{y - y_q}{z_q} + \psi(y_q)},\]</span> with the special case&nbsp;(4).</p>
+<p>In each of these expressions, <span class="math inline">\(f_q\)</span>&nbsp;is the probability of a measurement&nbsp;<span class="math inline">\(y_q\)</span>, given that the true value is&nbsp;<span class="math inline">\(y\)</span>.</p>
+<p><span id="s8" class="paranum"><strong>8.</strong></span> The doctrine of Means and the allied theory of Least Squares comprise so extensive a subject-matter that they cannot be adequately treated except in a volume primarily devoted to them. As, however, they are one of the important practical applications of the theory of probability, I am unwilling to pass them by entirely; and the following discursive observations, chiefly relating to the Normal Law of Error, will serve, taken in conjunction with the paragraphs immediately preceding, to illustrate the connection between the theories of this treatise and the general treatment of averages.</p>
+<p><span id="s9" class="paranum"><strong>9.</strong></span> <em>The Claims of the Arithmetic Average</em>.—By definition the arithmetic average of a number of quantities is nothing more than their arithmetic sum divided by their number. But the utility of an average generally consists in our supposed right to substitute, in certain cases, this single measure for the varying measures of which it is a function. Sometimes this requires no justification; the word “average” is in these cases used for the sake of shortness, and merely to summarise a set of facts: as, for instance, when we say that the birth-rate in England is greater than the birth-rate in France.</p>
+<p>But there are other cases in which the average makes a more substantial claim to add to our knowledge. After a number of examiners of equal capacity have given varying marks to a candidate for the same paper, it may be thought fair to allow the candidate the average of the different marks allotted: and in general if several estimates of a magnitude have been made, <span id="pg206" class="pagenum">206</span> between the accuracy of which we have no reason to discriminate, we often think it reasonable to act as if the true magnitude were the average of the several measurements. Perhaps De&nbsp;Witt, in his report on Annuities to the States General in 1671,<a href="#fn16" class="footnote-ref" id="fnref16" role="doc-noteref"><sup>16</sup></a> was the first to use it scientifically. But as Leibniz points out: “Our peasants have made use of it for a long time according to their natural mathematics. For example, when some inheritance or land is to be sold, they form three bodies of appraisers; these bodies are called <em>Schurzen</em> in Low Saxon, and each body makes an estimate of the property in question. Suppose, then, that the first estimates its value to be <span class="math inline">\(1000\)</span> crowns, the second, <span class="math inline">\(1400\)</span>, the third, <span class="math inline">\(1500\)</span>; the sum of these three estimates is taken, viz.&nbsp;<span class="math inline">\(3900\)</span>, and because they were three bodies, the third, <em>i.e.</em>&nbsp;<span class="math inline">\(1300\)</span>, is taken as the mean value asked for. This is the axiom: <em>aequalibus aequalia</em>, equal suppositions must have equal consideration.”<a href="#fn17" class="footnote-ref" id="fnref17" role="doc-noteref"><sup>17</sup></a></p>
+<p>But this is a very inadequate axiom. Equal suppositions would have equal consideration, if the three estimates had been multiplied together instead of being added. The truth is that at all times the arithmetic mean has had <em>simplicity</em> to recommend it. It is always easier to add than to multiply. But simplicity is a dangerous criterion: “La nature,” says Fresnel, “ne s’est pas embarassée des difficultés d’analyse, elle n’a évité que la complication des moyens.”</p>
+<p>With Laplace and Gauss there began a series of attempts to <em>prove</em> the worth of the arithmetic mean. It was discovered that its use involved the assumption of a particular type of law of error for the <em>à&nbsp;priori</em> probabilities of given errors. It was also found that the assumption of this law led on to a more complicated rule, known as the Method of Least Squares for combining the results of observations which contain more than one doubtful quantity. In spite of a popular belief that, whilst the Arithmetic Mean is intuitively obvious, the Method of Least Squares depends upon doubtful and arbitrary assumptions, it can be demonstrated that the two stand and fall together.<a href="#fn18" class="footnote-ref" id="fnref18" role="doc-noteref"><sup>18</sup></a></p>
+<p><span id="pg207" class="pagenum">207</span> The analytical theorems of Laplace and Gauss are complicated, but the special assumptions upon which they are based are easily stated.<a href="#fn19" class="footnote-ref" id="fnref19" role="doc-noteref"><sup>19</sup></a> Gauss supposes (<em>a</em>)&nbsp;that the probability of a given error is a function of the error only and not also of the magnitude of the observation, (<em>b</em>)&nbsp;that the errors are so small that their cubes and higher powers may be neglected. Assumption&nbsp;(<em>a</em>) is arbitrary,<a href="#fn20" class="footnote-ref" id="fnref20" role="doc-noteref"><sup>20</sup></a> and Gauss did not state it explicitly. These two assumptions, together with certain others, lead us to the result. For let <span class="math inline">\(\phi(z)\)</span>&nbsp;be the law of error where <span class="math inline">\(z\)</span>&nbsp;is the error, and let us assume, as it always is assumed in these proofs, that <span class="math inline">\(\phi(z)\)</span> can be expanded by Maclaurin’s Theorem. Then <span class="math inline">\(\phi (x) = \phi (0) + z\phi'(0) + \dfrac{z^2}{2!}\phi''(0) + \dfrac{z^3}{3!}\phi'''(0) + \ldots\)</span>. It is also supposed that positive and negative errors are equally probable, <em>i.e.</em>&nbsp;<span class="math inline">\(\phi(z) = \phi(-z)\)</span>, so that <span class="math inline">\(\phi'(0)\)</span> and&nbsp;<span class="math inline">\(\phi'''(0)\)</span> vanish. Since we may neglect&nbsp;<span class="math inline">\(z^4\)</span> in comparison with&nbsp;<span class="math inline">\(z^2\)</span>, <span class="math inline">\(\phi{z} = \phi(0) + \frac{1}{2}z^2\phi''(0)\)</span>. But (neglecting&nbsp;<span class="math inline">\(z^4\)</span> and higher powers) <span class="math inline">\(a + bz^2 = ae^{\frac{bz^2}{a}}\)</span>, so that <span class="math inline">\(\phi(z) = ae^{\frac{bz^2}{a}}\)</span>.</p>
+<p>Gauss’s proof looks much more complicated than this, but he obtains the form <span class="math inline">\(ae^{\frac{bz^2}{a}}\)</span> by neglecting higher powers of&nbsp;<span class="math inline">\(z\)</span>, so that this expression is really equivalent to <span class="math inline">\(a + bz^2\)</span>. By this approximation he has reduced all the possible laws to an equivalent form.<a href="#fn21" class="footnote-ref" id="fnref21" role="doc-noteref"><sup>21</sup></a> It is true, therefore, that the normal law of error is, to the second power of the error, equivalent to any law of error, <em>which is a function of the error only, and for which positive and negative errors are equally probable</em>. Laplace also introduces assumptions equivalent to these.</p>
+<p>While mathematicians have endeavoured to establish the normal law of error and the arithmetic mean as a law of logic, <span id="pg208" class="pagenum">208</span> others have claimed for it the testimony of experience and have deemed it a law of nature.<a href="#fn22" class="footnote-ref" id="fnref22" role="doc-noteref"><sup>22</sup></a></p>
+<p>That this cannot be so, is evident. For suppose that <span class="math inline">\(x_1x_2 \ldots x_n\)</span> are a set of observations of an unknown quantity&nbsp;<span class="math inline">\(x\)</span>. Then, by this principle, <span class="math inline">\(x = \dfrac{1}{n}\sum x_r\)</span> gives the most probable value of&nbsp;<span class="math inline">\(x\)</span>. But suppose we had wished to determine&nbsp;<span class="math inline">\(x^2\)</span>, our observations, assuming that we can multiply correctly, would be <span class="math inline">\(x_1^2\)</span>,&nbsp;<span class="math inline">\(x_2^2 \ldots x_n^2\)</span>, and the most probable value of <span class="math inline">\(x^2 = \dfrac{1}{n}\sum x_r^2\)</span>. But <span class="math inline">\((\dfrac{1}{n}\sum x_r)^2 = \dfrac{1}{n}\sum x_r^2\)</span>. And in general, <span class="math inline">\(\dfrac{1}{n}\sum f(x_r) \neq f(\dfrac{1}{n}\sum x_r)\)</span>. Nor is this a consideration which can safely be ignored in practice. For our “observations” are often the result of some manipulation, and the particular shape in which we get them is not necessarily fixed for us. It is not easy to say what the <em>direct</em> observation is. In particular if any such law of sensation, as that enunciated by Fechner, is true (<em>i.e.</em>&nbsp;that sensation varies as the logarithm of the stimulus), the arithmetic mean must break down as a <em>practical</em> rule in all cases where human sensation is part of the instrument by means of which the observations are recorded.<a href="#fn23" class="footnote-ref" id="fnref23" role="doc-noteref"><sup>23</sup></a></p>
+<p>Apart, however, from theoretical refutations, statisticians now recognise that the arithmetic mean and the normal law of error can only be applied to certain special classes of phenomena. Quetelet<a href="#fn24" class="footnote-ref" id="fnref24" role="doc-noteref"><sup>24</sup></a> was, I think, the first to point this out. In England, Galton drew attention to the fact many years ago, and Professor Pearson<a href="#fn25" class="footnote-ref" id="fnref25" role="doc-noteref"><sup>25</sup></a> has shown “that the Gaussian-Laplace normal distribution is very far from being a general law of frequency distribution either for errors of observation or for the distribution of deviations from type such as occur in organic populations…. It is not even approximately correct, for example, in the distribution of barometric variations, of grades of fertility and incidence of disease.”</p>
+<p><span id="pg209" class="pagenum">209</span> The Arithmetic Mean occupies, therefore, no unique position; and it is worth while, from the point of view of probability, to discuss the properties of other possible means and laws of error, as, for example, on the lines indicated in the earlier part of this chapter.</p>
+<p><span id="s10" class="paranum"><strong>10.</strong></span> <em>The Method of Least Squares.</em>—The problem, to which this method is applied, is no more than the application of the same considerations, as those which we have just been discussing, to cases where the relation between the observed measurements and the quantity whose most probable value we require, involves more than one unknown.</p>
+<p>Owing to the surprising character of its conclusions, if they could be accepted as universally valid, and to the obscurity of the mathematical fabric that has been reared on and about it, this method has been surrounded by an unnecessary air of mystery. It is true that in recent times scepticism has grown at the expense of mystery. It is also true that just views have been held by individuals for sixty years past, notably by Leslie Ellis. But the old mistakes are not always corrected in the current text-books, and even so useful and generally used a treatise on Least Squares, as Professor Mansfield Merriman’s, opens with a series of very fallacious statements.</p>
+<p>The controversial side of the Method of Least Squares is purely logical; in the later developments there is much elaborate mathematics of whose correctness no one is in doubt. What it is important to state with the utmost possible clearness is the precise assumptions on which the mathematics is based; when these assumptions have been set forth, it remains to determine their applicability in particular cases.</p>
+<p>In dealing with averages we supposed ourselves to be presented with a number of direct observations of some quantity which it is desired to determine. But it is obvious that direct observations will be in many cases either impracticable or inconvenient; and our natural course will be to measure certain other quantities which we know to bear fixed and invariable relations to the unknowns we wish to determine. In surveying, for instance, or in astronomy, we constantly prefer to take measurements of angles or distances in which we are not interested for their own sakes, but which bear known geometrical relationships to the set of ultimate unknowns.</p>
+<p><span id="pg210" class="pagenum">210</span> If we wish to determine the most probable values of a set of unknowns <span class="math inline">\(x_1, x_2, \ldots x_r\)</span>, instead of obtaining a number of sets of direct observations of each, we may obtain a number of equations of observation of the following type: <span class="math display">\[\begin{array}{*{4}{r@{}}l}
+a_1x_1 &amp;{}+ a_2x_2 &amp;{}+ \ldots &amp;{}+ a_rx_r &amp;{}= V_1,\\
+b_1x_1 &amp;{}+ b_2x_2 &amp;{}+ \ldots &amp;{}+ b_rx_r &amp;{}= V_2,\\
+\cdots &amp; \cdots &amp; \cdots &amp; \cdots &amp; \cdots\\
+k_1x_1 &amp;{}+ k_2x_2 &amp;{}+ \ldots &amp;{}+ k_rx_r &amp;{}= V_n,
+\end{array}\]</span> where <span class="math inline">\(V_1\)</span>,&nbsp;etc., are the quantities <em>directly</em> observed, and the <span class="math inline">\(a'\)</span>s, <span class="math inline">\(b'\)</span>s,&nbsp;etc., are supposed known&nbsp;(<span class="math inline">\(n&gt;r\)</span>).</p>
+<p>We have in such a case <span class="math inline">\(n\)</span>&nbsp;equations to determine <span class="math inline">\(r\)</span>&nbsp;unknowns, and since the observations are likely to be inexact, there may be no precise solution whatever. In these circumstances we wish to know the most probable set of values of the&nbsp;<span class="math inline">\(x\)</span>’s warranted by these observations.</p>
+<p>The problem is precisely similar in kind to that dealt with by averages and differs only in the degree of its complexity. It is the problem of finding the most probable solution of such a set of discrepant equations of observation that the Method of Least Squares claims to solve.</p>
+<p>By 1750 the astronomers were obtaining such equations of observation in the course of their investigations, and the question arose as to the proper manner of their solution. Boscovich in Italy, Mayer and Lambert in Germany, Laplace in France, Euler in Russia, and Simpson in England proposed different methods of solution. Simpson, in 1757, was the first to introduce, by way of simplification, the assumption or axiom that positive and negative errors are equally probable.<a href="#fn26" class="footnote-ref" id="fnref26" role="doc-noteref"><sup>26</sup></a> The Method of Least Squares was first definitely stated by Legendre in 1805, who proposed it as an advantageous method of adjusting observations. This was soon followed by the ‘proofs’ of Laplace and Gauss. But it is easily shown that these proofs involve the normal law of error <span class="math inline">\(y = ke^{-k^2x^2}\)</span>, and the theory of Least Squares simply develops the mathematical results of applying to equations of observation, which involve more than one unknown, that law <span id="pg211" class="pagenum">211</span> of error which leads to the Arithmetic Mean in the case of a single unknown.</p>
+<p><span id="s11" class="paranum"><strong>11.</strong></span> <em>The Weighting of Averages.</em>—It is necessary to recur to the distinction made at the beginning of <a href="#s9">§&nbsp;9</a> between the two types to which our average, or, as it is generally termed in social inquiries, our index number, may belong. The average or index number may simply summarise a set of facts and give us the actual value of a composite quantity, as, for example, the index number of the cost of living. In such cases the composite quantity, in which we are interested, need not contain precisely the same number of units of each of the elementary quantities of which it is composed, so that the ‘weights,’ which denote the numbers of each elementary quantity appropriate to the composite quantity, are part of the definition of the composite quantity, and can no more be dispensed with than the magnitudes of the elementary quantities themselves. Nor in such cases is the rejection of discordant observations permissible; if, that is to say, some of the elementary quantities are subject to much wider variation, or to variations of a different type than the majority, that is no reason for rejecting them.</p>
+<p>On the other hand, the individual items, out of which the average is composed, may each be <em>indications</em> or approximate estimates of some <em>one single</em> quantity; and the average, instead of representing the measure of a composite quantity, may be selected as furnishing the most probable value of the single quantity, given, as evidence of its magnitude, the values of the various terms which make up the average.</p>
+<p>If this is the character of our average, the problem of weighting depends upon what we know about the individual observations or samples or indications, out of which our average is to be built up. The units in question may be <em>known</em> to differ in respects relevant to the probable value of the <em>quaesitum</em>. Thus there may be reasons, quite apart from the actual results of the individual observations or samples, for trusting some of them more than others. Our knowledge may indicate to us, in fact, that the constants of the laws of error appropriate to the several instances, even if the type of the law can be assumed to be constant, should be varied according to the data we possess about each. It may also indicate to us that the condition of <em>independence</em> between the instances, which the method of averages <span id="pg212" class="pagenum">212</span> presumes, is imperfectly satisfied, and consequently that our mode of combining the instances in an average must be modified accordingly.</p>
+<p>Some modern statisticians, who, really influenced perhaps by practical considerations, have been inclined to deprecate the importance of weighting on theoretical grounds, have not always been quite clear what kind of average they supposed themselves to be dealing with. In particular, discussions of the question of weighting in connection with index numbers of the value of money have suffered from this confusion. It has not been clear whether such index numbers really represent measures of a composite quantity or whether they are probable estimates of the value of a single quantity formed by combining a number of independent approximations towards the value of this quantity. The original Jevonian conception of an index number of the value of money was decidedly of the latter type. Modern work on the subject has been increasingly dominated by the other conception. A discussion of where the truth lies would lead me too far into the field of a subject-matter alien to that of this treatise.</p>
+<p>Theoretical arguments against weighting have sometimes been based on the fact that to weight the items of the average in an irrelevant manner, or, as it is generally expressed, in a random manner, is not likely, provided the variations between the weights are small compared with the variations between the items, to affect the result very much. But why should any one wish to weight an average “at random”? Such observations overlook the real meaning and significance of weights. They are probably inspired by the fact that a superficial treatment of statistics would sometimes lead to the introduction of weights which are irrelevant. In drawing a conclusion, for example, from the vital statistics of various towns, the figures of population for the different towns may or may not be relevant to our conclusion. It depends on the character of the argument. If they are relevant, it may be right to employ them as weights. If they are irrelevant, it must be wrong and unnecessary to do so. The fact that what is a more important article of consumption than pins <em>may</em>, on certain assumptions, be irrelevant to the usefulness of variations in the price of each article as indications of variation in the value of money. With other assumptions, it may be <span id="pg213" class="pagenum">213</span> extremely relevant. Or again, we may know that observations with a particular instrument tend to be too large and must, therefore, be weighted down. It is contrary both to theory and to common sense to suppose that the possession of information as to the relative reliability of different statistics is not useful. There is no place, therefore, in my judgment, for a <em>generalised</em> argument as to the propriety or impropriety of weighting an average.</p>
+<p>It should be added that, where we seek to build up an index number of a conception, which is quantitative but is not itself numerically measurable in any defined or unambiguous sense, by combining a number of numerical quantities, which, while they do not measure our <em>quaesitum</em> are nevertheless indications of its quantitative variations and tend to fluctuate in the same sense, as, for example, by means of what are sometimes called <em>economic barometers</em> of the state of business, or the prosperity of the country or the like, some very confusing questions can arise both as to what sort of a thing our resulting index really is, and as to the mode of compilation appropriate to it.</p>
+<p>These confusing questions always arise when, instead of measuring a quantity directly, we seek an index to fluctuations in its magnitude by combining in an average the fluctuations of a series of magnitudes, which are, each of them in a different way, to some extent (but only to some extent), correlated with fluctuations in our <em>quaesitum</em>. I must not burden this book with a discussion of the problems of Index Numbers. But I venture to think that they would be sooner cleared up if the natures and purposes of differing index numbers were more sharply distinguished—those, namely, which are simply descriptive of a composite commodity, those which seek to combine results differing from one another in a way analogous to the variations of an instrument of precision, and those which combine results, not of the <em>quaesitum</em> itself, but of various other quantities, variations in which are partly due to variations in the <em>quaesitum</em>, but which we well know to be also due to other distinguishable influences. Index numbers of the third type are often treated by methods and arguments only appropriate to those of the second type.</p>
+<p><span id="s12" class="paranum"><strong>12.</strong></span> <em>The Rejection of Discordant Observations</em>.—This differs from the problem just discussed, because we have supposed so far that our system of weighting is determined by data which we <span id="pg214" class="pagenum">214</span> possess prior to and apart from our knowledge of the actual magnitude of the items of our average. The principle of the rejection of discordant observations comes in when it is argued that, if one or more of our observations show great discrepancies from the results of the greater number, these ought to be partly or entirely neglected in striking the average, even if there is no reason, except their discrepancy from the rest, for attributing less weight to them than to the others. By some this practice has been thought to be in accordance with the dictates of common sense; by others it is denounced as savouring even of forgery.<a href="#fn27" class="footnote-ref" id="fnref27" role="doc-noteref"><sup>27</sup></a></p>
+<p>This controversy, like so many others in Probability, is due to a failure to understand the meaning of ‘independence.’ The mathematics of the orthodox theory of Averages and Least Squares depend, as we have seen, upon the assumption that the observations are ‘independent’; but this has sometimes been interpreted to mean a <em>physical</em> independence. In point of fact, the theory requires that the observations shall be independent, in the sense that a <em>knowledge</em> of the result of some does not affect the probability that the others, when known, involve given errors.</p>
+<p>Clearly there may be initial data in relation to which this supposition is entirely or approximately accurate. But in many cases the assumption will be inadmissible. A knowledge of the results of a number of observations may lead us to modify our opinion as to the relative reliabilities of others.</p>
+<p>The question, whether or not discordant observations should be specially weighted down, turns, therefore, upon the nature of the preliminary data by which we have been guided in initially adopting a particular law of error as appropriate to the observations. If the observations are, relevant to these data, strictly ‘independent,’ in the sense required for probability, then rejection is not permissible. But if this condition is not fulfilled, a bias against discordant observations may be well justified.</p>
+
+
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>Such examples as these might sometimes be set to test the wits of students. The problems on Probability usually given are simply problems on mathematical combinations. These, on the other hand, are really problems in logic.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>For the reason given in <a href="./ch16.html#s6">§&nbsp;6</a> of <a href="./ch16.html">Chapter&nbsp;XVI</a>. The solutions of problems I.–VI., for example, in the <em>Laws of Thought</em>, chap.&nbsp;xx., are all erroneous.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><em>Phil.&nbsp;Mag</em>.&nbsp;4th&nbsp;series, vol.&nbsp;vi.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Cayley’s solution was defended against Boole by Dedekind (<em>Crelle’s Journal</em>, vol.&nbsp;1.&nbsp;p.&nbsp;268). The difference arises out of the extreme ambiguity as to the meaning of the terms as employed by Cayley.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>“Solution of a Question in the Theory of Probabilities,” <em>Phil.&nbsp;Mag</em>.&nbsp;4th&nbsp;series, vol.&nbsp;vii., 1854. This solution is the same as that printed by Boole shortly afterwards in the <em>Laws of Thought</em>, pp.&nbsp;321–326. In the <em>Phil.&nbsp;Mag</em>.&nbsp;Wilbraham gave as the solution <span class="math inline">\(u = c_1p_1 + c_2p_2 - z\)</span>, where <span class="math inline">\(z\)</span>&nbsp;is necessarily less than either <span class="math inline">\(c_1p_1\)</span> or&nbsp;<span class="math inline">\(c_2p_2\)</span>. This solution is correct so far as it goes, but is not complete. The problem is also discussed by Macfarlane, <em>Algebra of Logic</em>, p.&nbsp;154.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>In proposing the problem Boole had said: “The motives which have led me, after much consideration, to adopt, with reference to this question, a course unusual in the present day, and not upon slight grounds to be revived, are the following: First, I propose the question as a test of the sufficiency of received methods. Secondly, I anticipate that its discussion will in some measure add to our knowledge of an important branch of pure analysis.” When printing his own solution in the <em>Laws of Thought</em>, he adds, that the above “led to some interesting private correspondence, but did not elicit a solution.”<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>Boole’s error is pointed out and a correct solution given in Mr.&nbsp;M<sup>c</sup>Coll’s “Sixth Article on the Calculus of Equivalent Statements” (<em>Proc.&nbsp;Lond.&nbsp;Math.&nbsp;Soc.</em>&nbsp;vol.&nbsp;xxviii.&nbsp;p.&nbsp;562).<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>Boole arrives at this result, <em>Laws of Thought</em>, p.&nbsp;345, but I doubt his proof.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>This assumption, which is tacitly introduced by Boole, is not generally justifiable. I use it here, as my main purpose is to illustrate a method. The same problem, <em>without</em> this assumption, will be discussed in dealing with Pure Induction.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>The substance of <a href="#s3">§§&nbsp;3</a>–7 has been printed in the <em>Journal of the Royal Statistical Society</em>, vol.&nbsp;lxxiv.&nbsp;p.&nbsp;323 (February 1911).<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p>Gauss, in obtaining the normal law of error, made, in effect, the more special assumption that <span class="math inline">\(x_q/a_sh\)</span> is a function of <span class="math inline">\(e_q\)</span>&nbsp;only, where <span class="math inline">\(e_q\)</span> is the error and <span class="math inline">\(e_q = b_s - y_q\)</span>. We shall find in the sequel that all symmetrical laws of error, such that positive and negative errors of the same absolute magnitude are equally likely, satisfy this condition—the normal law, for example, and the simplest median law. But other laws, such as those which lead to the geometric mean, do not satisfy it.<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p>Since none of the measurements actually made can be impossible, none of the expressions <span class="math inline">\(f(y_q, y)\)</span> can vanish.<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p><em>Skew Frequency Curves</em>, p.&nbsp;22, published by the Astronomical Laboratory at Groningen (1903).<a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn14"><p>It may be added that Professor Kapteyn’s monograph brings forward considerations which would be extremely valuable in determining the types of phenomena to which geometric laws of error are likely to be applicable.<a href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn15"><p><em>Mémoires présentés à l’Académie des Sciences</em>, vol.&nbsp;vi.<a href="#fnref15" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn16"><p><em>De vardye van de lif-renten na proportie van de los-renten</em>. The Hague, 1671.<a href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn17"><p><em>Nouveaux Essais</em>. Engl.&nbsp;transl.&nbsp;p.&nbsp;540.<a href="#fnref17" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn18"><p>Venn (<em>Logic of Chance</em>, p.&nbsp;40) thinks that the Normal Law of Error and the Method of Least Squares “are not only totally distinct things, but they have scarcely even any necessary connection with each other. The Law of Error is the statement of a physical fact…. The Method of Least Squares, on the other hand, is not a law at all in the scientific sense of the term. It is simply a rule or direction….”<a href="#fnref18" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn19"><p>For an account of the three principal methods of arriving at the Method of Least Squares and the Arithmetic Mean, see Ellis, <em>Least Squares</em>. Gauss’s first method is in the <em>Theoria Motus</em>, and his second in the <em>Theoria Combinationis Observationum</em>. Laplace’s investigations are in chap.&nbsp;iv.&nbsp;of the second Book of the <em>Théorie analytique</em>. Laplace’s method was improved by Poisson in the <em>Connaissance des temps</em> for 1827 and&nbsp;1832.<a href="#fnref19" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn20"><p>It does not follow, as G.&nbsp;Hagen argues (<em>Grundzüge der Wahrscheinlichkeitsrechnung</em>, p.&nbsp;29), that, because a larger error is less probable than a smaller, <em>therefore</em> the probability of a given error is a function of its magnitude only.<a href="#fnref20" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn21"><p>This is pointed out by Bertrand, <em>Calcul des probabilités</em>, p.&nbsp;267.<a href="#fnref21" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn22"><p>This is, of course, a very common point of view indeed. Cf.&nbsp;Bertrand, <em>op.&nbsp;cit.</em>&nbsp;p.&nbsp;183: “Malgré les objections précédentes, la formule de Gauss doit être adoptée. L’observation la confirme: cela doit suffire dans les applications.”<a href="#fnref22" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn23"><p>This was noticed by Galton.<a href="#fnref23" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn24"><p><em>E.g.</em>&nbsp;<em>Letters on the Theory of Probabilities</em>, p.&nbsp;114.<a href="#fnref24" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn25"><p>On “Errors of Judgment, etc.,” <em>Phil.&nbsp;Trans.</em>&nbsp;A, vol.&nbsp;cxcviii.&nbsp;pp.&nbsp;235–299. The following quotation is from his memoir <em>On the General Theory of Skew Correlation and Non-linear Regression</em>, where further references are given.<a href="#fnref25" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn26"><p>See Merriman’s <em>Method of Least Squares</em>, p.&nbsp;181, for an historical sketch, from which the above is taken. In 1877 Merriman published in the <em>Transactions of the Connecticut Academy</em> a list of writings relating to the Method of Least Squares and the theory of accidental errors of observation, which comprised 408&nbsp;titles—classified as 313&nbsp;memoirs, 72&nbsp;books, 23&nbsp;parts of books.<a href="#fnref26" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn27"><p><em>E.g.</em>&nbsp;G.&nbsp;Hagen’s <em>Grundzüge der Wahrscheinlichkeitsrechnung</em>, p.&nbsp;63: “Die Täuschung, die man durch Verschweigen von Messungen begeht, lässt sich eben so wenig entschuldigen, als wenn man Messungen fälschen oder fingiren wollte.”<a href="#fnref27" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch16.html" class="pagination-link" aria-label="Chapter XVI: Observations on the Theorems of Chapter XIV. and their Developments, including Testimony">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Chapter XVI: Observations on the Theorems of Chapter XIV. and their Developments, including Testimony</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch18.html" class="pagination-link" aria-label="Chapter XVIII: Introduction">
+        <span class="nav-page-text">Chapter XVIII: Introduction</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

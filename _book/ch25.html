@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Chapter XXV: Some Problems arising out of the Discussion of Chance – A Treatise on Probability</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch26.html" rel="next">
+<link href="./ch24.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d3f7f8e73c8d287b30bcf59c2b563615.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script>
+  // Let \text{...} inside equations understand text-mode macros (~, \textit, etc.)
+  window.MathJax = {
+    loader: { load: ['[tex]/textmacros'] },
+    tex: { packages: { '[+]': ['textmacros'] } }
+  };
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch24.html">Part IV: Some Philosophical Applications of Probability</a></li><li class="breadcrumb-item"><a href="./ch25.html">Chapter XXV: Some Problems arising out of the Discussion of Chance</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">A Treatise on Probability</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About this edition</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I: Fundamental Ideas</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter I: The Meaning of Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter II: Probability in Relation to the Theory of Knowledge</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter III: The Measurement of Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter IV: The Principle of Indifference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter V: Other Methods of Determining Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VI: The Weight of Arguments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VII: Historical Retrospect</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter VIII: The Frequency Theory of Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter IX: The Constructive Theory of Part I. Summarized</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II: Fundamental Theorems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter X: Introductory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XI: The Theory of Groups, with special reference to Logical Consistence, Inference, and Logical Priority</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XII: The Definitions and Axioms of Inference and Probability</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIII: The Fundamental Theorems of Necessary Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIV: The Fundamental Theorems of Probable Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XV: Numerical Measurement and Approximation of Probabilities</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVI: Observations on the Theorems of Chapter XIV. and their Developments, including Testimony</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVII: Some Problems in Inverse Probability, including Averages</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III: Induction and Analogy</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XVIII: Introduction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XIX: The Nature of Argument by Analogy</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XX: The Value of Multiplication of Instances, or Pure Induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch21.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXI: The Nature of Inductive Argument Continued</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch22.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXII: The Justification of these Methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch23.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIII: Some Historical Notes on Induction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./notes-part3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Notes on Part III</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV: Some Philosophical Applications of Probability</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch24.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIV: The Meanings of Objective Chance, and of Randomness</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch25.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Chapter XXV: Some Problems arising out of the Discussion of Chance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch26.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVI: The Application of Probability to Conduct</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V: The Foundations of Statistical Inference</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch27.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVII: The Nature of Statistical Inference</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch28.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXVIII: The Law of Great Numbers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch29.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXIX: The Use of <em>à priori</em> Probabilities for the Prediction of Statistical Frequency—the Theorems of Bernoulli, Poisson, and Tchebycheff</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch30.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXX: The Mathematical use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Laplace</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch31.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXI: The Inversion of Bernoulli’s Theorem</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch32.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXII: The Inductive use of Statistical Frequencies for the Determination of Probability <em>à posteriori</em>—the Methods of Lexis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch33.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Chapter XXXIII: Outline of a Constructive Theory</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bibliography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Bibliography</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./subject-index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Index</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch24.html">Part IV: Some Philosophical Applications of Probability</a></li><li class="breadcrumb-item"><a href="./ch25.html">Chapter XXV: Some Problems arising out of the Discussion of Chance</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Chapter XXV: Some Problems arising out of the Discussion of Chance</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><span id="pg293" class="pagenum">293</span> <span id="s1" class="paranum"><strong>1.</strong></span> <span class="smallcaps">There</span> are two classical problems in which attempts have been made to attribute certain astronomical phenomena to a specific cause, rather than to objective chance in some such sense as has been defined in the preceding chapter.</p>
+<p>The first of these is concerned with the inclinations to the ecliptic of the orbits of the planets of the solar system. This problem has a long history, but it will be sufficient to take De Morgan’s statement of it.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> If we suppose that each of the orbits might have <em>any</em> inclination, we obtain a vast number of combinations of which only a small number are such that their sum is as small or smaller than the sum of those of the actual system. But the very existence of ourselves and our world can be shown to imply that one of this small number has been selected, and De&nbsp;Morgan derives from this an enormous presumption that “there was a necessary cause in the formation of the solar system for the inclinations being what they are.”</p>
+<p>The answer to this was pointed out by D’Alembert<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> in criticising <span id="pg294" class="pagenum">294</span> Daniel Bernoulli. De&nbsp;Morgan could have reached a similar result <em>whatever</em> the configuration might have happened to be. <em>Any</em> arbitrary disposition over the celestial sphere is vastly improbable <em>à&nbsp;priori</em>, that is to say in the absence of known laws tending to favour particular arrangements. It does not follow from this, as De&nbsp;Morgan argues, that any actual disposition possesses <em>à posteriori</em> a peculiar significance.</p>
+<p><span id="s2" class="paranum"><strong>2.</strong></span> The second of these problems is known as Michell’s problem of binary stars. Michell’s Memoir was published in the <em>Philosophical Transactions</em> for 1767.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> It deals with the question as to whether stars which are optically double, <em>i.e.</em>&nbsp;which are so situated as to appear close together to an observer on the earth—are also physically so “either by an original act of the Creator, or in consequence of some general law, such perhaps as gravity.” He argues that if the stars “were scattered by mere chance as it might happen&nbsp;…&nbsp;it is manifest&nbsp;…&nbsp;that every star being as likely to be in any one situation as another, the probability that any one particular star should happen to be within a certain distance (as, for example, one degree) of any other given star would be represented&nbsp;…&nbsp;by a fraction whose numerator would be to its denominator as a circle of one degree radius to a circle whose radius is the diameter of a great circle&nbsp;…&nbsp;that is, about <span class="math inline">\(1\)</span>&nbsp;in&nbsp;<span class="math inline">\(13131\)</span>.” From this beginning he derives an immense presumption against the scattering of the several contiguous stars that may be observed “by mere chance as it might happen.” And he goes on to argue that, if there are causal laws directly tending to produce the observed proximities, we may reasonably suppose that the proximities are actual, and not merely optical and apparent. The fact that Michell’s induction was confirmed by the later investigations of Herschell adds interest to the speculation. But apart from this the argument is evidently <span id="pg295" class="pagenum">295</span> subtler than in the first example. Michell argues that there are more stars optically contiguous, than would be likely if there were no special cause acting towards this end, and further that, if such a cause is in operation, it must be <em>real</em>, and not merely optical, contiguity that results from it.</p>
+<p>Let us analyse the argument more closely. By “mere chance as it might happen” Michell cannot be supposed to mean “uncaused.” He is thinking of objective chance in the sense in which I have defined this in the preceding chapter. We speak of a chance occurrence when it is brought about by the coincidence of forces and circumstances so numerous and complex that knowledge sufficient for its prediction is of a kind altogether out of our reach. Michell uses the term vaguely but means, I think, something of this kind: An event is due to <em>mere chance</em> when it can only occur if a large number of independent<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> conditions are fulfilled simultaneously. The alternatives which Michell is discussing are therefore these: Are binary stars merely due to the interaction of a vast variety of stellar laws and positions or are they the result of a few fundamental tendencies, which might be the subject of knowledge and which would lead us to expect such stars in relative profusion?</p>
+<p>The existence of numerous binary stars may give a real inductive argument in favour of their arising out of the interaction of a relatively small number of independent causes. But it is not possible to arrive at such precise results as Michell’s. If there is some finite probability <em>à&nbsp;priori</em> that binary stars, when they arise, do arise in this way, then, since the frequent coincidence of a given set of independent causes relatively few in number is more likely than that of a set relatively numerous, the observation of binary stars will raise this probability <em>à posteriori</em> to an extent which depends upon the relative profusion in which such stars appear. If, in short, the first of the two alternatives proposed above is assumed, there is no greater presumption for a distribution, covering a part of the heavens, in which binary stars appear, than for any other distribution; if the second is assumed, there <em>is</em> a greater presumption. The observation of numerous distributions in which binary stars appear <em>increases</em>, therefore, by the inverse principle, any <em>à&nbsp;priori</em> probability which may exist in favour of the second hypothesis. <span id="pg296" class="pagenum">296</span> But more than this the argument cannot justify. That Michell’s argument is, as it stands, no more valid than De&nbsp;Morgan’s, becomes plain when we notice that he would still have a high probability for his conclusion even if <em>only one</em> binary star had been observed. The valuable part of the argument must clearly turn upon the observation of <em>numerous</em> binary stars.</p>
+<p>Let us now turn to Michell’s second step. He argues that, if binary stars arise out of the interaction of a small number of independent forces, they must be physically and not merely optically double. The force of this argument seems to depend upon our possessing previous knowledge as to the nature of the principal natural laws, and upon an assumption, arising out of this, that there are not likely to be forces tending to arrange stars, in reality at great distances from one another, so as to <em>appear</em> double from this particular planet. But Michell, in arguing thus, was neglecting the possibility that the optical connection between the stars might be due to the observer and his means of observation. It was not impossible that there should be a law, connected with the transmission of light for example, which would cause stars to appear to an observer to be much nearer together than they really are.</p>
+<p>While, therefore, a relative profusion of binary stars constitutes evidence favourably relevant to Michell’s conclusion, the argument is more complex and much less conclusive than he seems to have supposed. This is a criticism which is applicable to many such arguments. The simplicity of the evidence, which arises out of the lack of much relevant information, is liable, unless we are careful, to lead us into deceptive calculations and into assertions of high numerical probabilities, upon which we should never venture in cases where the evidence is full and complicated, but where, in fact, the conclusion is established far more strongly. The enormously high probability in favour of his conclusion, to which Michell’s calculations led him, should itself have caused him to suspect the accuracy of the reasoning by which he reached it.</p>
+<p><span id="s3" class="paranum"><strong>3.</strong></span> Some more recent problems of this type seem, however, so far as I am acquainted with them, to follow safer lines of argument. The most important are concerned with the existence of star drifts. It seems to me not at all impossible to possess <em>data</em> on which a valid argument can be constructed from the <span id="pg297" class="pagenum">297</span> observation of optically apparent star drifts to the probability of a real uniformity of motion amongst certain sets of stars relatively to others.</p>
+<p>Another problem, somewhat analogous to the preceding, has been recently discussed by Professor Karl Pearson.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> The title might prove a little misleading, perhaps, until the explanation has been reached of the sense in which the term ‘random’ is used in it. But Professor Pearson uses the term in a perfectly precise sense. He defines a random distribution as one in which spherical shells of equal volume about the sun as centre contain the same number of stars.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> He argues that the observed facts render probable the following disjunction: Either the distribution of stars is not random in the sense defined above, <em>or</em> there is a correlation between their distance and their brilliancy, such as might be produced, for example, by the absorption of light in its transmission through space, <em>or</em> the space within which they all lie is limited in volume and not spherical in form.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> But it is useless to employ the term <em>random</em> in this sense in such inquiries as Michell’s. For there is no reason to suppose that a non-*random distribution is more likely than a random distribution to depend upon the interaction of a small number of independent forces, and there might even exist a presumption the other way. This arbitrary interpretation of randomness does not help us to the solution of any interesting problem.</p>
+<p><span id="s4" class="paranum"><strong>4.</strong></span> The discussion of <em>final</em> causes and of the argument from design has suffered confusion from its supposed connection with theology. But the logical problem is plain and can be determined upon formal and abstract considerations. The argument is in all cases simply this—an event has occurred and has been observed which would be very improbable <em>à&nbsp;priori</em> if we did not know that it had actually happened; on the other hand, the event is of such a character that it might have been not unreasonably predicted if we had assumed the existence of a conscious agent whose motives are of a certain kind and whose powers are sufficient.</p>
+<p><span id="pg298" class="pagenum">298</span> Symbolically: Let <span class="math inline">\(h\)</span> be our original <em>data</em>, <span class="math inline">\(a\)</span>&nbsp;the occurrence of the event, <span class="math inline">\(b\)</span>&nbsp;the existence of the supposed conscious agent. Then <span class="math inline">\(a/h\)</span>&nbsp;is assumed very small in comparison with&nbsp;<span class="math inline">\(a/bh\)</span>; and we require&nbsp;<span class="math inline">\(b/ah\)</span>, the probability, that is to say, of&nbsp;<span class="math inline">\(b\)</span> after <span class="math inline">\(a\)</span>&nbsp;is known. The inverse principle of probability already demonstrated shows that <span class="math inline">\(b/ah = a/bh\cdot \dfrac{b/h}{a/h}\)</span>, and <span class="math inline">\(b/ah\)</span> is therefore not determinate in terms of <span class="math inline">\(a/bh\)</span>&nbsp;and&nbsp;<span class="math inline">\(a/h\)</span> alone. Thus we cannot measure the probability of the conscious agent’s existence <em>after</em> the event, unless we can measure its probability <em>before</em> the event. And it is our ignorance of this, as a rule, that we are endeavouring to remedy. The argument tells us that the existence of the hypothetical agent is more likely after the event than before it; but, as in the case of the general inductive problem dealt with in Part&nbsp;III., unless there is an <em>appreciable</em> probability first, there cannot be an appreciable probability afterwards. No conclusion, therefore, which is worth having, can be based on the argument from design <em>alone</em>; like induction, this type of argument can only strengthen the probability of conclusions, for which there is something to be said on <em>other</em> grounds. We cannot say, for example, that the human eye is due to design more probably than not, unless we have some reason, apart from the nature of its construction, for suspecting conscious workmanship. But the necessary <em>à&nbsp;priori</em> probability, derived from some other source, may sometimes be forthcoming. The man who upon a desert island picks up a watch, or who sees the symbol <em>John Smith</em> traced upon the sand, can use with reason the argument from design. For he has other grounds for supposing that beings, capable of designing such objects, do exist, and that their presence on the island, now or formerly, is appreciably possible.</p>
+<p><span id="s5" class="paranum"><strong>5.</strong></span> The most important problems at the present day, in which arguments of this kind are employed, are those which arise in connection with psychical research.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a> The analysis of the ‘cross-correspondences,’ <span id="pg299" class="pagenum">299</span> which have played so large a part in recent discussions, presents many points of difficulty which are not dissimilar to those which arise in other scientific inquiries of great complexity in which our initial knowledge is small. An important part of the <em>logical</em> problem, therefore, is to distinguish the <em>peculiarity</em> of psychical problems and to discover what special evidence they demand beyond what is required when we deal with other questions. There is a certain tendency, I think, arising out of the belief that psychical problems are in some way peculiar, to raise sceptical doubts against them, which are equally valid against <em>all</em> scientific proofs. Without entering into any questions of detail, let us endeavour to separate those difficulties which seem peculiar to psychical research from those which, however great, are not different from the difficulties which confront students of heredity, for instance, and which are not less likely than these to yield ultimately to the patience and the insight of investigators.</p>
+<p>For this purpose it is necessary to recur, briefly, to the analysis of Part&nbsp;III. It was argued there that the methods of empirical proof, by which we strengthen the probability of our conclusions, are not at all dissimilar, when we apply them to the discovery of formal truth, and when we apply them to the discovery of the laws which relate material objects, and that they may possibly prove useful even in the case of metaphysics; but that the <em>initial</em> probability which we strengthen by these means is differently obtained in each class of problem. In logic it arises out of the postulate that apparent self-evidence invests what seems self-evident with <em>some</em> degree of probability; and in physical science, out of the postulate that there is a limitation to the amount of <em>independent</em> variety amongst the qualities of material objects. But both in logic and in physical science we may wish to consider hypotheses which it is not possible to invest with any <em>à&nbsp;priori</em> probability and which we entertain solely on account of the known truth of many of their consequences. An axiom which has no self-evidence, but which it seems necessary to combine with other axioms which are self-evident in order to deduce the generally accepted body of formal truth, stands in this category. A scientific entity, such as the ether or the electron, whose qualities have <em>never</em> been observed but whose existence we postulate for purposes of explanation, stands in it also. If the <span id="pg300" class="pagenum">300</span> analysis of Part&nbsp;III. is correct, we can never attribute a finite probability<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a> to the truth of such axioms or to the existence of such scientific entities, however many of their consequences we find to be true. They may be <em>convenient</em> hypotheses, because, if we confine ourselves to <em>certain classes</em> of their consequences, we are not likely to be led into error; but they stand, nevertheless, in a position altogether different from that of such generalisations as we have reason to invest with an initial probability.</p>
+<p>Let us now apply these distinctions to the problems of psychical research. In the case of some of them we can obtain the initial probability, I think, by the same kind of postulates as in physical science, and our conclusions need not be open to a greater degree of doubt than these. In the case of others we cannot; and these must remain, unless some method is open to us peculiar to psychical research, as tentative unproved hypotheses in the same category as the ether.</p>
+<p>The best example of the first class is afforded by telepathy. We know that the consciousnesses which, if our hypothesis is correct, act upon one another, do exist; and I see no <em>logical</em> difference between the problem of establishing a law of telepathy and that of establishing the law of gravitation. There is at present a <em>practical</em> difference on account of the much narrower scope of our knowledge, in the case of telepathy, of cognate matters. We can, therefore, be much less certain; but there seems no reason why we should necessarily remain less certain after more evidence has been accumulated. It is important to remember that, in the case of telepathy, we are merely discovering a relation between objects <em>which we already know to exist</em>.</p>
+<p>The best example of the other class is afforded by attempts to attribute psychic phenomena to the agency of ‘spirits’ other than human beings. Such arguments are weakened at present by the fact that no phenomena are known, so far as I am aware, which cannot be explained, though improbably in some cases, in other ways. But even if phenomena were to be observed of <span id="pg301" class="pagenum">301</span> which no known agency could afford even an improbable explanation, the hypothesis of ‘spirits’ would still lie in the same logical limbo as the hypothesis of the ‘ether,’ in which they might be supposed not inappropriately to move.</p>
+<p>Such an hypothesis as the existence of ‘spirits’ could only become substantial if some peculiar method of knowledge were within our power which would yield us the initial probability which is demanded. That such a method exists, it is not infrequently claimed. If we can directly perceive these ‘spirits,’ as many of those who are described in James’s <em>Varieties of Religious Experience</em> think they can, the problem is, logically, altogether changed. We have, in fact, very much the same kind of reason, though it may be with less probability, that we have for believing in the existence of other people. The preceding paragraph applies only to attempts at proving the existence of ‘spirits’ from such evidence as is discussed by the Society for Psychical Research.</p>
+<p>In between these two extremes comes a class of cases, with regard to which it is extremely difficult to come to a decision—that of attempts to attribute psychic phenomena to the conscious agency of the dead. I wish to discuss here, not the nature of the existing evidence, but the question whether it is possible for <em>any</em> evidence to be convincing. In this case the object whose existence we are endeavouring to demonstrate resembles <em>in many respects</em> objects which we know to exist. The question of epistemology, which is before us, is this: Is it necessary, in order that we may have an initial probability, that the object of our hypothesis should resemble in every relevant particular some <em>one</em> object which we know to exist, or is it sufficient that we should know instances of all its supposed qualities, though never in combination? It is clear that <em>some</em> qualities may be irrelevant—position in time and space, for example—and that ‘every relevant particular’ need not include these. But can the initial probability exist if our hypothesis assumes qualities, which have plainly some degree of relevance, in <em>new</em> combinations? If we have no knowledge of consciousness existing apart from a living body, can <em>indirect</em> evidence of whatever character afford us any probability of such a thing? Could any evidence, for example, persuade us that a tree felt the emotion of amusement, even if it laughed repeatedly when we made jokes? Yet the analogy <span id="pg302" class="pagenum">302</span> which we demand seems to be a matter of degree; for it does not seem unreasonable to attribute consciousness to dogs, although this constitutes a combination of qualities unlike in many respects to any which we <em>know</em> to exist.</p>
+<p>This discussion, however, is wandering from the subject of probability to that of epistemology, and it will not be solved until we possess a more comprehensive account of this latter subject than we have at present. I wish only to distinguish between those cases in which we obtain the initial probability in the same manner as in physical science from those in which we must get it, if at all, in some other way. The distinctions I have made are sufficiently summarised by a recapitulation of the following comparisons: We compared the proof of telepathy to the proof of gravitation, the proof of non-human ‘spirits’ to the proof of the ether, and, much less closely, the proof of the consciousness of the dead to the proof of the consciousness of trees, or, perhaps, of dogs.</p>
+<p>Before passing to the next of the rather miscellaneous topics of this chapter, it may be worth while to add that we should be very chary of applying to problems of psychical research the <em>calculus</em> of probabilities. The alternatives seldom satisfy the conditions for the application of the Principle of Indifference, and the initial probabilities are not capable of being measured numerically. If, therefore, we endeavour to <em>calculate</em> the probability that some phenomenon is due to ‘abnormal’ causes, our mathematics will be apt to lead us into unjustifiable conclusions.</p>
+<p><span id="s6" class="paranum"><strong>6.</strong></span> Uninstructed common sense seems to be specially unreliable in dealing with what are termed ‘remarkable occurrences.’ Unless a ‘remarkable occurrence’ is simply one which produces on us a particular psychological effect, that of surprise, we can only define it as an event which <em>before</em> its occurrence is very improbable on the available evidence. But it will often occur—whenever, in fact, our <em>data</em> leave open the possibility of a large number of alternatives and show no preference for any of them—that <em>every</em> possibility is exceedingly improbable <em>à&nbsp;priori</em>. It follows, therefore, that what actually occurs does not derive any peculiar significance merely from the fact of its being ‘remarkable’ in the above sense. Something further is required before we can build with success. Yet Michell’s argument and the argument <span id="pg303" class="pagenum">303</span> from design derive a good deal of their plausibility, I think, from the ‘remarkable’ character of the actual constitution whether of the heavens or of the universe, in forgetfulness of the fact that it is impossible to propound <em>any</em> constitution which would if it existed be other than ‘remarkable.’ It is supposed that a remarkable occurrence is specially in need of an explanation, and that any <em>sufficient</em> explanation has a high probability in its favour. That an explanation is particularly required, possesses a measure of truth; for it is likely that our original <em>data</em> were much lacking in completeness, and the occurrence of the extraordinary event brings to light this deficiency. But that we are not justified in adopting with confidence any sufficient explanation, has been shown already.</p>
+<p>Such arguments, however, get a part of their plausibility from a quite different source. There is a general supposition that some kinds of occurrences are more likely than others to be <em>susceptible</em> of an explanation <em>by us</em>; and, therefore, any explanation which deals with such cases falls in prepared soil. Results which, judging from ourselves, conscious agents would be likely to produce fall into this category. Results which would be probable, supposing a direct and predominant causal dependence between the elements whose concomitance is remarked, belong to it also. There is, in fact, a sort of argument from analogy as to whether certain sorts of phenomena are or are not likely to be due to ‘chance.’ This may explain, for example, why the particular concurrence of atoms that go to compose the human eye, why a series of correct guesses in naming playing cards, why special symmetry or special asymmetry amongst the stars, seem to require explanation in no ordinary degree. <em>Prior</em> to an explanation these particular concurrences or series or distributions are no more improbable than any other. But the causes of such conjunctions as these are more likely to be discoverable by the human mind than are the causes of others, and the attempt to explain them deserves, therefore, to be more carefully considered. This supposition, derived by analogy or induction from those cases in which we believe the causes to be known to us, has, perhaps, some weight. But the direct application of the Calculus of Probabilities can do no more in these cases than suggest matter for investigation. The fact that a man has made a long series of correct guesses in cases where he is cut off from the ordinary <span id="pg304" class="pagenum">304</span> channels of communication, is a fact worthy of investigation, because it is more likely to be susceptible of a <em>simple</em> causal explanation, which may have many applications, than a case in which false and true guesses follow one another with no apparent regularity.</p>
+<p><span id="s7" class="paranum"><strong>7.</strong></span> In the case of empirical laws, such as Bode’s law, which have no more than a very slight connection with the general body of scientific knowledge, it is sometimes thought that the law is more probable if it is proposed <em>before</em> the examination of some or all of the available instances than if it is proposed after their examination. Supposing, for example, that Bode’s law is accurately true for seven planets, it is held that the law would be more probable if it was suggested after the examination of six and was confirmed by the subsequent discovery of the seventh, than it would be if it had not been propounded until after all seven had been observed. The arguments in favour of such a conclusion are well put by Peirce:<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a> “All the qualities of objects may be conceived to result from variations of a number of continuous variables; hence any lot of objects possesses some character in common, not possessed by any other.” Hence if the common character is not predesignate we can conclude nothing. Cases must not be used to prove a generalisation which has only been suggested by the cases themselves. He takes the first five poets from a biographical dictionary with their ages at death:</p>
+<div class="center">
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Aagard</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: left;">Abunowas</td>
+<td style="text-align: right;">48</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Abeille</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: left;">Accords</td>
+<td style="text-align: right;">45</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Abulola</td>
+<td style="text-align: right;">84</td>
+<td style="text-align: left;"></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>“These five ages have the following characters in common:</p>
+<div class="subpars">
+<p>“1.&nbsp; The difference of the two digits composing the number, divided by three, leaves a remainder of <em>one</em>.</p>
+<p>“2.&nbsp; The first digit raised to the power indicated by the second, and then divided by three, leaves a remainder of <em>one</em>.</p>
+<p>“3.&nbsp; The sum of the prime factors of each age, including <em>one</em> as a prime factor, is divisible by <em>three</em>.”</p>
+</div>
+<p>He compares a generalisation regarding the ages of poets based <span id="pg305" class="pagenum">305</span> on this evidence to Dr.&nbsp;Lyon Playfair’s argument about the specific gravities of the three allotropic forms of carbon:</p>
+<div class="center">
+<table class="caption-top table">
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Diamond</td>
+<td style="text-align: left;"><span class="math inline">\(3.48 = \sqrt[2]{12}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Graphite</td>
+<td style="text-align: left;"><span class="math inline">\(2.29 = \sqrt[3]{12}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Charcoal</td>
+<td style="text-align: left;"><span class="math inline">\(1.88 = \sqrt[4]{12}\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>approximately, the atomic weight of carbon being&nbsp;<span class="math inline">\(12\)</span>. Dr.&nbsp;Playfair thinks that the above renders it probable that the specific gravities of the allotropic forms of other elements would, if we knew them, be found to equal the different roots of their atomic weight.</p>
+<p>The weakness of these arguments, however, has a different explanation. These inductions are very improbable, because they are out of relation to the rest of our knowledge and are based on a very small number of instances. The apparent absurdity, moreover, of the inductive law of Poets’ Ages is increased by the fact that we take account of the knowledge we actually possess that the ages of poets are not in fact connected by any such law. If we knew nothing whatever about poets’ ages except what is stated above, the induction would be as valid as any other which is based on a very weak analogy and a very small number of instances and is unsupported by indirect evidence.</p>
+<p>The peculiar virtue of prediction or predesignation is altogether imaginary. The number of instances examined and the analogy between them are the essential points, and the question as to whether a particular hypothesis happens to be propounded before or after their examination is quite irrelevant. If all our inductions had to be thought of before we examined the cases to which we apply them, we should, doubtless, make fewer inductions; but there is no reason to think that the few we should make would be any better than the many from which we should be precluded. The plausibility of the argument is derived from a different source. If an hypothesis is proposed <em>à&nbsp;priori</em>, this commonly means that there is some ground for it, arising out of our previous knowledge, <em>apart from</em> the purely inductive ground, and if such is the case the hypothesis is clearly stronger than one which reposes on inductive grounds only. But if it is a mere guess, the lucky fact of its preceding some or all of the cases which verify it adds nothing whatever to its value. It is the union of <span id="pg306" class="pagenum">306</span> prior knowledge, with the inductive grounds which arise out of the immediate instances, that lends weight to an hypothesis, and not the occasion on which the hypothesis is first proposed. It is sometimes said, to give another example, that the daily fulfilment of the predictions of the <em>Nautical Almanack</em> constitutes the most cogent proof of the laws of dynamics. But here the essence of the verification lies in the variety of cases which can be brought accurately under our notice by means of the <em>Almanack</em>, and in the fact that they have all been obtained on a uniform principle, <em>not</em> in the fact that the verification is preceded by a prediction.</p>
+<p>The same point arises not uncommonly in statistical inquiries. If a theory is first proposed and is then confirmed by the examination of statistics, we are inclined to attach more weight to it than to a theory which is constructed in order to suit the statistics. But the fact that the theory which precedes the statistics is more likely than the other to be supported by general considerations—for it has not, presumably, been adopted for no reason at all—constitutes the only valid ground for this preference. If it does <em>not</em> receive more support than the other from general considerations, then the circumstances of its origin are no argument in its favour. The opposite view, which the unreliability of some statisticians has brought into existence,—that it is a positive advantage to approach statistical evidence <em>without</em> preconceptions based on general grounds, because the temptation to ‘cook’ the evidence will prove otherwise to be irresistible,—has no <em>logical</em> basis and need only be considered when the impartiality of an investigator is in doubt.</p>
+
+
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>Article on <em>Probabilities</em> in <em>Encyclopaedia Metropolitana</em>, p.&nbsp;412, §&nbsp;46. De&nbsp;Morgan takes this without acknowledgment from Laplace, <em>Théorie analytique des probabilités</em> (1st&nbsp;edition), pp.&nbsp;257, 258. Laplace also allows for the fact that all the planets move in the same sense as the earth. He concludes: “On verra que l’existence d’une cause commune qui a dirigé tous ces mouvemens dans le sens de la rotation du soleil, et sur des plans peu inclinés à celui de son équateur, est indiquée avec une probabilité bien supérieure à celle du plus grand nombre des faits historiques sur lesquels on ne se permet aucun doute.” Laplace had in his turn borrowed the example, also without acknowledgment, from Daniel Bernoulli. See also D’Alembert, <em>Opuscules mathématiques</em>, vol.&nbsp;iv., 1768, pp.&nbsp;89 and 292.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p><em>Op.&nbsp;cit.</em>&nbsp;p.&nbsp;292. “Il y a certainement d’infini contre un à parier que les Planètes ne devraient pas se trouver dans le même plan; ce n’est pas une raison pour en conclure que cette disposition, si elle avoit lieu, auroit nécessairement d’autre cause que le hasard; car il y auroit de même l’infini contre un à parier que les Planètes pourroient n’avoir pas une certaine disposition déterminée à volonté….”</p>
+<p>D’Alembert is employing the instance for his own purposes, in order to build up an <em>ad&nbsp;hominem</em> argument in favour of his theory concerning ‘runs’ against D.&nbsp;Bernoulli (see also <a href="./ch26.html#ref-317">p.&nbsp;317</a>).<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>See also Todhunter’s <em>History</em>, pp.&nbsp;332–4; Venn, <em>Logic of Chance</em>, p.&nbsp;260; Forbes, “On the Alleged Evidence for a Physical Connexion between Stars forming Binary or Multiple Groups, deduced from the Doctrine of Chances,” <em>Phil.&nbsp;Mag</em>., 1850, and Boole, “On the Theory of Probabilities and in particular on Michell’s Problem of the Distribution of the Fixed Stars,” <em>Phil.&nbsp;Mag.</em>, 1851.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>See <a href="./notes-part3.html#note-ii-s3">§&nbsp;3</a> of <a href="./notes-part3.html#note-ii">Note&nbsp;(ii.)</a>&nbsp;to Part&nbsp;III.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>“On the Improbability of a Random Distribution of the Stars in Space,” <em>Proceedings of Royal Society</em>, series&nbsp;A, vol.&nbsp;84, pp.&nbsp;47–70, 1910.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>It is, therefore, independent of direction, and the distribution is random even if the stars are massed in particular quarters of the heavens. The definition is, therefore, exceedingly arbitrary.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>This should run more correctly, I think, “not a sphere <em>with the sun as centre</em>.”<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>The probability that a remarkable success in naming playing cards is due to psychic agency, was discussed by Professor Edgeworth in <em>Metretike</em>. This was, I think, the first application of probabilities to these questions. See also <em>Proceedings of the Society for Psychical Research</em>, Parts VIII.&nbsp;and&nbsp;X.; Professor Edgeworth’s article on <em>Psychical Research and Statistical Method</em>, Stat.&nbsp;Journ.&nbsp;vol.&nbsp;lxxxii.&nbsp;(1919) p.&nbsp;222; and <em>Experiments in Psychical Research at Leland Stanford Junior University</em>, by J.&nbsp;Coover.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>I am <em>assuming</em> that there is <em>no</em> argument, arising either from self-evidence or analogy, in addition to the argument arising from the truth of their consequences, in favour of the truth of such axioms or the existence of such objects; but I daresay that this may not certainly be the case. The reader may be reminded also that, when I deny a finite probability this is not the same thing as to affirm that the probability is infinitely small. I mean simply that it is not greater than some numerically measurable probability.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>C.&nbsp;S. Peirce, <em>A Theory of Probable Inference</em>, pp.&nbsp;162–167; published in Johns Hopkins <em>Studies in Logic</em>, 1883.<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch24.html" class="pagination-link" aria-label="Chapter XXIV: The Meanings of Objective Chance, and of Randomness">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Chapter XXIV: The Meanings of Objective Chance, and of Randomness</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch26.html" class="pagination-link" aria-label="Chapter XXVI: The Application of Probability to Conduct">
+        <span class="nav-page-text">Chapter XXVI: The Application of Probability to Conduct</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

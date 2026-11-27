@@ -1,0 +1,297 @@
+# Chapter XIII: The Fundamental Theorems of Necessary Inference {.unnumbered}
+
+[139]{#pg139 .pagenum} [**1.**]{#s1 .paranum} [In]{.smallcaps} this chapter we shall be mainly concerned with deducing the existence of relations of certainty or impossibility, given other relations of certainty or impossibility,—with the rules, that is to say, of *Certain* or, as De Morgan termed it, of *Necessary* Inference. But it will be convenient to include here a few theorems dealing with intermediate degrees of probability. Except in one or two important cases I shall not trouble to translate these theorems from the symbolism in which they are expressed, since their interpretation presents no difficulty.
+
+[**2.**]{#s2 .paranum} (1) $a/h + \bar{a}/h = 1$.
+
+$$\begin{array}{l@{\qquad}c@{\qquad}l}
+\text{For} & \displaystyle ab/h + \bar{a}b/h = b/h & \text{by IX.,} \\
+ & \displaystyle a/bh \cdot  b/h + \bar{a}/bh \cdot  b/h = b/h & \text{by X.} \\
+\text{Put} & \displaystyle b/h = 1, \text{ then }a/bh + \bar{a}/bh = 1 & \text{by (iv.~\textit{b}),} \\
+\text{since} & \displaystyle b/h = 1,\quad bh\equiv h & \text{by (iii.).} \\
+\text{Thus} & \displaystyle a/h + \bar{a}/h = 1 & \text{by (ii.).}
+\end{array}$$
+
+(1.1) If $a/h = 1$, $\bar{a}/h = 0$,
+
+$$\begin{array}{c@{\qquad}l}
+\displaystyle a/h + \bar{a}/h = 1 & \text{by (1),} \\
+\displaystyle \therefore a/h + \bar{a}/h = a/h = a/h + 0 & \text{by (iv.~\textit{b}),} \\
+\displaystyle \therefore \bar{a}/h = 0 & \text{by (iv.~\textit{c}).}
+\end{array}$$
+
+(1.2) Similarly, if $\bar{a}/h=1$, $a/h=0$.
+
+(1.3) If $a/h=0$, $\bar{a}/h=1$,
+
+$$\begin{array}{c@{\qquad}l}
+\displaystyle a/h + \bar{a}/h = 1 & \text{by (1),} \\
+\displaystyle \therefore 0 + \bar{a}/h = 0 + 1 & \text{by (iv.~\textit{b}),} \\
+\displaystyle \therefore \bar{a}/h = 1 & \text{by (iv.~\textit{c}).}
+\end{array}$$
+
+(1.4) Similarly, if $\bar{a}/h = 0$, $a/h = 1$.
+
+$$\begin{array}{l@{\qquad}c@{\qquad}l}
+\text{(2)} & \displaystyle a/h < 1 \text{ or } a/h = 1 & \text{by IV.} \\
+\text{(3)} & \displaystyle a/h > 0 \text{ or } a/h = 0 & \text{by V.,}
+\end{array}$$
+
+*i.e.* there are no negative probabilities.
+
+[140]{#pg140 .pagenum} $$\begin{array}{l@{\qquad}c@{\qquad}l}
+\text{(4)} & \displaystyle \text{$ab/h < b/h$ or $ab/h = b/h$} & \text{by X. and (iv.~\textit{b}).}
+\end{array}$$
+
+If $P$ and $Q$ are relations of probability and $P + Q = 0$, then $P=0$ and $Q=0$.
+
+$$\begin{array}{l@{\qquad}c@{\qquad}l}
+ & \displaystyle \text{$P+Q > P$ unless $Q = 0$} & \text{by (iv.~\textit{b}),} \\
+\text{and} & \displaystyle \text{$P>0$ unless $P = 0$} & \text{by V.} \\
+ & \displaystyle \text{$\therefore P+Q>0$ unless $Q = 0$.} & 
+\end{array}$$
+
+Hence, if $P + Q = 0$, $Q = 0$ and similarly $P = 0$.
+
+(6) If $PQ = 0$, $P = 0$ or $Q = 0$,
+
+$$\begin{array}{l@{\qquad}c@{\qquad}l}
+ & \displaystyle \text{$Q > 0$ unless $Q = 0$} & \text{by V.} \\
+\text{Hence} & \displaystyle \text{$PQ > P\cdot  0$ unless $Q = 0$ or $P=0$} & \text{by (iv.~\textit{c}),} \\
+\text{\textit{i.e.}} & \displaystyle \text{$PQ > 0$ unless $Q = 0$ or $P = 0$} & \text{by (iv.~\textit{b}).}
+\end{array}$$
+
+Whence, if $PQ = 0$, the result follows.
+
+(7) If $PQ=1$, $P=1$ and $Q=1$,
+
+$$\begin{array}{l@{\qquad}c@{\qquad}l}
+ & \displaystyle \text{$PQ < P$ unless $P = 0$ or $Q = 1$} & \text{by (iv.~\textit{b}),} \\
+ & \displaystyle \text{$PQ = P$ if $P = 0$ or $Q = 1$} & \text{by (iv.~\textit{b}),} \\
+\text{and} & \displaystyle \text{$P < 1$ unless $P = 1$} & \text{by IV.,} \\
+ & \displaystyle \text{$\therefore PQ < 1$ unless $P = 1$.} & 
+\end{array}$$
+
+Hence $P = 1$; similarly $Q = 1$.
+
+(8) If $a/h = 0$, $ab/h = 0$ and $a/bh = 0$ if $bh$ is not inconsistent.
+
+$$\begin{array}{l@{\qquad}c@{\qquad}l}
+\text{For} & \displaystyle \text{$ab/h = b/ah \cdot  a/h = a/bh \cdot  b/h$} & \text{by X.,} \\
+\text{and since $a/h = 0$,} & \displaystyle \text{$b/ah \cdot  a/h = 0$} & \text{by (iv.~\textit{b}),} \\
+ & \displaystyle \text{$\therefore ab/h = 0$ and $a/bh \cdot  b/h = 0$,} &  \\
+ & \displaystyle \text{$\therefore$ unless $b/h = 0$, $a/bh = 0$} & \text{by (5),}
+\end{array}$$
+
+whence the result by VI.
+
+Thus, if a conclusion is impossible, we may add to the conclusion or add consistently to the premisses without affecting the argument.
+
+(9) If $a/h = 1$, $a/bh = 1$ if $bh$ is not inconsistent.
+
+$$\begin{array}{l@{\qquad}c@{\qquad}l}
+\text{Since $a/h = 1$,} & \displaystyle \bar{a}/h = 0 & \text{by (1.1),}
+\end{array}$$
+
+$\therefore \bar{a}/bh = 0$ by (8) if $bh$ is not inconsistent,
+
+$$\begin{array}{l@{\qquad}c@{\qquad}l}
+\text{whence} & \displaystyle a/bh = 1 & \text{by (1.4).}
+\end{array}$$
+
+Thus we may add to premisses, which make a conclusion certain, any other premisses not inconsistent with them, without affecting the result.
+
+(10) If $a/h = 1$, $ab/h = b/ah = b/h$,
+
+$$\begin{array}{c@{\qquad}l}
+\displaystyle ab/h = b/ah \cdot  a/h = a/bh \cdot  b/h & \text{by X.}
+\end{array}$$
+
+Since $a/h = 1$, $a/bh = 1$ by (9) unless $b/h = 0$,
+
+$$\begin{array}{c@{\qquad}l}
+\displaystyle \text{$\therefore b/ah \cdot  a/h = b/ah$ and $a/bh \cdot  b/h = b/h$} & \text{by (iv.~\textit{b}),}
+\end{array}$$
+
+whence the result, unless $b/h = 0$. [141]{#pg141 .pagenum} If $b/h = 0$, the result follows from (8).
+
+(11) If $ab/h = 1$, $a/h = 1$.
+
+$$\begin{array}{l@{\qquad}c@{\qquad}l}
+\text{For} & \displaystyle ab/h = b/ah \cdot  a/h & \text{by X.,} \\
+ & \displaystyle \therefore\: a/h = 1 & \text{by (7).}
+\end{array}$$
+
+(12) If $(a \equiv b)/h = 1$, $a/h = b/h$,
+
+$$\begin{array}{l@{\qquad}c@{\qquad}l}
+ & \displaystyle b/ah \cdot  a/h = a/bh \cdot  b/h & \text{by X.} \\
+\text{and} & \displaystyle b/ah = 1, a/bh = 1 & \text{by VIII.,} \\
+ & \displaystyle \therefore a/h= b/h & \text{by (iv.~b).}
+\end{array}$$
+
+(12.1) If $(a \equiv b)/h = 1$ and $hx$ is not inconsistent,
+
+$$\begin{array}{l@{\qquad}c@{\qquad}l}
+ & \displaystyle a/hx = b/hx. &  \\
+ & \displaystyle a/hx\cdot  x/h = x/ah \cdot  a/h, &  \\
+\text{and} & \displaystyle b/hx \cdot  x/h = x/bh \cdot  b/h & \text{by X.,} \\
+ & \displaystyle x/ah = x/bh & \text{by (ii.),} \\
+\text{and} & \displaystyle a/h  = b/h & \text{by (12),} \\
+ & \displaystyle \therefore a/hx = b/hx\text{ unless }x/h = 0. & 
+\end{array}$$
+
+This is the *principle of equivalence*. In virtue of it and of axiom (ii.), if $(a \equiv b)/h = 1$, we can substitute $a$ for $b$ and *vice versa*, wherever they occur in a probability whose premisses include $h$.
+
+(13) $a/a= 1$, unless $a$ is inconsistent.
+
+$$\begin{array}{l@{\qquad}c@{\qquad}l}
+\text{For} & \displaystyle a/a = aa/a = a/aa\cdot  a/a & \text{by (iii.), (12), and X.,}
+\end{array}$$
+
+whence $a/aa = 1$ by (ii.), unless $a/a = 0$,
+
+$$\begin{array}{l@{\qquad}c@{\qquad}l}
+\text{\textit{i.e.}} & \displaystyle a/a = 1, \text{ unless $a$ is inconsistent} & \text{by (iii.), (12), and VI.}
+\end{array}$$
+
+(13.1) $\bar{a}/a = 0$, unless $a$ is inconsistent. This follows from (13) and (1.1).
+
+(13.2) $a/\bar{a} = 0$, unless $\bar{a}$ is inconsistent. This follows from (iii.) by writing $\bar{a}$ for $a$ in (13.1).
+
+(14) If $a/b = 0$ and $a$ is not inconsistent, $b/a = 0$.
+
+Let $f$ be the group of assumptions, common to $a$ and $b$, which we have supposed to be included in every real group;
+
+$$\begin{array}{l@{\qquad}c@{\qquad}l}
+\text{then} & \displaystyle a/b = a/bf \text{ and } b/a = b/af & \text{by (iii.)\ and (12),} \\
+\text{and} & \displaystyle a/bf \cdot  b/f = b/af \cdot  a/f & \text{by X.} \\
+\text{Since} & \displaystyle a/bf = 0 \text{ by hypothesis,} &  \\
+\text{and} & \displaystyle a/f \neq 0, \text{ since $a$ is not inconsistent,} &  \\
+ & \displaystyle \therefore b/af = 0, &  \\
+\text{whence} & \displaystyle b/a = 0. & 
+\end{array}$$
+
+Thus, if $a$ is impossible given $b$, then $b$ is impossible given $a$.
+
+(15) If $h_1/h_2 = 0$, $h_1h_2/h = 0$,
+
+$$\begin{array}{c@{\qquad}l}
+\displaystyle h_1/h_2/h = h_1/h_2h \cdot  h_2/h & \text{by X.,}
+\end{array}$$
+
+and since $h_1/h_2 = 0$, $h/h_2h = 0$ by (8), unless $h/h_2 = 0$, whence the result by (iv. b), unless $h/h_2 = 0$.
+
+[142]{#pg142 .pagenum} $$\begin{array}{l@{\qquad}c@{\qquad}l}
+\text{If} & \displaystyle h/h_2 = 0,\quad h_2/h = 0 & \text{by~(14),}
+\end{array}$$
+
+since we assume that $h$ is not inconsistent, and hence
+
+$$\begin{array}{c@{\qquad}l}
+\displaystyle h_1h_2/h = 0 & \text{by~(8).}
+\end{array}$$
+
+Thus, if $h_1$ is impossible given $h_2$, $h_1h_2$ is always impossible and is excluded from every group.
+
+(15.1) If $h_1h_2/h = 0$ and $h_2h$ is not inconsistent, $h_1/h_2h = 0$. This, which is the converse of (15), follows from X. and (6).
+
+\(16\) If $h_1/h_2 = 1$, $(h_1 + \bar{h}_2)/h = 1$,
+
+$$\begin{array}{c@{\qquad}l}
+\displaystyle \bar{h}_1/h_2 = 0 & \text{by~(1),} \\
+\displaystyle \therefore \bar{h}_1h_2/h = 0 & \text{by~(15),} \\
+\displaystyle \therefore \overline{h_1 h_2}/h = 1 & \text{by~(1.3),} \\
+\displaystyle \therefore (h_1 + \bar{h}_2)/h = 1 & \text{by (12)~and~(iii.).}
+\end{array}$$
+
+(16.1) We may write (16):
+
+If $h_1/h_2 = 1$, $(h_2 \supset h_1)/h = 1$, where ‘$\supset$’ symbolises ‘implies.’ Thus if $h_1$ follows from $h_2$, then it is always certain that $h_2$ implies $h_1$.
+
+(16.2) If $(h_1 + \bar{h}_2)/h = 1$ and $h_2h$ is not inconsistent, $h_1/h_2h = 1$.
+
+$$\begin{array}{c@{\qquad}l}
+\displaystyle \bar{h}_1h_2/h = 0,\quad \text{as in~(16),} &  \\
+\displaystyle \therefore \bar{h}_1/h_2h = 0\quad \text{by~(15.1), since $h_2h$~is not inconsistent,} &  \\
+\displaystyle \therefore h_1/h_2h = 1 & \text{by~(1.4).}
+\end{array}$$
+
+This is the converse of (14).
+
+(16.3) We may write (16.2):
+
+If $(h_2 \supset h_1)/h = 1$ and $h_2h$ is not inconsistent, $h_1/h_2h = 1$. Thus, if we define a ‘group’ as a set of propositions, which follow from and are certain relatively to the proposition which specifies them, this proposition proves that, if $h_2 \supset h_1$ and $h_2$ belong to a group $h_2h$, then $h_1$ also belongs to this group.
+
+\(17\) If $(h_1 \supset: a \equiv b)/h = 1$ and $h_1h$ is not inconsistent, $a/h_1h
+= b/h_1h$. This follows from (16.3) and (12).
+
+\(18\) $a/a = 1$ or $\bar{a}/\bar{a} = 1$.
+
+$$\begin{array}{c@{\qquad}l}
+\displaystyle \bar{a}/a = 1,\text{ unless $a$~is inconsistent,} & \text{by~(13).}
+\end{array}$$
+
+If $a$ is inconsistent, $a/h = 0$, where $h$ is not inconsistent, and therefore
+
+$$\begin{array}{c@{\qquad}l}
+\displaystyle \bar{a}/h = 1 & \text{by~(1.3).}
+\end{array}$$
+
+Thus unless $a$ is inconsistent, $\bar{a}$ is not inconsistent, and therefore
+
+$$\begin{array}{l@{\qquad}c@{\qquad}l}
+ & \displaystyle \bar{a}/\bar{a} = 1 & \text{by~(13).} \\
+\text{(19) $a\bar{a}/h = 0$,} &  &  \\
+ & \displaystyle \bar{a}/\bar{a} = 1 \text{ or } a/a = 1 & \text{by~(18),} \\
+ & \displaystyle \therefore a/\bar{a} = 0 \text{ or } \bar{a}/a = 0 & \text{by (1.1)~and~(1.2).}
+\end{array}$$
+
+In either case $a\bar{a}/h = 0$ by (15).
+
+[143]{#pg143 .pagenum} Thus it is impossible that both $a$ and its contradictory should be true. This is the Law of Contradiction.
+
+\(20\) $(a + \bar{a})/h = 1$.
+
+$$\begin{array}{l@{\qquad}c@{\qquad}l}
+\text{Since} & \displaystyle (a\bar{a} \equiv \overline{a + \bar{a}})/h = 1 & \text{by~(iii.),} \\
+ & \displaystyle \overline{a + \bar{a}}/h = 0 & \text{by (19)~and~(12),} \\
+ & \displaystyle \therefore (a + \bar{a})/h = 1 & \text{by~(1.3).}
+\end{array}$$
+
+Thus it is certain that either $a$ or its contradictory is true. This is the Law of Excluded Middle.
+
+\(21\) If $a/h_1 = 1$ and $a/h_2 = 0$, $h_1h_2/h = 0$.
+
+$$\begin{array}{l@{\qquad}c@{\qquad}l}
+\text{For} & \displaystyle a/h_1h_2 \cdot  h_1/h_2 = h_1/ah_2 \cdot  ah_2, &  \\
+\text{and} & \displaystyle \bar{a}/h_1h_2 \cdot  h_2/h_1 = h_2/\bar{a}h_1 \cdot  \bar{a}/h_1 & \text{by~X.,} \\
+ & \displaystyle \therefore a/h_1h_2 \cdot  h_1/h_2 = 0 \text{ and } \bar{a}/h_1h_2 \cdot  h_2/h_1 = 0, & 
+\end{array}$$
+
+since, by hypothesis and (1), $\bar{a}/h_1 = 0$ and $a/h_2 = 0$,
+
+$$\begin{array}{l@{\qquad}c}
+ & \displaystyle \therefore a/h_1h_2 = 0 \text{ or } h_1/h_2 = 0, \\
+\text{and} & \displaystyle a/h_1h_2 = 1 \text{ or } h_2/h_1 = 0, \\
+ & \displaystyle \therefore h_1/h_2 = 0 \text{ or } h_2/h_1 = 0.
+\end{array}$$
+
+In either case $h_1h_2/h = 0$ by (15).
+
+Thus, if a proposition is certain relatively to one set of premisses, and impossible relatively to another set, the two sets are incompatible.
+
+\(22\) If $a/h_1 = 0$ and $h_1/h = 1$, $a/h = 0$, $$\begin{gather*}
+ah_1/h = 0 \text{ by~(15),}\quad \therefore h_1/ah \cdot  a/h = 0, \\
+h_1/ah = 1 \text{ by~(9), unless } a/h = 0. \\
+\therefore \text{ in any case $a/h = 0$.}
+\end{gather*}$$
+
+\(23\) If $b/a = 0$ and $b/\bar{a} = 0$, $b/h = 0$.
+
+$$\begin{array}{l@{\qquad}c@{\qquad}l}
+ & \displaystyle ab/h = 0 \text{ and } \bar{a}b/h = 0 & \text{by~(15),} \\
+ & \displaystyle \therefore a/bh = 0 \text{ or } b/h = 0, &  \\
+\text{and} & \displaystyle \bar{a}/bh = 0 \text{ or } b/h = 0 & \text{by II.~and~(iv.),} \\
+\text{whence} & \displaystyle b/h = 0 & \text{by~(1.4).}
+\end{array}$$
